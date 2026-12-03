@@ -1,0 +1,447 @@
+
+/* ============================================================
+   ESCUELA DIGITAL
+   ARCHIVO: portal.css
+   MÓDULO: PORTALES INSTITUCIONALES
+   (Alumno, Docente, Vinculación y Administración)
+
+   Complementa a styles.css, coordinador.css y
+   panel-coordinador.css. Solo agrega los elementos
+   propios de los portales y el acento de cada perfil.
+   ============================================================ */
+
+
+/* ============================================================
+   1. ACENTO POR PERFIL
+   Colores tomados de la distribución por perfiles del panel.
+   ============================================================ */
+
+.portal-page {
+    --portal-accent: #5286c4;
+    --portal-accent-soft: #eaf1fa;
+}
+
+.portal-page.portal-alumno {
+    --portal-accent: #5286c4;
+    --portal-accent-soft: #eaf1fa;
+}
+
+.portal-page.portal-docente {
+    --portal-accent: #39949a;
+    --portal-accent-soft: #e5f3f3;
+}
+
+.portal-page.portal-vinculacion {
+    --portal-accent: #9275bd;
+    --portal-accent-soft: #f1ecf8;
+}
+
+.portal-page.portal-administracion {
+    --portal-accent: #c39853;
+    --portal-accent-soft: #f8f1e5;
+}
+
+
+/* Barra inferior de color en la tarjeta de bienvenida. */
+
+.portal-page .dashboard-welcome::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 4px;
+    background: var(--portal-accent);
+}
+
+.portal-page .environment-tag {
+    background: var(--portal-accent-soft);
+    color: var(--portal-accent);
+}
+
+.portal-page .sidebar-profile-avatar {
+    background: var(--portal-accent);
+}
+
+
+/* Anclas internas: dejar espacio para la barra superior. */
+
+.portal-page [id="inicio"],
+.portal-page [id="avisos"],
+.portal-page [id="eventos"],
+.portal-page [id="mi-cuenta"],
+.portal-page [id="directorio"] {
+    scroll-margin-top: 90px;
+}
+
+
+/* ============================================================
+   2. INDICADORES
+   ============================================================ */
+
+.portal-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+
+/* ============================================================
+   3. DISTRIBUCIÓN PRINCIPAL
+   ============================================================ */
+
+.portal-main-grid {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: start;
+}
+
+.portal-side-column {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.portal-page .content-card {
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* ============================================================
+   4. FILTROS
+   ============================================================ */
+
+.portal-page .portal-filters {
+    grid-template-columns:
+        minmax(160px, 1.5fr)
+        minmax(165px, 1.1fr)
+        minmax(105px, 0.8fr);
+    margin-bottom: 14px;
+}
+
+.portal-directory-card .portal-filters {
+    grid-template-columns:
+        minmax(200px, 2fr)
+        repeat(2, minmax(140px, 1fr));
+}
+
+.portal-small-button {
+    min-height: 36px;
+    padding: 8px 13px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.portal-small-button:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+
+/* ============================================================
+   5. LISTADO DE AVISOS
+   ============================================================ */
+
+.portal-notice-item {
+    width: 100%;
+    margin: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    border: none;
+    border-bottom: 1px solid #edf0f4;
+    border-radius: 9px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.portal-notice-item:first-child {
+    padding-top: 15px;
+}
+
+.portal-notice-item:hover {
+    background: #f6f9fc;
+}
+
+.portal-notice-item.is-unread .dashboard-notice-title {
+    font-weight: 700;
+}
+
+.portal-notice-item.is-read .dashboard-notice-icon {
+    opacity: 0.6;
+}
+
+.portal-notice-item.priority-urgente .dashboard-notice-icon {
+    background: #fcebeb;
+    color: #b94848;
+}
+
+.portal-notice-item.priority-importante .dashboard-notice-icon {
+    background: #fff4e3;
+    color: #b07a28;
+}
+
+.portal-notice-title-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.portal-unread-dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--portal-accent);
+}
+
+
+/* Etiquetas */
+
+.portal-priority-badge,
+.portal-pinned-badge,
+.portal-new-badge {
+    display: inline-flex;
+    width: fit-content;
+    padding: 4px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.portal-priority-badge.priority-normal {
+    background: #f0f4f9;
+    color: #61738b;
+}
+
+.portal-priority-badge.priority-importante {
+    background: #fff4e3;
+    color: #9a6a1f;
+}
+
+.portal-priority-badge.priority-urgente {
+    background: #fcebeb;
+    color: #a63f3f;
+}
+
+.portal-pinned-badge {
+    background: #eef3fb;
+    color: #315c91;
+}
+
+.portal-new-badge {
+    background: var(--portal-accent-soft);
+    color: var(--portal-accent);
+}
+
+
+/* Pie de los listados */
+
+.portal-list-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.portal-list-footer small {
+    color: #8794a6;
+    font-size: 11px;
+}
+
+.portal-link-button {
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   6. MI INFORMACIÓN
+   ============================================================ */
+
+.portal-account-details {
+    display: flex;
+    flex-direction: column;
+    margin: 4px 0 16px;
+}
+
+.portal-account-details > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.portal-account-details > div:last-child {
+    border-bottom: none;
+}
+
+.portal-account-details dt {
+    color: #738196;
+    font-size: 12px;
+}
+
+.portal-account-details dd {
+    margin: 0;
+    color: #25364b;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.portal-account-note {
+    margin-bottom: 14px;
+    padding: 11px 13px;
+    border: 1px solid #d2e2f5;
+    border-radius: 8px;
+    background: #edf4fc;
+    color: #315c91;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.portal-account-card .button-secondary {
+    align-self: flex-start;
+}
+
+
+/* ============================================================
+   7. DIRECTORIO
+   ============================================================ */
+
+.portal-directory-table {
+    min-width: 760px;
+}
+
+.portal-directory-card .table-container {
+    margin-bottom: 4px;
+}
+
+.portal-directory-card .dashboard-empty-state {
+    min-height: 120px;
+}
+
+
+/* ============================================================
+   8. DETALLE DE AVISO
+   ============================================================ */
+
+.portal-page .module-dialog {
+    max-width: min(540px, calc(100% - 30px));
+}
+
+.portal-page .portal-notice-dialog {
+    max-width: min(660px, calc(100% - 30px));
+}
+
+.portal-detail-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.portal-detail-title {
+    margin: 0 0 16px;
+    color: #142b4a;
+    font-size: 20px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.portal-detail-author {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 18px;
+}
+
+.portal-detail-author > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.portal-detail-author strong {
+    color: #25364b;
+    font-size: 13px;
+}
+
+.portal-detail-author small {
+    color: #8794a6;
+    font-size: 11px;
+}
+
+.portal-detail-content {
+    margin-bottom: 18px;
+    padding: 16px 18px;
+    border: 1px solid #e3e8ef;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #25364b;
+    font-size: 13px;
+    line-height: 1.75;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   9. ADAPTACIÓN A PANTALLAS
+   ============================================================ */
+
+@media (max-width: 1250px) {
+
+    .portal-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1050px) {
+
+    .portal-main-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 720px) {
+
+    .portal-page .portal-filters,
+    .portal-directory-card .portal-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portal-page .card-heading {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .portal-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .portal-account-details > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 3px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .portal-notice-item {
+        transition: none;
+    }
+
+}

@@ -1,0 +1,3179 @@
+
+/* ============================================================
+   ESCUELA DIGITAL
+   ARCHIVO: coordinador.css
+   MÓDULO: COORDINACIÓN GENERAL
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABLES DEL MÓDULO
+   ============================================================ */
+
+:root {
+
+    --coord-primary: #142b4a;
+    --coord-primary-dark: #0e2038;
+    --coord-primary-light: #3974b5;
+
+    --coord-background: #f5f7fa;
+    --coord-white: #ffffff;
+
+    --coord-text: #26374d;
+    --coord-muted: #758195;
+    --coord-border: #dce3ec;
+
+    --coord-success: #218568;
+    --coord-success-bg: #eaf6ef;
+
+    --coord-danger: #c34e4e;
+    --coord-danger-bg: #fceaea;
+
+    --coord-warning: #b17b25;
+    --coord-warning-bg: #fff5e3;
+
+    --coord-radius: 9px;
+    --coord-transition: 0.2s ease;
+
+    --coord-shadow:
+        0 4px 16px rgba(20, 43, 74, 0.06);
+
+}
+
+
+/* ============================================================
+   2. CONFIGURACIÓN GENERAL
+   ============================================================ */
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+[hidden] {
+
+    display: none !important;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--coord-background);
+
+    color: var(--coord-text);
+
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+
+}
+
+button,
+input,
+select,
+textarea {
+
+    font-family: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+}
+
+button:disabled {
+
+    cursor: not-allowed;
+
+    opacity: 0.55;
+
+}
+
+button:focus-visible,
+a:focus-visible {
+
+    outline: 3px solid #91b9e9;
+
+    outline-offset: 3px;
+
+}
+
+.main-content {
+
+    min-width: 0;
+
+}
+
+
+/* ============================================================
+   3. PANTALLA DE VERIFICACIÓN DE SESIÓN
+   ============================================================ */
+
+.session-loading {
+
+    min-height: 100vh;
+
+    min-height: 100dvh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    gap: 18px;
+
+    padding: 30px;
+
+    background: var(--coord-background);
+
+    text-align: center;
+
+}
+
+.session-loading-logo {
+
+    width: 75px;
+
+    height: 75px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    border-radius: 17px;
+
+    background: var(--coord-primary);
+
+    color: #ffffff;
+
+    font-size: 30px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    box-shadow: 0 8px 25px rgba(20, 43, 74, 0.18);
+
+}
+
+.session-loading h2 {
+
+    margin: 0;
+
+    color: var(--coord-primary);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+}
+
+.session-loading p {
+
+    max-width: 450px;
+
+    margin: 0;
+
+    color: var(--coord-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.session-loading a {
+
+    margin-top: 10px;
+
+    color: var(--coord-primary-light);
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    text-decoration: none;
+
+}
+
+.session-loading a:hover {
+
+    text-decoration: underline;
+
+}
+
+.session-spinner {
+
+    width: 35px;
+
+    height: 35px;
+
+    margin-top: 10px;
+
+    border: 3px solid #dce6f2;
+
+    border-top-color: var(--coord-primary-light);
+
+    border-radius: 50%;
+
+    animation: coordinatorSpin 0.85s linear infinite;
+
+}
+
+.session-loading.error .session-spinner {
+
+    display: none;
+
+}
+
+.session-loading.error h2 {
+
+    color: var(--coord-danger);
+
+}
+
+@keyframes coordinatorSpin {
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+
+/* ============================================================
+   4. PERFIL DEL MENÚ LATERAL
+   ============================================================ */
+
+.sidebar-profile {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    margin: 15px 0 25px;
+
+    padding: 15px 12px;
+
+    border: 1px solid rgba(255, 255, 255, 0.08);
+
+    border-radius: 9px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+}
+
+.sidebar-profile-avatar {
+
+    width: 40px;
+
+    height: 40px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #36577e;
+
+    color: #ffffff;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.sidebar-profile-information {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+}
+
+.sidebar-profile-information strong {
+
+    overflow: hidden;
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+}
+
+.sidebar-profile-information small {
+
+    color: #a7bdd7;
+
+    font-size: 10px;
+
+}
+
+
+/* ============================================================
+   5. NAVEGACIÓN LATERAL
+   ============================================================ */
+
+.sidebar {
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #48617f transparent;
+
+}
+
+.sidebar-nav .sidebar-section-title {
+
+    margin-top: 25px;
+
+    margin-bottom: 10px;
+
+}
+
+.sidebar-nav .disabled-link {
+
+    opacity: 0.55;
+
+    cursor: not-allowed;
+
+}
+
+.sidebar-nav .disabled-link:hover {
+
+    background: transparent;
+
+}
+
+.sidebar-version {
+
+    margin-top: 15px;
+
+    color: #8ea5c0;
+
+    font-size: 10px;
+
+    line-height: 1.6;
+
+    text-align: center;
+
+}
+
+
+/* ============================================================
+   6. CERRAR SESIÓN DESDE EL MENÚ LATERAL
+   ============================================================ */
+
+.sidebar-logout-button {
+
+    width: 100%;
+
+    min-height: 43px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+    margin-top: 18px;
+
+    padding: 10px 13px;
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    border-radius: 7px;
+
+    background: rgba(255, 255, 255, 0.045);
+
+    color: #dce7f5;
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+    text-align: left;
+
+    transition: all var(--coord-transition);
+
+}
+
+.sidebar-logout-button svg {
+
+    width: 19px;
+
+    height: 19px;
+
+    flex-shrink: 0;
+
+}
+
+.sidebar-logout-button:hover:not(:disabled) {
+
+    border-color: rgba(255, 160, 160, 0.25);
+
+    background: rgba(195, 78, 78, 0.18);
+
+    color: #ffd5d5;
+
+}
+
+
+/* ============================================================
+   7. BARRA SUPERIOR
+   ============================================================ */
+
+.topbar {
+
+    position: relative;
+
+    z-index: 20;
+
+}
+
+.topbar-left,
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    min-width: 0;
+
+}
+
+.breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    color: var(--coord-muted);
+
+    font-size: 12px;
+
+}
+
+.breadcrumb strong {
+
+    color: var(--coord-primary);
+
+}
+
+
+/* ============================================================
+   8. BOTÓN DE CUENTA PERSONAL
+   ============================================================ */
+
+.account-container {
+
+    position: relative;
+
+    min-width: 0;
+
+}
+
+.account-trigger {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    padding: 6px 9px;
+
+    border: 1px solid transparent;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--coord-text);
+
+    text-align: left;
+
+    transition: all var(--coord-transition);
+
+}
+
+.account-trigger:hover,
+.account-trigger[aria-expanded="true"] {
+
+    border-color: #e1e7ef;
+
+    background: #f3f6fa;
+
+}
+
+.account-trigger .user-avatar {
+
+    width: 37px;
+
+    height: 37px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e4edf8;
+
+    color: var(--coord-primary);
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+}
+
+.account-trigger-information {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 3px;
+
+}
+
+.account-trigger-information strong {
+
+    max-width: 160px;
+
+    overflow: hidden;
+
+    color: var(--coord-primary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    text-overflow: ellipsis;
+
+}
+
+.account-trigger-information small {
+
+    color: var(--coord-muted);
+
+    font-size: 10px;
+
+}
+
+.account-trigger > svg {
+
+    width: 16px;
+
+    height: 16px;
+
+    flex-shrink: 0;
+
+    color: var(--coord-muted);
+
+    transition: transform var(--coord-transition);
+
+}
+
+.account-trigger[aria-expanded="true"] > svg {
+
+    transform: rotate(180deg);
+
+}
+
+
+/* ============================================================
+   9. MENÚ DESPLEGABLE DE CUENTA
+   ============================================================ */
+
+.account-menu {
+
+    position: absolute;
+
+    top: calc(100% + 12px);
+
+    right: 0;
+
+    z-index: 100;
+
+    width: 260px;
+
+    max-width: calc(100vw - 30px);
+
+    padding: 8px;
+
+    border: 1px solid var(--coord-border);
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-shadow: 0 12px 35px rgba(20, 43, 74, 0.15);
+
+    animation: coordinatorAppear 0.18s ease;
+
+}
+
+.account-menu-header {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+    padding: 12px;
+
+}
+
+.account-menu-header strong {
+
+    color: var(--coord-primary);
+
+    font-size: 13px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.account-menu-header small {
+
+    color: var(--coord-muted);
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.account-menu-divider {
+
+    height: 1px;
+
+    margin: 6px 0;
+
+    background: #edf0f4;
+
+}
+
+.account-menu > button {
+
+    width: 100%;
+
+    min-height: 39px;
+
+    display: block;
+
+    padding: 10px 12px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: transparent;
+
+    color: var(--coord-text);
+
+    font-size: 12px;
+
+    text-align: left;
+
+}
+
+.account-menu > button:hover {
+
+    background: #edf3fa;
+
+    color: var(--coord-primary);
+
+}
+
+.account-menu > .account-logout {
+
+    color: var(--coord-danger);
+
+}
+
+.account-menu > .account-logout:hover {
+
+    background: var(--coord-danger-bg);
+
+    color: #a93636;
+
+}
+
+@keyframes coordinatorAppear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(6px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+
+/* ============================================================
+   10. ENCABEZADO DEL MÓDULO
+   ============================================================ */
+
+.module-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 28px;
+
+}
+
+.module-header h1 {
+
+    margin: 6px 0 8px;
+
+    color: var(--coord-primary);
+
+    font-size: clamp(24px, 3vw, 32px);
+
+    font-weight: 700;
+
+    line-height: 1.3;
+
+    letter-spacing: -0.6px;
+
+}
+
+.eyebrow {
+
+    color: var(--coord-primary-light);
+
+    font-size: 10px;
+
+    font-weight: 700;
+
+    letter-spacing: 1.4px;
+
+}
+
+.welcome-description {
+
+    margin: 0;
+
+    color: var(--coord-muted);
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.module-header > button {
+
+    flex-shrink: 0;
+
+}
+
+
+/* ============================================================
+   11. BOTONES GENERALES
+   ============================================================ */
+
+.button-primary,
+.button-secondary,
+.button-danger {
+
+    min-height: 41px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    padding: 10px 17px;
+
+    border: 1px solid transparent;
+
+    border-radius: 7px;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    text-decoration: none;
+
+    transition: all var(--coord-transition);
+
+}
+
+.button-primary {
+
+    background: var(--coord-primary);
+
+    color: #ffffff;
+
+}
+
+.button-primary:hover:not(:disabled) {
+
+    background: #23466e;
+
+    box-shadow: 0 4px 12px rgba(20, 43, 74, 0.15);
+
+}
+
+.button-secondary {
+
+    border-color: var(--coord-border);
+
+    background: #ffffff;
+
+    color: var(--coord-primary);
+
+}
+
+.button-secondary:hover:not(:disabled) {
+
+    border-color: #aebed1;
+
+    background: #f0f4f9;
+
+}
+
+.button-danger {
+
+    background: var(--coord-danger);
+
+    color: #ffffff;
+
+}
+
+.button-danger:hover:not(:disabled) {
+
+    background: #aa3c3c;
+
+}
+
+.button-primary:active:not(:disabled),
+.button-secondary:active:not(:disabled),
+.button-danger:active:not(:disabled) {
+
+    transform: translateY(1px);
+
+}
+
+
+/* ============================================================
+   12. INDICADORES PRINCIPALES
+   ============================================================ */
+
+.user-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 20px;
+
+}
+
+.user-stats .stat-card {
+
+    min-width: 0;
+
+    padding: 22px;
+
+    border: 1px solid #e2e7ef;
+
+    border-radius: var(--coord-radius);
+
+    background: #ffffff;
+
+    box-shadow: var(--coord-shadow);
+
+}
+
+.stat-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 14px;
+
+}
+
+.stat-header > span:first-child {
+
+    color: var(--coord-muted);
+
+    font-size: 12px;
+
+    font-weight: 500;
+
+}
+
+.stat-icon {
+
+    width: 35px;
+
+    height: 35px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 8px;
+
+    background: #eaf0f8;
+
+    color: var(--coord-primary-light);
+
+    font-size: 19px;
+
+}
+
+.user-stats .stat-card > strong {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--coord-primary);
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.user-stats .stat-card > small {
+
+    display: block;
+
+    color: var(--coord-muted);
+
+    font-size: 11px;
+
+    line-height: 1.6;
+
+}
+
+.user-stats .stat-card:nth-child(2) .stat-icon {
+
+    background: var(--coord-success-bg);
+
+    color: var(--coord-success);
+
+}
+
+.user-stats .stat-card:nth-child(3) .stat-icon {
+
+    background: var(--coord-danger-bg);
+
+    color: var(--coord-danger);
+
+}
+
+
+/* ============================================================
+   13. RESUMEN ESTADÍSTICO POR PERFILES
+   ============================================================ */
+
+.role-summary-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    gap: 12px;
+
+    margin-bottom: 26px;
+
+}
+
+.role-summary-card {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 16px;
+
+    border: 1px solid #e2e7ef;
+
+    border-top: 3px solid #52749b;
+
+    border-radius: 8px;
+
+    background: #ffffff;
+
+}
+
+.role-summary-label {
+
+    color: var(--coord-muted);
+
+    font-size: 11px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.role-summary-card strong {
+
+    color: var(--coord-primary);
+
+    font-size: 25px;
+
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+}
+
+.role-summary-card:nth-child(2) {
+
+    border-top-color: #8b70b6;
+
+}
+
+.role-summary-card:nth-child(3) {
+
+    border-top-color: #bc9250;
+
+}
+
+.role-summary-card:nth-child(4) {
+
+    border-top-color: #398e91;
+
+}
+
+.role-summary-card:nth-child(5) {
+
+    border-top-color: #5b9b75;
+
+}
+
+
+/* ============================================================
+   14. TARJETAS DE CONTENIDO
+   ============================================================ */
+
+.content-card {
+
+    min-width: 0;
+
+    margin-bottom: 25px;
+
+    padding: 25px;
+
+    border: 1px solid #e2e7ef;
+
+    border-radius: var(--coord-radius);
+
+    background: #ffffff;
+
+    box-shadow: var(--coord-shadow);
+
+}
+
+.card-heading {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 24px;
+
+}
+
+.card-heading h2 {
+
+    margin: 6px 0 0;
+
+    color: var(--coord-primary);
+
+    font-size: 19px;
+
+    font-weight: 700;
+
+}
+
+.user-form-card {
+
+    border-top: 3px solid var(--coord-primary-light);
+
+    animation: coordinatorAppear 0.25s ease;
+
+}
+
+.close-form-button {
+
+    width: 33px;
+
+    height: 33px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #f1f4f8;
+
+    color: var(--coord-muted);
+
+    font-size: 23px;
+
+}
+
+.close-form-button:hover {
+
+    background: var(--coord-danger-bg);
+
+    color: var(--coord-danger);
+
+}
+
+
+/* ============================================================
+   15. SECCIONES DEL FORMULARIO
+   ============================================================ */
+
+.form-section-heading {
+
+    margin: 24px 0 17px;
+
+    padding-bottom: 12px;
+
+    border-bottom: 1px solid #edf0f4;
+
+}
+
+.form-section-heading h3 {
+
+    margin: 0 0 5px;
+
+    color: var(--coord-primary);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+}
+
+.form-section-heading p {
+
+    margin: 0;
+
+    color: var(--coord-muted);
+
+    font-size: 11px;
+
+    line-height: 1.7;
+
+}
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+.form-group {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.form-group label {
+
+    color: #344256;
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+}
+
+
+/* ============================================================
+   16. CAMPOS DE ENTRADA
+   ============================================================ */
+
+.form-group input,
+.form-group select,
+.form-group textarea,
+.user-filters input,
+.user-filters select {
+
+    width: 100%;
+
+    min-width: 0;
+
+    min-height: 42px;
+
+    padding: 10px 12px;
+
+    border: 1px solid var(--coord-border);
+
+    border-radius: 7px;
+
+    outline: none;
+
+    background: #ffffff;
+
+    color: var(--coord-text);
+
+    font-size: 13px;
+
+    transition:
+
+        border-color var(--coord-transition),
+
+        box-shadow var(--coord-transition);
+
+}
+
+.form-group input:hover,
+.form-group select:hover,
+.user-filters input:hover,
+.user-filters select:hover {
+
+    border-color: #b5c4d5;
+
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.user-filters input:focus,
+.user-filters select:focus {
+
+    border-color: #739dcc;
+
+    box-shadow: 0 0 0 3px #e8f0f9;
+
+}
+
+.form-group input::placeholder,
+.user-filters input::placeholder {
+
+    color: #9ca7b5;
+
+    font-size: 12px;
+
+}
+
+.form-group input:disabled,
+.form-group select:disabled {
+
+    background: #f2f5f8;
+
+    color: #8490a0;
+
+    cursor: not-allowed;
+
+}
+
+.form-group input[aria-invalid="true"] {
+
+    border-color: var(--coord-danger);
+
+    box-shadow: 0 0 0 3px #fceaea;
+
+}
+
+.form-group select {
+
+    cursor: pointer;
+
+}
+
+
+/* ============================================================
+   17. SECCIÓN DE CREDENCIALES
+   ============================================================ */
+
+.credentials-section {
+
+    margin-top: 25px;
+
+}
+
+.credentials-information {
+
+    margin: 15px 0 20px;
+
+    padding: 13px 15px;
+
+    border: 1px solid #d7e4f3;
+
+    border-left: 3px solid var(--coord-primary-light);
+
+    border-radius: 7px;
+
+    background: #f0f5fb;
+
+    color: #52769f;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ============================================================
+   18. CAMPOS DE CONTRASEÑA
+   ============================================================ */
+
+.password-field {
+
+    position: relative;
+
+    min-width: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    border: 1px solid var(--coord-border);
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    transition: all var(--coord-transition);
+
+}
+
+.password-field:focus-within {
+
+    border-color: #739dcc;
+
+    box-shadow: 0 0 0 3px #e8f0f9;
+
+}
+
+.password-field input {
+
+    flex: 1;
+
+    min-width: 0;
+
+    width: 100%;
+
+    border: none;
+
+    background: transparent;
+
+    box-shadow: none !important;
+
+}
+
+.password-field input:focus {
+
+    border: none;
+
+    box-shadow: none;
+
+}
+
+.password-field:has(input[aria-invalid="true"]) {
+
+    border-color: var(--coord-danger);
+
+}
+
+.password-field:has(input:disabled) {
+
+    background: #f2f5f8;
+
+}
+
+.password-visibility {
+
+    flex-shrink: 0;
+
+    margin-right: 5px;
+
+    padding: 7px 9px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: transparent;
+
+    color: var(--coord-primary-light);
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+.password-visibility:hover {
+
+    background: #eaf0f8;
+
+}
+
+.password-visibility[aria-pressed="true"] {
+
+    background: #e4edf8;
+
+    color: var(--coord-primary);
+
+}
+
+.password-tools {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 18px;
+
+}
+
+#new-password-match {
+
+    color: var(--coord-muted);
+
+    font-size: 11px;
+
+}
+
+#new-password-match.success {
+
+    color: var(--coord-success);
+
+}
+
+#new-password-match.error {
+
+    color: var(--coord-danger);
+
+}
+
+
+/* ============================================================
+   19. MENSAJES DE FORMULARIO
+   ============================================================ */
+
+.form-message {
+
+    margin: 15px 0 0;
+
+    padding: 12px 15px;
+
+    border: 1px solid #d7e4f3;
+
+    border-radius: 7px;
+
+    background: #eef4fb;
+
+    color: #3974b5;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+
+}
+
+.form-message:empty {
+
+    display: none;
+
+}
+
+.form-message.success {
+
+    border-color: #c5e5d5;
+
+    background: var(--coord-success-bg);
+
+    color: var(--coord-success);
+
+}
+
+.form-message.error {
+
+    border-color: #f0c7c7;
+
+    background: var(--coord-danger-bg);
+
+    color: var(--coord-danger);
+
+}
+
+.form-message.warning {
+
+    border-color: #ecd9b6;
+
+    background: var(--coord-warning-bg);
+
+    color: var(--coord-warning);
+
+}
+
+
+/* ============================================================
+   20. ACCIONES DEL FORMULARIO
+   ============================================================ */
+
+.form-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid #edf0f4;
+
+}
+
+.button-primary.is-loading::after,
+.button-danger.is-loading::after {
+
+    content: "";
+
+    width: 13px;
+
+    height: 13px;
+
+    flex-shrink: 0;
+
+    border: 2px solid rgba(255, 255, 255, 0.35);
+
+    border-top-color: #ffffff;
+
+    border-radius: 50%;
+
+    animation: coordinatorSpin 0.8s linear infinite;
+
+}
+
+
+/* ============================================================
+   21. FILTROS DEL DIRECTORIO
+   ============================================================ */
+
+.user-filters {
+
+    display: grid;
+
+    grid-template-columns:
+
+        minmax(180px, 2fr)
+
+        repeat(3, minmax(110px, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 23px;
+
+    padding: 16px;
+
+    border: 1px solid #e8edf3;
+
+    border-radius: 8px;
+
+    background: #f8fafc;
+
+}
+
+.search-container,
+.filter-container {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+}
+
+.search-container label,
+.filter-container label {
+
+    color: #526176;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+}
+
+
+/* ============================================================
+   22. TABLA DE USUARIOS
+   ============================================================ */
+
+.table-container {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid #e3e8ef;
+
+    border-radius: 8px;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #c4cfdd #f2f5f8;
+
+}
+
+.users-table {
+
+    width: 100%;
+
+    min-width: 1120px;
+
+    border-collapse: collapse;
+
+    text-align: left;
+
+}
+
+.users-table thead {
+
+    background: #f3f6fa;
+
+}
+
+.users-table th {
+
+    padding: 14px 13px;
+
+    border-bottom: 1px solid #dfe5ed;
+
+    color: #526176;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+.users-table td {
+
+    padding: 15px 13px;
+
+    border-bottom: 1px solid #edf0f4;
+
+    color: var(--coord-text);
+
+    font-size: 12px;
+
+    vertical-align: middle;
+
+}
+
+.users-table tbody tr:last-child td {
+
+    border-bottom: none;
+
+}
+
+.users-table tbody tr:hover {
+
+    background: #f8fafd;
+
+}
+
+.users-table td:nth-child(2) {
+
+    max-width: 240px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.users-table td:nth-child(3) {
+
+    max-width: 150px;
+
+    overflow-wrap: anywhere;
+
+}
+
+.users-table tbody tr.current-user-row {
+
+    background: #f0f5fb;
+
+}
+
+.users-table tbody tr.current-user-row:hover {
+
+    background: #eaf1f9;
+
+}
+
+
+/* ============================================================
+   23. IDENTIDAD DE USUARIOS EN LA TABLA
+   ============================================================ */
+
+.user-cell {
+
+    min-width: 160px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 11px;
+
+}
+
+.table-avatar {
+
+    width: 36px;
+
+    height: 36px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e7eef7;
+
+    color: var(--coord-primary);
+
+    font-size: 11px;
+
+    font-weight: 700;
+
+}
+
+.user-cell-info {
+
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+
+}
+
+.user-cell-info strong {
+
+    color: var(--coord-primary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+.user-cell-info small {
+
+    color: var(--coord-muted);
+
+    font-size: 10px;
+
+}
+
+.self-badge {
+
+    display: inline-block;
+
+    margin-top: 3px;
+
+    color: var(--coord-primary-light);
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+}
+
+
+/* ============================================================
+   24. DISTINTIVOS DE PERFILES
+   ============================================================ */
+
+.role-badge,
+.status-badge,
+.credentials-badge,
+.credential-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    padding: 5px 9px;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    line-height: 1.5;
+
+    white-space: nowrap;
+
+}
+
+.role-coordinador {
+
+    background: #e5edf8;
+
+    color: #305d93;
+
+}
+
+.role-vinculacion {
+
+    background: #f0eafa;
+
+    color: #7958a7;
+
+}
+
+.role-administracion {
+
+    background: #fbf1df;
+
+    color: #986c27;
+
+}
+
+.role-docente {
+
+    background: #e5f3f3;
+
+    color: #347e82;
+
+}
+
+.role-alumno {
+
+    background: #e8f5ed;
+
+    color: #347b51;
+
+}
+
+
+/* ============================================================
+   25. ESTADOS DE CUENTAS
+   ============================================================ */
+
+.status-active {
+
+    background: var(--coord-success-bg);
+
+    color: var(--coord-success);
+
+}
+
+.status-inactive {
+
+    background: var(--coord-danger-bg);
+
+    color: var(--coord-danger);
+
+}
+
+.status-badge::before {
+
+    content: "";
+
+    width: 6px;
+
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: currentColor;
+
+}
+
+
+/* ============================================================
+   26. ESTADOS DE CREDENCIALES
+   ============================================================ */
+
+.credentials-configured,
+.credential-configured {
+
+    background: var(--coord-success-bg);
+
+    color: var(--coord-success);
+
+}
+
+.credentials-pending,
+.credential-pending {
+
+    background: var(--coord-warning-bg);
+
+    color: var(--coord-warning);
+
+}
+
+
+/* ============================================================
+   27. BOTONES DE ACCIONES DE USUARIO
+   ============================================================ */
+
+.table-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    min-width: 245px;
+
+}
+
+.action-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    min-height: 29px;
+
+    padding: 6px 9px;
+
+    border: 1px solid transparent;
+
+    border-radius: 5px;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    white-space: nowrap;
+
+    transition: all var(--coord-transition);
+
+}
+
+.action-edit {
+
+    border-color: #d7e4f3;
+
+    background: #eef4fb;
+
+    color: #3974b5;
+
+}
+
+.action-edit:hover:not(:disabled) {
+
+    background: #dce9f8;
+
+}
+
+.action-credentials,
+.action-password {
+
+    border-color: #e1d8f2;
+
+    background: #f3eefb;
+
+    color: #7958a7;
+
+}
+
+.action-credentials:hover:not(:disabled),
+.action-password:hover:not(:disabled) {
+
+    background: #e8dff6;
+
+}
+
+.action-disable {
+
+    border-color: #efdfbf;
+
+    background: var(--coord-warning-bg);
+
+    color: var(--coord-warning);
+
+}
+
+.action-disable:hover:not(:disabled) {
+
+    background: #f8e7c7;
+
+}
+
+.action-enable {
+
+    border-color: #cbe7d8;
+
+    background: var(--coord-success-bg);
+
+    color: var(--coord-success);
+
+}
+
+.action-enable:hover:not(:disabled) {
+
+    background: #d5eddf;
+
+}
+
+.action-delete {
+
+    border-color: #f0d0d0;
+
+    background: var(--coord-danger-bg);
+
+    color: var(--coord-danger);
+
+}
+
+.action-delete:hover:not(:disabled) {
+
+    background: #f6d5d5;
+
+}
+
+.action-button:disabled {
+
+    opacity: 0.4;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ============================================================
+   28. ESTADOS VACÍOS Y DE CARGA
+   ============================================================ */
+
+.users-table .table-loading,
+.users-table .table-empty {
+
+    padding: 45px 20px;
+
+    color: var(--coord-muted);
+
+    font-size: 13px;
+
+    text-align: center;
+
+}
+
+.empty-state {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding: 15px;
+
+}
+
+.empty-state-icon {
+
+    width: 50px;
+
+    height: 50px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 12px;
+
+    background: #eaf0f8;
+
+    color: var(--coord-primary-light);
+
+    font-size: 24px;
+
+}
+
+.empty-state strong {
+
+    color: var(--coord-primary);
+
+    font-size: 14px;
+
+}
+
+.empty-state p {
+
+    max-width: 400px;
+
+    margin: 0;
+
+    color: var(--coord-muted);
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+}
+
+
+/* ============================================================
+   29. PIE DEL DIRECTORIO
+   ============================================================ */
+
+.table-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding-top: 16px;
+
+    color: var(--coord-muted);
+
+    font-size: 11px;
+
+}
+
+.table-storage-label {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+}
+
+.table-storage-label::before {
+
+    content: "";
+
+    width: 6px;
+
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--coord-success);
+
+}
+
+
+/* ============================================================
+   30. VENTANAS MODALES
+   ============================================================ */
+
+.module-dialog {
+
+    position: fixed;
+
+    inset: 0;
+
+    width: calc(100% - 32px);
+
+    max-width: 530px;
+
+    max-height: calc(100vh - 32px);
+
+    max-height: calc(100dvh - 32px);
+
+    margin: auto;
+
+    padding: 0;
+
+    overflow-y: auto;
+
+    border: 1px solid #e0e6ee;
+
+    border-radius: 13px;
+
+    background: #ffffff;
+
+    color: var(--coord-text);
+
+    box-shadow: 0 20px 70px rgba(14, 32, 56, 0.25);
+
+}
+
+.module-dialog:not([open]) {
+
+    display: none;
+
+}
+
+.module-dialog::backdrop {
+
+    background: rgba(14, 32, 56, 0.60);
+
+    backdrop-filter: blur(3px);
+
+}
+
+.module-dialog[open] {
+
+    animation: coordinatorAppear 0.2s ease;
+
+}
+
+.module-dialog-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    padding: 23px 25px;
+
+    border-bottom: 1px solid #edf0f4;
+
+}
+
+.module-dialog-header h2 {
+
+    margin: 5px 0 0;
+
+    color: var(--coord-primary);
+
+    font-size: 20px;
+
+    font-weight: 700;
+
+}
+
+.dialog-close-button {
+
+    width: 32px;
+
+    height: 32px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #f1f4f8;
+
+    color: var(--coord-muted);
+
+    font-size: 23px;
+
+}
+
+.dialog-close-button:hover {
+
+    background: var(--coord-danger-bg);
+
+    color: var(--coord-danger);
+
+}
+
+.module-dialog-body {
+
+    padding: 24px 25px;
+
+}
+
+.module-dialog-body > p {
+
+    margin: 0 0 15px;
+
+    font-size: 13px;
+
+    line-height: 1.8;
+
+}
+
+.module-dialog-body > .form-group {
+
+    margin-bottom: 20px;
+
+}
+
+.module-dialog-body > .credentials-information:first-child {
+
+    margin-top: 0;
+
+}
+
+.module-dialog-footer {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: flex-end;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 18px 25px;
+
+    border-top: 1px solid #edf0f4;
+
+    background: #fafbfd;
+
+}
+
+
+/* ============================================================
+   31. PERFIL PERSONAL
+   ============================================================ */
+
+.profile-identity {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+
+    margin-bottom: 25px;
+
+    padding-bottom: 22px;
+
+    border-bottom: 1px solid #edf0f4;
+
+}
+
+.profile-large-avatar {
+
+    width: 65px;
+
+    height: 65px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #e4edf8;
+
+    color: var(--coord-primary);
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+}
+
+.profile-identity > div:last-child {
+
+    min-width: 0;
+
+}
+
+.profile-identity h3 {
+
+    margin: 0 0 6px;
+
+    color: var(--coord-primary);
+
+    font-size: 17px;
+
+    font-weight: 700;
+
+    overflow-wrap: anywhere;
+
+}
+
+.profile-identity p {
+
+    margin: 0;
+
+    color: var(--coord-muted);
+
+    font-size: 12px;
+
+}
+
+.profile-details {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 0;
+
+    margin: 0;
+
+}
+
+.profile-details > div {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1.2fr;
+
+    gap: 15px;
+
+    padding: 14px 0;
+
+    border-bottom: 1px solid #edf0f4;
+
+}
+
+.profile-details > div:last-child {
+
+    border-bottom: none;
+
+}
+
+.profile-details dt {
+
+    color: var(--coord-muted);
+
+    font-size: 12px;
+
+}
+
+.profile-details dd {
+
+    min-width: 0;
+
+    margin: 0;
+
+    color: var(--coord-primary);
+
+    font-size: 12px;
+
+    font-weight: 600;
+
+    text-align: right;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ============================================================
+   32. RESTABLECIMIENTO DE CREDENCIALES
+   ============================================================ */
+
+.credential-user-summary {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-bottom: 18px;
+
+    padding: 15px;
+
+    border: 1px solid #e1e7ef;
+
+    border-radius: 8px;
+
+    background: #f7f9fc;
+
+}
+
+.credential-user-summary strong {
+
+    color: var(--coord-primary);
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+
+}
+
+.credential-user-summary small {
+
+    color: var(--coord-muted);
+
+    font-size: 12px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ============================================================
+   33. VENTANA DE CONFIRMACIÓN
+   ============================================================ */
+
+.confirmation-dialog {
+
+    max-width: 440px;
+
+}
+
+.dialog-secondary-text {
+
+    color: var(--coord-muted);
+
+    font-size: 12px !important;
+
+    line-height: 1.8;
+
+}
+
+
+/* ============================================================
+   34. ESTADO DE LA BASE DE DATOS
+   ============================================================ */
+
+.database-status .status-dot {
+
+    width: 8px;
+
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #d9a74d;
+
+}
+
+.database-status .status-dot.ready {
+
+    background: #43bd91;
+
+    box-shadow: 0 0 0 3px rgba(67, 189, 145, 0.15);
+
+}
+
+.database-status .status-dot.error {
+
+    background: #ed7777;
+
+    box-shadow: 0 0 0 3px rgba(237, 119, 119, 0.15);
+
+}
+
+
+/* ============================================================
+   35. NOTIFICACIONES
+   ============================================================ */
+
+.toast {
+
+    position: fixed;
+
+    right: 24px;
+
+    bottom: 24px;
+
+    z-index: 2000;
+
+    max-width: min(420px, calc(100vw - 48px));
+
+    padding: 15px 19px;
+
+    border-radius: 8px;
+
+    background: var(--coord-primary);
+
+    color: #ffffff;
+
+    font-size: 12px;
+
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+    box-shadow: 0 8px 25px rgba(20, 43, 74, 0.20);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: all 0.25s ease;
+
+}
+
+.toast.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+
+}
+
+.toast.success {
+
+    background: #218568;
+
+}
+
+.toast.error {
+
+    background: #ae4141;
+
+}
+
+.toast.warning {
+
+    background: #93651f;
+
+}
+
+
+/* ============================================================
+   36. PIE DE PÁGINA
+   ============================================================ */
+
+.page-footer {
+
+    padding: 18px 0;
+
+    color: var(--coord-muted);
+
+    font-size: 11px;
+
+    text-align: center;
+
+}
+
+
+/* ============================================================
+   37. COMPUTADORAS DE MENOR RESOLUCIÓN
+   ============================================================ */
+
+@media (max-width: 1250px) {
+
+    .user-filters {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    }
+
+    .role-summary-card {
+
+        padding: 13px;
+
+    }
+
+    .user-stats .stat-card {
+
+        padding: 18px;
+
+    }
+
+    .account-trigger-information strong {
+
+        max-width: 120px;
+
+    }
+
+}
+
+
+/* ============================================================
+   38. TABLETAS
+   ============================================================ */
+
+@media (max-width: 1000px) {
+
+    .role-summary-grid {
+
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    }
+
+    .content-card {
+
+        padding: 20px;
+
+    }
+
+    .account-trigger-information {
+
+        display: none;
+
+    }
+
+    .user-stats {
+
+        gap: 12px;
+
+    }
+
+    .user-stats .stat-card > strong {
+
+        font-size: 28px;
+
+    }
+
+    .stat-header {
+
+        align-items: flex-start;
+
+    }
+
+}
+
+
+/* ============================================================
+   39. TABLETAS PEQUEÑAS Y CELULARES
+   ============================================================ */
+
+@media (max-width: 720px) {
+
+    .module-header {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+        gap: 17px;
+
+    }
+
+    .module-header > .button-primary {
+
+        width: 100%;
+
+    }
+
+    .module-header h1 {
+
+        font-size: 25px;
+
+    }
+
+    .topbar-left,
+    .topbar-right {
+
+        gap: 9px;
+
+    }
+
+    .topbar .environment-tag {
+
+        display: none;
+
+    }
+
+    .breadcrumb {
+
+        font-size: 11px;
+
+    }
+
+    .account-trigger {
+
+        padding: 4px;
+
+    }
+
+    .user-stats {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .user-stats .stat-card {
+
+        padding: 17px;
+
+    }
+
+    .user-stats .stat-card > strong {
+
+        font-size: 29px;
+
+    }
+
+    .role-summary-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+    }
+
+    .role-summary-card:last-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 17px;
+
+    }
+
+    .content-card {
+
+        padding: 17px;
+
+    }
+
+    .card-heading {
+
+        align-items: flex-start;
+
+    }
+
+    .card-heading h2 {
+
+        font-size: 17px;
+
+    }
+
+    .user-filters {
+
+        padding: 13px;
+
+        gap: 13px;
+
+    }
+
+    .search-container {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .filter-container:last-child {
+
+        grid-column: 1 / -1;
+
+    }
+
+    .form-group input,
+    .form-group select,
+    .user-filters input,
+    .user-filters select {
+
+        min-height: 46px;
+
+        font-size: 16px;
+
+    }
+
+    .table-footer {
+
+        font-size: 10px;
+
+    }
+
+    .toast {
+
+        right: 15px;
+
+        bottom: 15px;
+
+        left: 15px;
+
+        max-width: none;
+
+    }
+
+}
+
+
+/* ============================================================
+   40. TELÉFONOS PEQUEÑOS
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+    .breadcrumb > span {
+
+        display: none;
+
+    }
+
+    .user-filters {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .form-actions {
+
+        flex-direction: column-reverse;
+
+    }
+
+    .form-actions > button {
+
+        width: 100%;
+
+    }
+
+    .module-dialog-header {
+
+        padding: 18px;
+
+    }
+
+    .module-dialog-header h2 {
+
+        font-size: 18px;
+
+    }
+
+    .module-dialog-body {
+
+        padding: 18px;
+
+    }
+
+    .module-dialog-footer {
+
+        padding: 15px 18px;
+
+    }
+
+    .module-dialog-footer > button {
+
+        flex: 1;
+
+    }
+
+    .profile-details > div {
+
+        grid-template-columns: 1fr;
+
+        gap: 6px;
+
+    }
+
+    .profile-details dd {
+
+        text-align: left;
+
+    }
+
+    .profile-large-avatar {
+
+        width: 52px;
+
+        height: 52px;
+
+        font-size: 18px;
+
+    }
+
+    .password-tools {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+    }
+
+    .password-tools > button {
+
+        width: 100%;
+
+    }
+
+}
+
+
+/* ============================================================
+   41. ACCESIBILIDAD
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+
+    }
+
+}

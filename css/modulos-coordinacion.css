@@ -1,0 +1,605 @@
+
+/* ============================================================
+   ESCUELA DIGITAL
+   ARCHIVO: modulos-coordinacion.css
+   MÓDULOS: CALENDARIO, REPORTES, AUDITORÍA Y CONFIGURACIÓN
+
+   Complementa a styles.css, coordinador.css y
+   panel-coordinador.css con la misma paleta institucional.
+   ============================================================ */
+
+
+/* ============================================================
+   1. ELEMENTOS COMUNES
+   ============================================================ */
+
+.coord-module-page .sidebar-profile-avatar {
+    background: #45658b;
+}
+
+.module-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.module-header-actions svg {
+    width: 17px;
+    height: 17px;
+}
+
+#refresh-module-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#refresh-module-button.is-loading svg {
+    animation: dashboard-spin 0.9s linear infinite;
+}
+
+.module-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.coord-module-page .content-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.coord-module-page .module-dialog {
+    max-width: min(540px, calc(100% - 30px));
+}
+
+.coord-module-page .module-wide-dialog {
+    max-width: min(700px, calc(100% - 30px));
+}
+
+.coord-module-page .required-mark {
+    color: #c45151;
+}
+
+.coord-module-page .form-group small {
+    color: #8794a6;
+    font-weight: 400;
+}
+
+.coord-module-page .module-dialog-body > .form-group {
+    margin-bottom: 18px;
+}
+
+.coord-module-page .module-dialog-body .form-grid {
+    margin-bottom: 18px;
+}
+
+.coord-module-page textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.module-filters {
+    grid-template-columns:
+        minmax(170px, 1.6fr)
+        minmax(130px, 1fr)
+        minmax(120px, 0.9fr);
+    margin-bottom: 16px;
+}
+
+/* La tarjeta de eventos es angosta: buscador en una fila
+   y los dos filtros debajo. */
+
+.events-list-card .module-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.events-list-card .module-filters .search-container {
+    grid-column: 1 / -1;
+}
+
+.module-link-button {
+    cursor: pointer;
+}
+
+.module-list-footer {
+    color: #8794a6;
+    font-size: 11px;
+}
+
+
+/* Casillas de destinatarios */
+
+.module-fieldset {
+    margin: 0 0 6px;
+    padding: 14px 16px;
+    border: 1px solid #e3e8ef;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.module-fieldset legend {
+    padding: 0 6px;
+    color: #344256;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.module-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #344256;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.module-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: #142b4a;
+}
+
+.module-check-all {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.module-check-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px 14px;
+}
+
+
+/* ============================================================
+   2. CALENDARIO
+   ============================================================ */
+
+.calendar-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.calendar-controls {
+    display: flex;
+    gap: 6px;
+}
+
+.calendar-nav-button {
+    min-width: 38px;
+    min-height: 36px;
+    padding: 6px 11px;
+    font-size: 13px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.calendar-weekdays {
+    margin-bottom: 6px;
+}
+
+.calendar-weekdays span {
+    padding: 4px 0;
+    color: #738196;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.calendar-day {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3px;
+    min-width: 0;
+    min-height: 84px;
+    padding: 7px;
+    border: 1px solid #e3e8ef;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #25364b;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.calendar-day:hover {
+    border-color: #a9c0dc;
+    background: #f8fbff;
+}
+
+.calendar-day.is-outside {
+    background: #f8fafc;
+    color: #a3adbb;
+}
+
+.calendar-day.is-today .calendar-day-number {
+    background: #142b4a;
+    color: #ffffff;
+}
+
+.calendar-day.is-selected {
+    border-color: #3974b5;
+    box-shadow: 0 0 0 2px #dbe8f6;
+}
+
+.calendar-day-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.calendar-event-chip {
+    display: block;
+    overflow: hidden;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #e5f3f3;
+    color: #2c7378;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.calendar-event-chip.is-cancelled {
+    background: #f3f4f6;
+    color: #98a2b0;
+    text-decoration: line-through;
+}
+
+.calendar-more {
+    color: #738196;
+    font-size: 10px;
+}
+
+.calendar-hint {
+    margin-top: 14px;
+    color: #8794a6;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* Listado de eventos */
+
+.module-events-list {
+    max-height: 640px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+}
+
+.module-event-item {
+    align-items: flex-start;
+}
+
+.module-event-item .event-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.module-event-item.is-cancelled .event-title {
+    color: #98a2b0;
+    text-decoration: line-through;
+}
+
+.module-event-title-row,
+.module-event-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.module-cancelled-badge,
+.module-audience {
+    display: inline-flex;
+    padding: 3px 7px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.module-cancelled-badge {
+    background: #fcebeb;
+    color: #a63f3f;
+}
+
+.module-audience {
+    background: #f0f4f9;
+    color: #61738b;
+}
+
+.module-event-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.module-event-actions .action-button {
+    min-width: 76px;
+}
+
+
+/* ============================================================
+   3. REPORTES
+   ============================================================ */
+
+/* El panel quita el margen superior de las tarjetas;
+   se restablece la separación entre bloques. */
+
+.module-page-content > .content-card {
+    margin-top: 26px;
+}
+
+.report-export-card {
+    min-height: 0;
+    flex-direction: row !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+}
+
+.report-export-card h2 {
+    margin: 4px 0 6px;
+}
+
+.report-export-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.report-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.report-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.report-generated {
+    color: #8794a6;
+    font-size: 11px;
+    text-align: right;
+}
+
+
+/* ============================================================
+   4. AUDITORÍA
+   ============================================================ */
+
+.audit-filters {
+    grid-template-columns:
+        minmax(170px, 1.6fr)
+        repeat(4, minmax(120px, 1fr));
+}
+
+.audit-table {
+    min-width: 980px;
+}
+
+.audit-date {
+    white-space: nowrap;
+}
+
+.audit-details {
+    max-width: 320px;
+    overflow: hidden;
+    color: #738196 !important;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.audit-action-badge {
+    display: inline-flex;
+    padding: 4px 8px;
+    border-radius: 5px;
+    background: #eef3fb;
+    color: #315c91;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.audit-action-badge.is-danger {
+    background: #fcebeb;
+    color: #a63f3f;
+}
+
+.module-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.module-pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #526176;
+    font-size: 12px;
+}
+
+.module-pagination-controls button {
+    min-height: 34px;
+    padding: 6px 12px;
+}
+
+.module-pagination-controls button:disabled {
+    cursor: default;
+    opacity: 0.5;
+}
+
+
+/* ============================================================
+   5. CONFIGURACIÓN
+   ============================================================ */
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: start;
+    gap: 22px;
+}
+
+.settings-side {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    min-width: 0;
+}
+
+.settings-full {
+    margin-top: 20px;
+}
+
+#institution-form .form-message {
+    margin-top: 14px;
+}
+
+#institution-form .form-actions {
+    margin-top: 16px;
+}
+
+.settings-list {
+    display: flex;
+    flex-direction: column;
+    margin: 0 0 14px;
+}
+
+.settings-list > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.settings-list > div:last-child {
+    border-bottom: none;
+}
+
+.settings-list dt {
+    color: #738196;
+    font-size: 12px;
+}
+
+.settings-list dd {
+    margin: 0;
+    color: #25364b;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+#persist-button {
+    align-self: flex-start;
+}
+
+
+/* ============================================================
+   6. ADAPTACIÓN A PANTALLAS
+   ============================================================ */
+
+@media (max-width: 1250px) {
+
+    .module-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .audit-filters {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .calendar-layout,
+    .settings-layout,
+    .report-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 720px) {
+
+    .module-filters,
+    .audit-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .report-export-card {
+        flex-direction: column !important;
+        align-items: flex-start;
+    }
+
+    .calendar-day {
+        min-height: 52px;
+        padding: 4px;
+    }
+
+    .calendar-event-chip {
+        height: 5px;
+        padding: 0;
+        font-size: 0;
+    }
+
+    .module-check-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .coord-module-page .module-dialog-body .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .module-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .module-event-item {
+        flex-wrap: wrap;
+    }
+
+    .module-event-actions {
+        flex-direction: row;
+        width: 100%;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .calendar-day {
+        transition: none;
+    }
+
+}

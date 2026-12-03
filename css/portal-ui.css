@@ -1,0 +1,936 @@
+
+/* ============================================================
+   ESCUELA DIGITAL
+   ARCHIVO: portal-ui.css
+   COMPONENTES DE LOS MÓDULOS OPERATIVOS
+
+   Estilos de los componentes creados por portal-ui.js:
+   pestañas, avisos, etiquetas, barras de avance,
+   cuadrícula semanal, bandeja de correos, tienda escolar.
+   Usa la misma paleta de styles.css y panel-coordinador.css.
+   ============================================================ */
+
+
+/* ============================================================
+   1. ESPACIADO Y CONTENEDORES
+   ============================================================ */
+
+.dashboard-content .portal-view-content > * + *,
+.dashboard-content #module-root > * + * {
+    margin-top: 22px;
+}
+
+#module-root {
+    margin-top: 26px;
+}
+
+.ui-card {
+    min-height: 0;
+}
+
+.ui-card-body {
+    min-width: 0;
+}
+
+.ui-card .card-heading {
+    gap: 14px;
+}
+
+.ui-card-actions,
+.ui-header-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ui-kpi-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.ui-grid {
+    display: grid;
+    gap: 22px;
+}
+
+.ui-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ui-loading {
+    padding: 40px 10px;
+    color: #738196;
+    font-size: 13px;
+    text-align: center;
+}
+
+.ui-muted {
+    color: #738196;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ui-subtitle {
+    margin: 22px 0 12px;
+    color: #25364b;
+    font-size: 14px;
+}
+
+.ui-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.ui-toolbar .ui-filters {
+    flex: 1;
+    margin-bottom: 0;
+}
+
+.ui-text-danger {
+    color: #b94848;
+}
+
+.ui-text-success {
+    color: #218568;
+}
+
+.dashboard-page .required-mark {
+    color: #c45151;
+}
+
+
+/* ============================================================
+   2. AVISOS, ETIQUETAS Y BARRAS
+   ============================================================ */
+
+.ui-notice {
+    padding: 13px 16px;
+    border: 1px solid #d2e2f5;
+    border-radius: 10px;
+    background: #edf4fc;
+    color: #315c91;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.ui-notice.success {
+    border-color: #cce8da;
+    background: #edf8f3;
+    color: #216d52;
+}
+
+.ui-notice.warning {
+    border-color: #f0dfb9;
+    background: #fff8eb;
+    color: #94651c;
+}
+
+.ui-notice.error {
+    border-color: #f1cccc;
+    background: #fff1f1;
+    color: #a63737;
+}
+
+.module-dialog-body > .ui-notice {
+    margin-bottom: 16px;
+}
+
+.ui-badge {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.ui-badge.tone-green { background: #e7f5ee; color: #216d52; }
+.ui-badge.tone-red { background: #fcebeb; color: #a63f3f; }
+.ui-badge.tone-orange { background: #fff4e3; color: #94651c; }
+.ui-badge.tone-blue { background: #eaf1fa; color: #315c91; }
+.ui-badge.tone-gray { background: #f0f3f7; color: #66758a; }
+.ui-badge.tone-purple { background: #f1ecf8; color: #6d4f9c; }
+.ui-badge.tone-teal { background: #e5f3f3; color: #2c7378; }
+
+.ui-badge-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.ui-progress {
+    flex: 1;
+    min-width: 80px;
+    height: 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: #edf1f6;
+}
+
+.ui-progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    transition: width 0.4s ease;
+}
+
+.ui-progress-fill.tone-green { background: #2f9a77; }
+.ui-progress-fill.tone-blue { background: #3974b5; }
+.ui-progress-fill.tone-orange { background: #d5a447; }
+.ui-progress-fill.tone-red { background: #d96b6b; }
+
+.ui-progress-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 150px;
+}
+
+.ui-progress-row small {
+    min-width: 38px;
+    color: #526176;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.ui-inline-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    margin-bottom: 14px;
+    color: #526176;
+    font-size: 12px;
+}
+
+.ui-inline-stats strong {
+    color: #142b4a;
+}
+
+.ui-alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-left: 18px;
+    color: #94651c;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   3. TABLAS
+   ============================================================ */
+
+.users-table.ui-table {
+    min-width: 640px;
+}
+
+.ui-cell-main {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ui-cell-main small {
+    color: #8794a6;
+    font-size: 11px;
+}
+
+.ui-row-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.ui-row-actions .action-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.ui-grade-input {
+    width: 90px;
+}
+
+.ui-inline-input {
+    width: 100%;
+    min-width: 160px;
+}
+
+.ui-grade-input,
+.ui-inline-input {
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid #dfe5ed;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #25364b;
+    font: inherit;
+    font-size: 12px;
+}
+
+.ui-grade-input:focus,
+.ui-inline-input:focus {
+    border-color: #739dcc;
+    outline: none;
+    box-shadow: 0 0 0 3px #e8f0f9;
+}
+
+.ui-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+}
+
+
+/* ============================================================
+   4. FILTROS Y PESTAÑAS
+   ============================================================ */
+
+.dashboard-page .ui-filters {
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    margin-bottom: 16px;
+}
+
+.ui-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 20px;
+    overflow-x: auto;
+    border-bottom: 1px solid #e3e8ef;
+    scrollbar-width: thin;
+}
+
+.ui-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: -1px;
+    padding: 11px 14px;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: #66758a;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.ui-tab:hover {
+    color: #142b4a;
+}
+
+.ui-tab.active {
+    border-bottom-color: #142b4a;
+    color: #142b4a;
+}
+
+.ui-tab-count {
+    min-width: 20px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #eef2f7;
+    color: #526176;
+    font-size: 10px;
+    text-align: center;
+}
+
+
+/* ============================================================
+   5. VENTANAS DE FORMULARIO
+   ============================================================ */
+
+.dashboard-page .ui-dialog {
+    max-width: min(560px, calc(100% - 30px));
+}
+
+.dashboard-page .ui-dialog.ui-dialog-wide {
+    max-width: min(760px, calc(100% - 30px));
+}
+
+.ui-form-grid {
+    margin-bottom: 4px;
+}
+
+.ui-field-full {
+    grid-column: 1 / -1;
+}
+
+.ui-dialog .form-group small {
+    color: #8794a6;
+    font-size: 11px;
+}
+
+.ui-dialog textarea {
+    resize: vertical;
+    font-family: inherit;
+}
+
+.ui-dialog .form-message:not(:empty) {
+    margin-top: 14px;
+}
+
+.module-fieldset {
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid #e3e8ef;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.module-fieldset legend {
+    padding: 0 6px;
+    color: #344256;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.module-check {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #344256;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.module-check input {
+    width: 16px;
+    height: 16px;
+    accent-color: #142b4a;
+}
+
+.module-check-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 9px 14px;
+}
+
+.ui-check-field {
+    padding: 6px 0;
+}
+
+
+/* ============================================================
+   6. CUADRÍCULA SEMANAL (HORARIOS Y DISPONIBILIDAD)
+   ============================================================ */
+
+.ui-week-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: thin;
+}
+
+.ui-week-grid {
+    display: grid;
+    grid-template-columns: 62px repeat(5, minmax(110px, 1fr));
+    gap: 4px;
+    min-width: 640px;
+}
+
+.ui-week-day,
+.ui-week-hour,
+.ui-week-corner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #526176;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ui-week-day {
+    padding: 8px 4px;
+    border-radius: 7px;
+    background: #f3f6fa;
+}
+
+.ui-week-day-short {
+    display: none;
+}
+
+.ui-week-hour {
+    justify-content: flex-end;
+    padding-right: 6px;
+    color: #8794a6;
+}
+
+.ui-week-cell {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 5px 7px;
+    border: 1px dashed #e3e8ef;
+    border-radius: 7px;
+    background: #fbfcfd;
+    color: #8794a6;
+    font: inherit;
+    font-size: 10px;
+    text-align: left;
+    overflow: hidden;
+}
+
+button.ui-week-cell {
+    cursor: pointer;
+}
+
+button.ui-week-cell:hover {
+    border-color: #a9c0dc;
+    background: #f4f8fd;
+}
+
+.ui-week-cell strong,
+.ui-week-cell small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ui-week-cell strong {
+    font-size: 11px;
+}
+
+.ui-week-cell.is-available {
+    border: 1px solid #bfe3d2;
+    background: #edf8f3;
+    color: #216d52;
+    font-weight: 600;
+}
+
+.ui-week-cell.is-assigned,
+.ui-week-cell.is-class {
+    border: 1px solid #c9d9ee;
+    background: #eaf1fa;
+    color: #1d3b61;
+}
+
+.ui-week-cell.is-draft {
+    border: 1px dashed #e7cf99;
+    background: #fff8eb;
+    color: #7a5517;
+}
+
+.ui-week-cell.is-tutoring {
+    border: 1px solid #ddd0f0;
+    background: #f1ecf8;
+    color: #5d4389;
+}
+
+.ui-week-cell.is-busy {
+    border: 1px solid #f1cccc;
+    background: #fff1f1;
+    color: #a63737;
+}
+
+.ui-week-cell.is-past {
+    opacity: 0.4;
+}
+
+.ui-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-bottom: 12px;
+    color: #66758a;
+    font-size: 11px;
+}
+
+.ui-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ui-legend-swatch {
+    width: 14px;
+    height: 14px;
+    border: 1px dashed #d5dde8;
+    border-radius: 4px;
+    background: #fbfcfd;
+}
+
+.ui-legend-swatch.is-available { border: 1px solid #bfe3d2; background: #edf8f3; }
+.ui-legend-swatch.is-assigned,
+.ui-legend-swatch.is-class { border: 1px solid #c9d9ee; background: #eaf1fa; }
+.ui-legend-swatch.is-draft { border-color: #e7cf99; background: #fff8eb; }
+.ui-legend-swatch.is-tutoring { border: 1px solid #ddd0f0; background: #f1ecf8; }
+.ui-legend-swatch.is-busy { border: 1px solid #f1cccc; background: #fff1f1; }
+
+
+/* ============================================================
+   7. BANDEJA DE CORREOS SIMULADOS
+   ============================================================ */
+
+.ui-mail-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.ui-mail-item {
+    display: grid;
+    grid-template-columns: 10px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 1px solid #edf0f4;
+    border-radius: 8px;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.ui-mail-item:hover {
+    background: #f6f9fc;
+}
+
+.ui-mail-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+
+.ui-mail-item.is-unread .ui-mail-dot {
+    background: #3974b5;
+}
+
+.ui-mail-item.is-unread strong {
+    font-weight: 700;
+}
+
+.ui-mail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.ui-mail-content strong {
+    color: #25364b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.ui-mail-preview {
+    overflow: hidden;
+    color: #738196;
+    font-size: 12px;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.ui-mail-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.ui-mail-meta small {
+    color: #8794a6;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.nav-count {
+    min-width: 20px;
+    margin-left: auto;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: #d96b6b;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.nav-count:empty {
+    display: none;
+}
+
+.nav-link.is-locked {
+    opacity: 0.5;
+}
+
+.nav-link.is-locked::after {
+    content: "🔒";
+    margin-left: auto;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   8. TARJETAS PEQUEÑAS (PROYECTOS)
+   ============================================================ */
+
+.ui-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.ui-mini-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid #e3e8ef;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.ui-mini-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ui-mini-card p {
+    color: #526176;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.ui-mini-card small {
+    color: #8794a6;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   9. TIENDA ESCOLAR
+   ============================================================ */
+
+.ui-shop-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    align-items: start;
+    gap: 22px;
+}
+
+.ui-cart-card {
+    position: sticky;
+    top: 90px;
+}
+
+.ui-shop {
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.ui-shop:last-child {
+    border-bottom: none;
+}
+
+.ui-shop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+}
+
+.ui-shop-head > div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.ui-shop-head strong {
+    color: #142b4a;
+    font-size: 15px;
+}
+
+.ui-shop-head small {
+    color: #8794a6;
+    font-size: 11px;
+}
+
+.ui-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.ui-product {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px;
+    border: 1px solid #e3e8ef;
+    border-radius: 11px;
+    background: #fbfcfd;
+}
+
+.ui-product > small:first-of-type {
+    min-height: 16px;
+    color: #738196;
+    font-size: 11px;
+}
+
+.ui-product-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+}
+
+.ui-price {
+    color: #142b4a;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.ui-cart-list {
+    display: flex;
+    flex-direction: column;
+    margin: 10px 0;
+}
+
+.ui-cart-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 12px;
+}
+
+.ui-qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ui-qty-btn {
+    width: 26px;
+    height: 26px;
+    border: 1px solid #dfe5ed;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #142b4a;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ui-cart-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    color: #526176;
+    font-size: 13px;
+}
+
+.ui-cart-total strong {
+    color: #142b4a;
+}
+
+.ui-block-button {
+    width: 100%;
+    margin: 12px 0 10px;
+}
+
+
+/* ============================================================
+   10. DATOS DE PRUEBA (CONFIGURACIÓN)
+   ============================================================ */
+
+.demo-card code {
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: #f0f4f9;
+    color: #1d3b61;
+    font-size: 12px;
+}
+
+.demo-card .ui-notice {
+    margin-bottom: 14px;
+}
+
+
+/* ============================================================
+   11. ADAPTACIÓN A PANTALLAS
+   ============================================================ */
+
+@media (max-width: 1250px) {
+
+    .ui-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1100px) {
+
+    .ui-shop-layout,
+    .ui-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ui-cart-card {
+        position: static;
+    }
+
+}
+
+@media (max-width: 720px) {
+
+    .ui-week-day-long {
+        display: none;
+    }
+
+    .ui-week-day-short {
+        display: inline;
+    }
+
+    .ui-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ui-mail-item {
+        grid-template-columns: 10px minmax(0, 1fr);
+    }
+
+    .ui-mail-meta {
+        grid-column: 2;
+        flex-direction: row;
+        align-items: center;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .ui-kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .ui-progress-fill {
+        transition: none;
+    }
+
+}

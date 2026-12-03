@@ -1,0 +1,2363 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#142b4a"
+    >
+
+    <meta
+        name="description"
+        content="Panel de supervisión institucional de Escuela Digital."
+    >
+
+    <title>Panel general | Escuela Digital</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <link rel="stylesheet" href="../css/coordinador.css">
+
+    <link rel="stylesheet" href="../css/panel-coordinador.css">
+
+</head>
+
+<body class="dashboard-page">
+
+    <!-- =====================================================
+         VERIFICACIÓN DE SESIÓN
+         ===================================================== -->
+
+    <section
+        class="session-loading"
+        id="session-loading"
+        aria-live="polite"
+    >
+
+        <div class="session-loading-logo">
+            ED
+        </div>
+
+        <h2>Escuela Digital</h2>
+
+        <div
+            class="session-spinner"
+            aria-hidden="true"
+        ></div>
+
+        <p id="session-loading-message">
+            Verificando tu sesión institucional...
+        </p>
+
+        <a
+            href="../index.html"
+            id="session-return-link"
+            hidden
+        >
+            Regresar al inicio de sesión
+        </a>
+
+    </section>
+
+
+    <!-- =====================================================
+         APLICACIÓN PROTEGIDA
+         ===================================================== -->
+
+    <div
+        class="app-layout"
+        id="protected-app"
+        hidden
+    >
+
+        <!-- =================================================
+             MENÚ LATERAL
+             ================================================= -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <div class="sidebar-brand">
+
+                <div class="brand-logo">
+                    ED
+                </div>
+
+                <div class="brand-text">
+
+                    <h2>Escuela Digital</h2>
+
+                    <p>Portal universitario</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL DEL COORDINADOR -->
+
+            <div class="sidebar-profile">
+
+                <div
+                    class="sidebar-profile-avatar"
+                    id="sidebar-user-avatar"
+                >
+                    CO
+                </div>
+
+                <div class="sidebar-profile-information">
+
+                    <strong id="sidebar-user-name">
+                        Coordinador
+                    </strong>
+
+                    <small>
+                        Coordinación general
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN PRINCIPAL -->
+
+            <nav
+                class="sidebar-nav"
+                aria-label="Navegación institucional"
+            >
+
+                <div class="sidebar-section-title">
+                    GENERAL
+                </div>
+
+                <a
+                    href="panel-coordinador.html"
+                    class="nav-link active"
+                    aria-current="page"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+
+                    <span>Panel general</span>
+
+                </a>
+
+                <a
+                    href="coordinador.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                        <path d="M17 3a4 4 0 0 1 0 8"/>
+                        <path d="M22 21v-2a7 7 0 0 0-4-6"/>
+                    </svg>
+
+                    <span>Usuarios</span>
+
+                </a>
+
+                <a
+                    href="administradores.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+
+                    <span>Administradores</span>
+
+                </a>
+
+
+                <div class="sidebar-section-title">
+                    COMUNICACIÓN
+                </div>
+
+                <a
+                    href="avisos.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="m3 11 18-6v14L3 13z"/>
+                        <path d="M7 14l2 7h4l-2-6"/>
+                    </svg>
+
+                    <span>Avisos</span>
+
+                </a>
+
+                <a
+                    href="calendario.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M16 3v4M8 3v4M3 10h18"/>
+                    </svg>
+
+                    <span>Calendario</span>
+
+                </a>
+
+
+                <div class="sidebar-section-title">
+                    SUPERVISIÓN
+                </div>
+
+                <a
+                    href="reportes.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M3 3v18h18"/>
+                        <path d="M8 16v-5M13 16V6M18 16V9"/>
+                    </svg>
+
+                    <span>Reportes</span>
+
+                </a>
+
+                <a
+                    href="auditoria.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <rect x="5" y="4" width="14" height="17" rx="2"/>
+                        <rect x="9" y="2" width="6" height="4" rx="1"/>
+                        <path d="M9 11h6M9 15h6"/>
+                    </svg>
+
+                    <span>Auditoría</span>
+
+                </a>
+
+                <a
+                    href="supervision.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                    <span>Vista supervisora</span>
+
+                </a>
+
+
+                <div class="sidebar-section-title">
+                    SISTEMA
+                </div>
+
+                <a
+                    href="configuracion.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                        <path d="m5 5 3 3m8 8 3 3M5 19l3-3m8-8 3-3"/>
+                    </svg>
+
+                    <span>Configuración</span>
+
+                </a>
+
+            </nav>
+
+
+            <!-- ESTADO DEL SISTEMA -->
+
+            <div class="sidebar-bottom">
+
+                <div class="database-status">
+
+                    <span
+                        class="status-dot"
+                        id="db-dot"
+                    ></span>
+
+                    <div>
+
+                        <strong id="db-status">
+                            Conectando...
+                        </strong>
+
+                        <small>
+                            Almacenamiento local
+                        </small>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="sidebar-logout-button"
+                    id="sidebar-logout-button"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M10 17l5-5-5-5"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+                    </svg>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+                <div class="sidebar-version">
+                    Escuela Digital · Coordinación
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             CONTENIDO PRINCIPAL
+             ================================================= -->
+
+        <main class="main-content">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Abrir menú"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                    >
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+
+                        <span>Portal</span>
+
+                        <span>/</span>
+
+                        <span>Coordinación</span>
+
+                        <span>/</span>
+
+                        <strong>Panel general</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="environment-tag">
+                        COORDINACIÓN
+                    </span>
+
+                    <div class="account-container">
+
+                        <button
+                            type="button"
+                            class="account-trigger"
+                            id="account-trigger"
+                            aria-expanded="false"
+                            aria-controls="account-menu"
+                        >
+
+                            <div
+                                class="user-avatar"
+                                id="current-user-avatar"
+                            >
+                                CO
+                            </div>
+
+                            <div class="account-trigger-information">
+
+                                <strong id="current-user-name">
+                                    Coordinador
+                                </strong>
+
+                                <small>
+                                    Coordinación general
+                                </small>
+
+                            </div>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+
+                        </button>
+
+                        <div
+                            class="account-menu"
+                            id="account-menu"
+                            hidden
+                        >
+
+                            <div class="account-menu-header">
+
+                                <strong id="account-menu-name">
+                                    Coordinador
+                                </strong>
+
+                                <small id="account-menu-email">
+                                    —
+                                </small>
+
+                            </div>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button
+                                type="button"
+                                id="my-profile-button"
+                            >
+                                Mi perfil
+                            </button>
+
+                            <button
+                                type="button"
+                                id="change-password-button"
+                            >
+                                Cambiar contraseña
+                            </button>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button
+                                type="button"
+                                class="account-logout"
+                                id="logout-button"
+                            >
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =============================================
+                 CONTENIDO DEL PANEL
+                 ============================================= -->
+
+            <section class="page-content dashboard-content">
+
+                <!-- ENCABEZADO -->
+
+                <div class="module-header dashboard-header">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            RESUMEN INSTITUCIONAL
+                        </div>
+
+                        <h1>Panel general</h1>
+
+                        <p class="welcome-description">
+
+                            Consulta y supervisa la actividad
+                            de Escuela Digital.
+
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="button-secondary"
+                        id="refresh-dashboard-button"
+                    >
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M20 11a8 8 0 1 0-2 6"/>
+                            <path d="M20 4v7h-7"/>
+                        </svg>
+
+                        Actualizar información
+
+                    </button>
+
+                </div>
+
+
+                <!-- MENSAJES DE ESTADO -->
+
+                <div
+                    class="dashboard-message"
+                    id="dashboard-message"
+                    role="alert"
+                    hidden
+                ></div>
+
+
+                <!-- =========================================
+                     BIENVENIDA INSTITUCIONAL
+                     ========================================= -->
+
+                <section class="dashboard-welcome">
+
+                    <div class="dashboard-welcome-decoration"
+                         aria-hidden="true">
+                    </div>
+
+                    <div class="dashboard-welcome-content">
+
+                        <span class="dashboard-welcome-label">
+                            PORTAL DE COORDINACIÓN GENERAL
+                        </span>
+
+                        <h2 id="welcome-user">
+                            Bienvenido a Escuela Digital
+                        </h2>
+
+                        <p>
+
+                            Desde este espacio puedes supervisar
+                            los registros institucionales,
+                            consultar indicadores y acceder
+                            a los módulos administrativos.
+
+                        </p>
+
+                        <div class="dashboard-welcome-actions">
+
+                            <a
+                                href="coordinador.html"
+                                class="dashboard-light-button"
+                            >
+                                Administrar usuarios
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-date-card">
+
+                        <span id="dashboard-weekday">
+                            —
+                        </span>
+
+                        <strong id="dashboard-day">
+                            —
+                        </strong>
+
+                        <span id="dashboard-month-year">
+                            —
+                        </span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     INDICADORES PRINCIPALES
+                     ========================================= -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="indicators-title"
+                >
+
+                    <div class="dashboard-section-heading">
+
+                        <div>
+
+                            <div class="eyebrow">
+                                INFORMACIÓN GENERAL
+                            </div>
+
+                            <h2 id="indicators-title">
+                                Indicadores institucionales
+                            </h2>
+
+                        </div>
+
+                        <span class="dashboard-live-label">
+
+                            <span></span>
+
+                            Datos locales
+
+                        </span>
+
+                    </div>
+
+                    <div class="dashboard-kpi-grid">
+
+
+                        <!-- TOTAL DE USUARIOS -->
+
+                        <article class="dashboard-kpi-card">
+
+                            <div class="dashboard-kpi-header">
+
+                                <span>Usuarios registrados</span>
+
+                                <div class="dashboard-kpi-icon icon-blue">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                                        <path d="M17 3a4 4 0 0 1 0 8"/>
+                                        <path d="M22 21v-2a7 7 0 0 0-4-6"/>
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-total-users"
+                            >
+                                —
+                            </strong>
+
+                            <small>
+                                Todos los perfiles institucionales
+                            </small>
+
+                        </article>
+
+
+                        <!-- USUARIOS ACTIVOS -->
+
+                        <article class="dashboard-kpi-card">
+
+                            <div class="dashboard-kpi-header">
+
+                                <span>Usuarios activos</span>
+
+                                <div class="dashboard-kpi-icon icon-green">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                                        <path d="m16 12 2 2 4-4"/>
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-active-users"
+                            >
+                                —
+                            </strong>
+
+                            <small id="kpi-active-description">
+                                Calculando cuentas activas...
+                            </small>
+
+                        </article>
+
+
+                        <!-- ALUMNOS -->
+
+                        <article class="dashboard-kpi-card">
+
+                            <div class="dashboard-kpi-header">
+
+                                <span>Alumnos activos</span>
+
+                                <div class="dashboard-kpi-icon icon-purple">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m2 9 10-5 10 5-10 5z"/>
+                                        <path d="M6 11v6c4 3 8 3 12 0v-6"/>
+                                        <path d="M22 9v7"/>
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-students"
+                            >
+                                —
+                            </strong>
+
+                            <small>
+                                Cuentas estudiantiles habilitadas
+                            </small>
+
+                        </article>
+
+
+                        <!-- DOCENTES -->
+
+                        <article class="dashboard-kpi-card">
+
+                            <div class="dashboard-kpi-header">
+
+                                <span>Docentes activos</span>
+
+                                <div class="dashboard-kpi-icon icon-teal">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="3" y="3" width="18" height="13" rx="2"/>
+                                        <path d="M8 21h8M12 16v5"/>
+                                        <path d="M7 7h10M7 11h6"/>
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-teachers"
+                            >
+                                —
+                            </strong>
+
+                            <small>
+                                Cuentas docentes habilitadas
+                            </small>
+
+                        </article>
+
+
+                        <!-- AVISOS -->
+
+                        <article class="dashboard-kpi-card">
+
+                            <div class="dashboard-kpi-header">
+
+                                <span>Avisos registrados</span>
+
+                                <div class="dashboard-kpi-icon icon-orange">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m3 11 18-6v14L3 13z"/>
+                                        <path d="M7 14l2 7h4l-2-6"/>
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-notices"
+                            >
+                                —
+                            </strong>
+
+                            <small>
+                                Registros de comunicación
+                            </small>
+
+                        </article>
+
+
+                        <!-- EVENTOS -->
+
+                        <article class="dashboard-kpi-card">
+
+                            <div class="dashboard-kpi-header">
+
+                                <span>Próximos eventos</span>
+
+                                <div class="dashboard-kpi-icon icon-blue">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                        <path d="M8 3v4M16 3v4M3 10h18"/>
+                                    </svg>
+
+                                </div>
+
+                            </div>
+
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-events"
+                            >
+                                —
+                            </strong>
+
+                            <small>
+                                Eventos programados por iniciar
+                            </small>
+
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     DISTRIBUCIÓN DE USUARIOS
+                     ========================================= -->
+
+                <div class="dashboard-analysis-grid">
+
+                    <section class="content-card dashboard-chart-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <div class="eyebrow">
+                                    COMUNIDAD UNIVERSITARIA
+                                </div>
+
+                                <h2>
+                                    Distribución por perfiles
+                                </h2>
+
+                            </div>
+
+                            <span class="dashboard-card-label">
+                                5 perfiles
+                            </span>
+
+                        </div>
+
+                        <p class="dashboard-card-description">
+
+                            Proporción de cuentas registradas
+                            según su perfil institucional.
+
+                        </p>
+
+                        <div class="role-distribution">
+
+
+                            <!-- COORDINADORES -->
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-header">
+
+                                    <div class="distribution-name">
+
+                                        <span class="distribution-dot color-coordinador"></span>
+
+                                        Coordinación
+
+                                    </div>
+
+                                    <div class="distribution-values">
+
+                                        <strong id="distribution-coordinador-count">
+                                            —
+                                        </strong>
+
+                                        <small id="distribution-coordinador-percent">
+                                            —
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div
+                                    class="distribution-track"
+                                    role="progressbar"
+                                    aria-label="Proporción de coordinadores"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    id="distribution-coordinador-track"
+                                >
+
+                                    <div
+                                        class="distribution-fill color-coordinador"
+                                        id="distribution-coordinador-bar"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- VINCULACIÓN -->
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-header">
+
+                                    <div class="distribution-name">
+
+                                        <span class="distribution-dot color-vinculacion"></span>
+
+                                        Vinculación
+
+                                    </div>
+
+                                    <div class="distribution-values">
+
+                                        <strong id="distribution-vinculacion-count">
+                                            —
+                                        </strong>
+
+                                        <small id="distribution-vinculacion-percent">
+                                            —
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div
+                                    class="distribution-track"
+                                    role="progressbar"
+                                    aria-label="Proporción de vinculación"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    id="distribution-vinculacion-track"
+                                >
+
+                                    <div
+                                        class="distribution-fill color-vinculacion"
+                                        id="distribution-vinculacion-bar"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ADMINISTRACIÓN -->
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-header">
+
+                                    <div class="distribution-name">
+
+                                        <span class="distribution-dot color-administracion"></span>
+
+                                        Administración
+
+                                    </div>
+
+                                    <div class="distribution-values">
+
+                                        <strong id="distribution-administracion-count">
+                                            —
+                                        </strong>
+
+                                        <small id="distribution-administracion-percent">
+                                            —
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div
+                                    class="distribution-track"
+                                    role="progressbar"
+                                    aria-label="Proporción de administración"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    id="distribution-administracion-track"
+                                >
+
+                                    <div
+                                        class="distribution-fill color-administracion"
+                                        id="distribution-administracion-bar"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- DOCENTES -->
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-header">
+
+                                    <div class="distribution-name">
+
+                                        <span class="distribution-dot color-docente"></span>
+
+                                        Docentes
+
+                                    </div>
+
+                                    <div class="distribution-values">
+
+                                        <strong id="distribution-docente-count">
+                                            —
+                                        </strong>
+
+                                        <small id="distribution-docente-percent">
+                                            —
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div
+                                    class="distribution-track"
+                                    role="progressbar"
+                                    aria-label="Proporción de docentes"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    id="distribution-docente-track"
+                                >
+
+                                    <div
+                                        class="distribution-fill color-docente"
+                                        id="distribution-docente-bar"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <!-- ALUMNOS -->
+
+                            <div class="distribution-item">
+
+                                <div class="distribution-header">
+
+                                    <div class="distribution-name">
+
+                                        <span class="distribution-dot color-alumno"></span>
+
+                                        Alumnos
+
+                                    </div>
+
+                                    <div class="distribution-values">
+
+                                        <strong id="distribution-alumno-count">
+                                            —
+                                        </strong>
+
+                                        <small id="distribution-alumno-percent">
+                                            —
+                                        </small>
+
+                                    </div>
+
+                                </div>
+
+                                <div
+                                    class="distribution-track"
+                                    role="progressbar"
+                                    aria-label="Proporción de alumnos"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    id="distribution-alumno-track"
+                                >
+
+                                    <div
+                                        class="distribution-fill color-alumno"
+                                        id="distribution-alumno-bar"
+                                    ></div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-chart-footer">
+
+                            <span>Total de usuarios registrados</span>
+
+                            <strong id="distribution-total">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- =====================================
+                         ESTADO DE CUENTAS
+                         ===================================== -->
+
+                    <section class="content-card dashboard-accounts-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <div class="eyebrow">
+                                    CONTROL DE ACCESO
+                                </div>
+
+                                <h2>Estado de las cuentas</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div class="account-chart-container">
+
+                            <div
+                                class="account-donut"
+                                id="account-donut"
+                                role="img"
+                                aria-label="Distribución de cuentas activas e inactivas"
+                            >
+
+                                <div class="account-donut-center">
+
+                                    <strong id="account-active-percent">
+                                        —
+                                    </strong>
+
+                                    <small>
+                                        Cuentas activas
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+                        <div class="account-chart-legend">
+
+                            <div class="account-legend-item">
+
+                                <span class="legend-dot legend-active"></span>
+
+                                <span>Activas</span>
+
+                                <strong id="account-active-count">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="account-legend-item">
+
+                                <span class="legend-dot legend-inactive"></span>
+
+                                <span>Inactivas</span>
+
+                                <strong id="account-inactive-count">
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <div class="account-credentials-summary">
+
+                            <div>
+
+                                <span>
+                                    Credenciales configuradas
+                                </span>
+
+                                <strong id="credentials-configured-count">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div>
+
+                                <span>
+                                    Credenciales pendientes
+                                </span>
+
+                                <strong
+                                    class="dashboard-warning-text"
+                                    id="credentials-pending-count"
+                                >
+                                    —
+                                </strong>
+
+                            </div>
+
+                        </div>
+
+                        <a
+                            href="coordinador.html"
+                            class="dashboard-text-link"
+                        >
+                            Administrar cuentas
+                            <span aria-hidden="true">→</span>
+                        </a>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =========================================
+                     ACCESOS RÁPIDOS
+                     ========================================= -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="quick-access-title"
+                >
+
+                    <div class="dashboard-section-heading">
+
+                        <div>
+
+                            <div class="eyebrow">
+                                HERRAMIENTAS ADMINISTRATIVAS
+                            </div>
+
+                            <h2 id="quick-access-title">
+                                Accesos rápidos
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="quick-access-grid">
+
+
+                        <a
+                            href="coordinador.html"
+                            class="quick-access-card"
+                        >
+
+                            <div class="quick-access-icon icon-blue">
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    aria-hidden="true"
+                                >
+                                    <circle cx="9" cy="7" r="4"/>
+                                    <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                                    <path d="M19 8v6M16 11h6"/>
+                                </svg>
+                            </div>
+
+                            <div class="quick-access-information">
+
+                                <strong>Gestionar usuarios</strong>
+
+                                <small>
+                                    Cuentas, perfiles y credenciales
+                                </small>
+
+                            </div>
+
+                            <span class="quick-access-arrow"
+                                  aria-hidden="true">
+                                →
+                            </span>
+
+                        </a>
+
+
+                        <a
+                            href="avisos.html"
+                            class="quick-access-card"
+                        >
+
+                            <div class="quick-access-icon icon-orange">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="m3 11 18-6v14L3 13z"/>
+                                    <path d="M7 14l2 7h4l-2-6"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="quick-access-information">
+
+                                <strong>Publicar aviso</strong>
+
+                                <small>
+                                    Comunicación institucional
+                                </small>
+
+                            </div>
+
+                            <span class="quick-access-arrow"
+                                  aria-hidden="true">
+                                →
+                            </span>
+
+                        </a>
+
+
+                        <a
+                            href="calendario.html"
+                            class="quick-access-card"
+                        >
+
+                            <div class="quick-access-icon icon-teal">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                    <path d="M8 3v4M16 3v4M3 10h18"/>
+                                    <path d="M12 13v5M9.5 15.5h5"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="quick-access-information">
+
+                                <strong>Programar evento</strong>
+
+                                <small>
+                                    Calendario y actividades
+                                </small>
+
+                            </div>
+
+                            <span class="quick-access-arrow"
+                                  aria-hidden="true">
+                                →
+                            </span>
+
+                        </a>
+
+
+                        <a
+                            href="reportes.html"
+                            class="quick-access-card"
+                        >
+
+                            <div class="quick-access-icon icon-purple">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M3 3v18h18"/>
+                                    <path d="M8 16v-5M13 16V6M18 16V9"/>
+                                </svg>
+
+                            </div>
+
+                            <div class="quick-access-information">
+
+                                <strong>Consultar reportes</strong>
+
+                                <small>
+                                    Indicadores y estadísticas
+                                </small>
+
+                            </div>
+
+                            <span class="quick-access-arrow"
+                                  aria-hidden="true">
+                                →
+                            </span>
+
+                        </a>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     ACTIVIDAD RECIENTE Y USUARIOS
+                     ========================================= -->
+
+                <div class="dashboard-detail-grid">
+
+
+                    <!-- ACTIVIDAD RECIENTE -->
+
+                    <section class="content-card dashboard-activity-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <div class="eyebrow">
+                                    SUPERVISIÓN
+                                </div>
+
+                                <h2>Actividad reciente</h2>
+
+                            </div>
+
+                            <span class="dashboard-card-label">
+                                Últimos 8 registros
+                            </span>
+
+                        </div>
+
+                        <p class="dashboard-card-description">
+
+                            Operaciones registradas en la
+                            auditoría institucional.
+
+                        </p>
+
+                        <div
+                            class="activity-list"
+                            id="recent-activity-list"
+                            aria-live="polite"
+                        >
+
+                            <div class="dashboard-empty-state">
+
+                                Consultando actividad reciente...
+
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-card-footer">
+
+                            <a
+                                href="auditoria.html"
+                                class="dashboard-text-link"
+                            >
+                                Consultar auditoría completa
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ÚLTIMOS USUARIOS -->
+
+                    <section class="content-card dashboard-users-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <div class="eyebrow">
+                                    DIRECTORIO INSTITUCIONAL
+                                </div>
+
+                                <h2>Usuarios recientes</h2>
+
+                            </div>
+
+                            <span class="dashboard-card-label">
+                                Últimos 5 registros
+                            </span>
+
+                        </div>
+
+                        <p class="dashboard-card-description">
+
+                            Cuentas incorporadas recientemente
+                            a Escuela Digital.
+
+                        </p>
+
+                        <div
+                            class="recent-users-list"
+                            id="recent-users-list"
+                            aria-live="polite"
+                        >
+
+                            <div class="dashboard-empty-state">
+
+                                Consultando usuarios...
+
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-card-footer">
+
+                            <a
+                                href="coordinador.html"
+                                class="dashboard-text-link"
+                            >
+                                Ver todos los usuarios
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =========================================
+                     AVISOS Y EVENTOS
+                     ========================================= -->
+
+                <div class="dashboard-detail-grid">
+
+
+                    <!-- AVISOS RECIENTES -->
+
+                    <section class="content-card dashboard-notices-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <div class="eyebrow">
+                                    COMUNICACIÓN
+                                </div>
+
+                                <h2>Avisos recientes</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="dashboard-notices-list"
+                            id="recent-notices-list"
+                            aria-live="polite"
+                        >
+
+                            <div class="dashboard-empty-state">
+
+                                Consultando avisos institucionales...
+
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-card-footer">
+
+                            <a
+                                href="avisos.html"
+                                class="dashboard-text-link"
+                            >
+                                Administrar avisos
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- PRÓXIMOS EVENTOS -->
+
+                    <section class="content-card dashboard-events-card">
+
+                        <div class="card-heading">
+
+                            <div>
+
+                                <div class="eyebrow">
+                                    AGENDA INSTITUCIONAL
+                                </div>
+
+                                <h2>Próximos eventos</h2>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="dashboard-events-list"
+                            id="upcoming-events-list"
+                            aria-live="polite"
+                        >
+
+                            <div class="dashboard-empty-state">
+
+                                Consultando calendario...
+
+                            </div>
+
+                        </div>
+
+                        <div class="dashboard-card-footer">
+
+                            <a
+                                href="calendario.html"
+                                class="dashboard-text-link"
+                            >
+                                Consultar calendario
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+
+                <!-- =========================================
+                     ESTADO DEL SISTEMA
+                     ========================================= -->
+
+                <section class="content-card dashboard-system-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <div class="eyebrow">
+                                INFORMACIÓN TÉCNICA
+                            </div>
+
+                            <h2>Estado de Escuela Digital</h2>
+
+                        </div>
+
+                        <span
+                            class="system-status-badge"
+                            id="system-status-badge"
+                        >
+                            Verificando
+                        </span>
+
+                    </div>
+
+                    <div class="system-information-grid">
+
+                        <div class="system-information-item">
+
+                            <span>Motor de almacenamiento</span>
+
+                            <strong>IndexedDB</strong>
+
+                        </div>
+
+                        <div class="system-information-item">
+
+                            <span>Base de datos</span>
+
+                            <strong id="system-database-name">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="system-information-item">
+
+                            <span>Versión de base de datos</span>
+
+                            <strong id="system-database-version">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="system-information-item">
+
+                            <span>Registros de auditoría</span>
+
+                            <strong id="system-audit-count">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="system-information-item">
+
+                            <span>Espacio utilizado estimado</span>
+
+                            <strong id="system-storage-usage">
+                                —
+                            </strong>
+
+                        </div>
+
+                        <div class="system-information-item">
+
+                            <span>Última actualización</span>
+
+                            <strong id="system-last-update">
+                                —
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                    <div class="system-local-information">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            stroke-linecap="round"
+                            aria-hidden="true"
+                        >
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v5M12 7h.01"/>
+                        </svg>
+
+                        <p>
+
+                            Escuela Digital funciona actualmente
+                            en un entorno de almacenamiento local.
+                            La información se conserva en este
+                            navegador y no se sincroniza con otros
+                            dispositivos.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="page-footer dashboard-footer">
+
+                    <span>
+                        Escuela Digital · Coordinación General
+                    </span>
+
+                    <span>
+
+                        © <span id="current-year"></span>
+
+                        · Plataforma universitaria
+
+                    </span>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         VENTANA DE PERFIL PERSONAL
+         ===================================================== -->
+
+    <dialog
+        class="module-dialog"
+        id="profile-dialog"
+        aria-labelledby="profile-dialog-title"
+    >
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    CUENTA INSTITUCIONAL
+                </div>
+
+                <h2 id="profile-dialog-title">
+                    Mi perfil
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="dialog-close-button"
+                data-close-dialog="profile-dialog"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <div class="profile-identity">
+
+                <div
+                    class="profile-large-avatar"
+                    id="profile-avatar"
+                >
+                    CO
+                </div>
+
+                <div>
+
+                    <h3 id="profile-name">
+                        —
+                    </h3>
+
+                    <p id="profile-role">
+                        —
+                    </p>
+
+                </div>
+
+            </div>
+
+            <dl class="profile-details">
+
+                <div>
+
+                    <dt>Correo electrónico</dt>
+
+                    <dd id="profile-email">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Identificador institucional</dt>
+
+                    <dd id="profile-code">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Estado de la cuenta</dt>
+
+                    <dd id="profile-status">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Fecha de registro</dt>
+
+                    <dd id="profile-created">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Último cambio de contraseña</dt>
+
+                    <dd id="profile-password-date">—</dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button
+                type="button"
+                class="button-secondary"
+                data-close-dialog="profile-dialog"
+            >
+                Cerrar
+            </button>
+
+            <a
+                href="coordinador.html"
+                class="button-primary"
+            >
+                Administrar mi cuenta
+            </a>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         VENTANA DE CAMBIO DE CONTRASEÑA
+         ===================================================== -->
+
+    <dialog
+        class="module-dialog"
+        id="change-password-dialog"
+        aria-labelledby="change-password-title"
+    >
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    SEGURIDAD DE LA CUENTA
+                </div>
+
+                <h2 id="change-password-title">
+                    Cambiar contraseña
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="dialog-close-button"
+                data-close-dialog="change-password-dialog"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form
+            id="change-password-form"
+            method="post"
+        >
+
+            <div class="module-dialog-body">
+
+                <div class="credentials-information">
+
+                    Al cambiar tu contraseña, deberás
+                    iniciar sesión nuevamente.
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="current-password">
+                        Contraseña actual
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="current-password"
+                            autocomplete="current-password"
+                            maxlength="128"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-visibility"
+                            data-password-target="current-password"
+                            aria-pressed="false"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="new-password">
+                        Nueva contraseña
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="new-password"
+                            autocomplete="new-password"
+                            minlength="12"
+                            maxlength="128"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-visibility"
+                            data-password-target="new-password"
+                            aria-pressed="false"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                    <small>
+                        Utiliza al menos 12 caracteres.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm-new-password">
+                        Confirmar nueva contraseña
+                    </label>
+
+                    <div class="password-field">
+
+                        <input
+                            type="password"
+                            id="confirm-new-password"
+                            autocomplete="new-password"
+                            minlength="12"
+                            maxlength="128"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-visibility"
+                            data-password-target="confirm-new-password"
+                            aria-pressed="false"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p
+                    class="form-message"
+                    id="change-password-message"
+                    role="alert"
+                ></p>
+
+            </div>
+
+            <div class="module-dialog-footer">
+
+                <button
+                    type="button"
+                    class="button-secondary"
+                    data-close-dialog="change-password-dialog"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="button-primary"
+                    id="save-change-password-button"
+                >
+                    Guardar contraseña
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         CONFIRMACIÓN DE CIERRE DE SESIÓN
+         ===================================================== -->
+
+    <dialog
+        class="module-dialog confirmation-dialog"
+        id="logout-dialog"
+        aria-labelledby="logout-dialog-title"
+    >
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <div class="eyebrow">
+                    CUENTA INSTITUCIONAL
+                </div>
+
+                <h2 id="logout-dialog-title">
+                    Cerrar sesión
+                </h2>
+
+            </div>
+
+            <button
+                type="button"
+                class="dialog-close-button"
+                data-close-dialog="logout-dialog"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <p>
+                ¿Deseas cerrar tu sesión en Escuela Digital?
+            </p>
+
+            <p class="dialog-secondary-text">
+
+                Los registros guardados permanecerán
+                disponibles en la base de datos local.
+
+            </p>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button
+                type="button"
+                class="button-secondary"
+                data-close-dialog="logout-dialog"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                class="button-danger"
+                id="confirm-logout-button"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         NOTIFICACIONES
+         ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT DESACTIVADO
+         ===================================================== -->
+
+    <noscript>
+
+        <div class="noscript-warning">
+
+            Escuela Digital necesita JavaScript
+            para funcionar correctamente.
+
+        </div>
+
+    </noscript>
+
+
+    <!-- =====================================================
+         DEPENDENCIAS JAVASCRIPT
+         ===================================================== -->
+
+    <script src="../js/database.js"></script>
+
+    <script src="../js/auth.js"></script>
+
+    <script src="../js/panel-coordinador.js"></script>
+
+</body>
+
+</html>

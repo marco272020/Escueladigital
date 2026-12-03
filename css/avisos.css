@@ -1,0 +1,2546 @@
+
+/* ============================================================
+   ESCUELA DIGITAL
+   ARCHIVO: avisos.css
+   MÓDULO: AVISOS INSTITUCIONALES
+   ============================================================ */
+
+
+/* ============================================================
+   1. VARIABLES DEL MÓDULO
+   ============================================================ */
+
+.notices-page {
+    --notice-primary: #142b4a;
+    --notice-primary-light: #3974b5;
+    --notice-background: #f5f7fa;
+    --notice-surface: #ffffff;
+    --notice-text: #1e293b;
+    --notice-muted: #64748b;
+    --notice-border: #e2e8f0;
+
+    --notice-blue: #2563eb;
+    --notice-blue-soft: #eff6ff;
+
+    --notice-green: #15803d;
+    --notice-green-soft: #ecfdf3;
+
+    --notice-orange: #b45309;
+    --notice-orange-soft: #fff7ed;
+
+    --notice-red: #b91c1c;
+    --notice-red-soft: #fef2f2;
+
+    --notice-purple: #7c3aed;
+    --notice-purple-soft: #f5f3ff;
+
+    --notice-neutral: #475569;
+    --notice-neutral-soft: #f1f5f9;
+
+    --notice-radius: 12px;
+    --notice-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    --notice-transition: 180ms ease;
+
+    background: var(--notice-background);
+    color: var(--notice-text);
+}
+
+.notices-page [hidden] {
+    display: none !important;
+}
+
+.notices-page *,
+.notices-page *::before,
+.notices-page *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   2. CONTENIDO PRINCIPAL
+   ============================================================ */
+
+.notices-content {
+    width: 100%;
+    min-width: 0;
+    max-width: 1920px;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+.notices-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+}
+
+.notices-header > div {
+    min-width: 0;
+}
+
+.notices-header .eyebrow {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--notice-primary-light);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.5px;
+}
+
+.notices-header h1 {
+    margin: 0 0 9px;
+    color: var(--notice-primary);
+    font-size: clamp(25px, 2.5vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+}
+
+.notices-header p {
+    max-width: 720px;
+    margin: 0;
+    color: var(--notice-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.notices-header > button {
+    flex-shrink: 0;
+}
+
+.notices-page .button-primary,
+.notices-page .button-secondary,
+.notices-page .button-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+        background var(--notice-transition),
+        border-color var(--notice-transition),
+        box-shadow var(--notice-transition);
+}
+
+.notices-page .button-primary svg,
+.notices-page .button-secondary svg,
+.notices-page .button-danger svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.notices-page button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.notices-page button:focus-visible,
+.notices-page a:focus-visible {
+    outline: 3px solid rgba(57, 116, 181, 0.35);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   3. MENSAJES GENERALES
+   ============================================================ */
+
+.notices-message {
+    margin-bottom: 22px;
+    padding: 15px 18px;
+    border: 1px solid var(--notice-border);
+    border-radius: 9px;
+    background: var(--notice-surface);
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.notices-message.success {
+    color: var(--notice-green);
+    border-color: #bbf7d0;
+    background: var(--notice-green-soft);
+}
+
+.notices-message.warning {
+    color: var(--notice-orange);
+    border-color: #fed7aa;
+    background: var(--notice-orange-soft);
+}
+
+.notices-message.error {
+    color: var(--notice-red);
+    border-color: #fecaca;
+    background: var(--notice-red-soft);
+}
+
+.notices-message.info {
+    color: var(--notice-blue);
+    border-color: #bfdbfe;
+    background: var(--notice-blue-soft);
+}
+
+
+/* ============================================================
+   4. TARJETAS DE ESTADÍSTICAS
+   ============================================================ */
+
+.notice-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.notice-stat-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 148px;
+    padding: 19px;
+    border: 1px solid var(--notice-border);
+    border-radius: var(--notice-radius);
+    background: var(--notice-surface);
+    box-shadow: var(--notice-shadow);
+    transition:
+        border-color var(--notice-transition),
+        box-shadow var(--notice-transition);
+}
+
+.notice-stat-card:hover {
+    border-color: #cbd5e1;
+    box-shadow: 0 5px 16px rgba(15, 23, 42, 0.055);
+}
+
+.notice-stat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.notice-stat-header > span {
+    color: var(--notice-muted);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+
+.notice-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 10px;
+}
+
+.notice-stat-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.notice-stat-card > strong {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--notice-primary);
+    font-size: 32px;
+    font-weight: 750;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+}
+
+.notice-stat-card > small {
+    margin-top: auto;
+    color: var(--notice-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   5. COLORES DE ICONOS
+   ============================================================ */
+
+.notices-page .icon-blue {
+    color: var(--notice-blue);
+    background: var(--notice-blue-soft);
+}
+
+.notices-page .icon-green {
+    color: var(--notice-green);
+    background: var(--notice-green-soft);
+}
+
+.notices-page .icon-orange {
+    color: var(--notice-orange);
+    background: var(--notice-orange-soft);
+}
+
+.notices-page .icon-red {
+    color: var(--notice-red);
+    background: var(--notice-red-soft);
+}
+
+.notices-page .icon-purple {
+    color: var(--notice-purple);
+    background: var(--notice-purple-soft);
+}
+
+.notices-page .icon-neutral {
+    color: var(--notice-neutral);
+    background: var(--notice-neutral-soft);
+}
+
+
+/* ============================================================
+   6. DIRECTORIO DE AVISOS
+   ============================================================ */
+
+.notices-directory {
+    min-width: 0;
+    margin-bottom: 24px;
+    padding: 25px;
+    border: 1px solid var(--notice-border);
+    border-radius: var(--notice-radius);
+    background: var(--notice-surface);
+    box-shadow: var(--notice-shadow);
+}
+
+.notices-directory > .card-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.notices-directory .card-heading .eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--notice-primary-light);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.notices-directory .card-heading h2 {
+    margin: 0 0 7px;
+    color: var(--notice-primary);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.notices-directory .card-heading p {
+    margin: 0;
+    color: var(--notice-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* ============================================================
+   7. FILTROS
+   ============================================================ */
+
+.notice-filters {
+    display: grid;
+    grid-template-columns:
+        minmax(200px, 1.6fr)
+        repeat(4, minmax(110px, 1fr));
+    align-items: end;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 19px;
+    border: 1px solid var(--notice-border);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.notice-filters .form-group {
+    min-width: 0;
+    margin: 0;
+}
+
+.notice-filters label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.notice-filters input,
+.notice-filters select {
+    width: 100%;
+    min-width: 0;
+    min-height: 41px;
+    padding: 10px 12px;
+    border: 1px solid #dbe2ea;
+    border-radius: 7px;
+    background: var(--notice-surface);
+    color: var(--notice-text);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition:
+        border-color var(--notice-transition),
+        box-shadow var(--notice-transition);
+}
+
+.notice-filters input:focus,
+.notice-filters select:focus {
+    border-color: var(--notice-primary-light);
+    box-shadow: 0 0 0 3px rgba(57, 116, 181, 0.1);
+}
+
+.notice-filters input::placeholder {
+    color: #94a3b8;
+}
+
+.notice-search-field {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.notice-search-field > svg {
+    position: absolute;
+    left: 12px;
+    width: 17px;
+    height: 17px;
+    color: var(--notice-muted);
+    pointer-events: none;
+}
+
+.notice-search-field > input {
+    padding-left: 37px;
+}
+
+.notice-filters select {
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   8. BARRA DE HERRAMIENTAS
+   ============================================================ */
+
+.notice-directory-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--notice-border);
+}
+
+.notice-directory-toolbar > p {
+    margin: 0;
+    color: var(--notice-muted);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+.notice-directory-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.notice-directory-actions .button-secondary {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 11px;
+}
+
+.notice-sort-control {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.notice-sort-control label {
+    color: var(--notice-muted);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.notice-sort-control select {
+    max-width: 170px;
+    min-height: 36px;
+    padding: 7px 10px;
+    border: 1px solid var(--notice-border);
+    border-radius: 7px;
+    background: var(--notice-surface);
+    color: var(--notice-text);
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.notice-sort-control select:focus {
+    outline: 2px solid rgba(57, 116, 181, 0.25);
+    outline-offset: 1px;
+}
+
+
+/* ============================================================
+   9. CUADRÍCULA DE AVISOS
+   ============================================================ */
+
+.notices-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+    min-width: 0;
+    min-height: 180px;
+}
+
+.notices-grid[aria-busy="true"] {
+    cursor: progress;
+}
+
+
+/* ============================================================
+   10. TARJETAS INDIVIDUALES
+   ============================================================ */
+
+.notice-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 310px;
+    overflow: hidden;
+    border: 1px solid var(--notice-border);
+    border-top: 3px solid var(--notice-primary-light);
+    border-radius: 11px;
+    background: var(--notice-surface);
+    box-shadow: var(--notice-shadow);
+    transition:
+        border-color var(--notice-transition),
+        box-shadow var(--notice-transition);
+}
+
+.notice-card:hover {
+    box-shadow: 0 7px 20px rgba(15, 23, 42, 0.075);
+}
+
+.notice-card.priority-normal {
+    border-top-color: var(--notice-primary-light);
+}
+
+.notice-card.priority-importante {
+    border-top-color: #d97706;
+}
+
+.notice-card.priority-urgente {
+    border-top-color: #dc2626;
+}
+
+.notice-card.is-pinned {
+    border-color: #c7d9ef;
+    border-top-color: var(--notice-primary-light);
+    background: linear-gradient(
+        180deg,
+        #f8fbff 0,
+        #ffffff 100px
+    );
+}
+
+.notice-card.is-pinned.priority-importante {
+    border-top-color: #d97706;
+}
+
+.notice-card.is-pinned.priority-urgente {
+    border-top-color: #dc2626;
+}
+
+.notice-card.is-archived,
+.notice-card.is-expired {
+    border-top-color: #94a3b8;
+    background: #fcfcfd;
+}
+
+.notice-card.is-draft {
+    border-top-color: #d97706;
+}
+
+
+/* ============================================================
+   11. ENCABEZADO DE TARJETA
+   ============================================================ */
+
+.notice-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 18px 18px 0;
+}
+
+.notice-card-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-width: 0;
+}
+
+.notice-card-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: var(--notice-blue-soft);
+    color: var(--notice-blue);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.notice-card-icon svg {
+    width: 19px;
+    height: 19px;
+}
+
+.notice-card.priority-importante .notice-card-icon {
+    background: var(--notice-orange-soft);
+    color: var(--notice-orange);
+}
+
+.notice-card.priority-urgente .notice-card-icon {
+    background: var(--notice-red-soft);
+    color: var(--notice-red);
+}
+
+
+/* ============================================================
+   12. ETIQUETAS DE CATEGORÍA
+   ============================================================ */
+
+.notice-category-badge,
+.notice-priority-badge,
+.notice-status-badge,
+.notice-pinned-badge,
+.notice-audience-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    max-width: 100%;
+    padding: 5px 9px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.notice-category-badge {
+    color: #315b8d;
+    background: #edf4fc;
+    border-color: #dce8f6;
+}
+
+.notice-category-badge.category-academico {
+    color: #1d4ed8;
+    background: #eff6ff;
+    border-color: #dbeafe;
+}
+
+.notice-category-badge.category-administrativo {
+    color: #475569;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+.notice-category-badge.category-becas {
+    color: #047857;
+    background: #ecfdf5;
+    border-color: #d1fae5;
+}
+
+.notice-category-badge.category-convocatorias {
+    color: #7c3aed;
+    background: #f5f3ff;
+    border-color: #ede9fe;
+}
+
+.notice-category-badge.category-servicio-social {
+    color: #0f766e;
+    background: #f0fdfa;
+    border-color: #ccfbf1;
+}
+
+.notice-category-badge.category-practicas-profesionales {
+    color: #0369a1;
+    background: #f0f9ff;
+    border-color: #e0f2fe;
+}
+
+.notice-category-badge.category-titulacion {
+    color: #6d28d9;
+    background: #f5f3ff;
+    border-color: #ede9fe;
+}
+
+.notice-category-badge.category-tutorias {
+    color: #0f766e;
+    background: #f0fdfa;
+    border-color: #ccfbf1;
+}
+
+.notice-category-badge.category-eventos {
+    color: #b45309;
+    background: #fffbeb;
+    border-color: #fef3c7;
+}
+
+.notice-category-badge.category-mantenimiento {
+    color: #475569;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+}
+
+
+/* ============================================================
+   13. ETIQUETAS DE PRIORIDAD
+   ============================================================ */
+
+.notice-priority-badge {
+    color: var(--notice-neutral);
+    background: var(--notice-neutral-soft);
+}
+
+.notice-priority-badge.priority-normal {
+    color: var(--notice-blue);
+    background: var(--notice-blue-soft);
+    border-color: #dbeafe;
+}
+
+.notice-priority-badge.priority-importante {
+    color: var(--notice-orange);
+    background: var(--notice-orange-soft);
+    border-color: #fed7aa;
+}
+
+.notice-priority-badge.priority-urgente {
+    color: var(--notice-red);
+    background: var(--notice-red-soft);
+    border-color: #fecaca;
+}
+
+
+/* ============================================================
+   14. ETIQUETAS DE ESTADO
+   ============================================================ */
+
+.notice-status-badge {
+    color: var(--notice-neutral);
+    background: var(--notice-neutral-soft);
+}
+
+.notice-status-badge::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.notice-status-badge.status-publicado {
+    color: var(--notice-green);
+    background: var(--notice-green-soft);
+    border-color: #bbf7d0;
+}
+
+.notice-status-badge.status-borrador {
+    color: var(--notice-orange);
+    background: var(--notice-orange-soft);
+    border-color: #fed7aa;
+}
+
+.notice-status-badge.status-archivado {
+    color: var(--notice-neutral);
+    background: var(--notice-neutral-soft);
+    border-color: #e2e8f0;
+}
+
+.notice-status-badge.status-vencido {
+    color: var(--notice-red);
+    background: var(--notice-red-soft);
+    border-color: #fecaca;
+}
+
+.notice-pinned-badge {
+    color: #315b8d;
+    background: #eaf2ff;
+    border-color: #cbdcf6;
+}
+
+.notice-pinned-badge svg {
+    width: 12px;
+    height: 12px;
+}
+
+
+/* ============================================================
+   15. CONTENIDO DE LAS TARJETAS
+   ============================================================ */
+
+.notice-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+    padding: 16px 18px 18px;
+}
+
+.notice-card-title {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 10px;
+    color: var(--notice-primary);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.25px;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+.notice-card-description,
+.notice-card-content {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 0 0 17px;
+    color: var(--notice-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 4;
+    line-clamp: 4;
+}
+
+.notice-card-audience {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+.notice-card-audience-label {
+    color: var(--notice-muted);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.notice-card-audience-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.notice-audience-badge {
+    padding: 4px 7px;
+    color: #475569;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    font-size: 10px;
+}
+
+.notice-audience-badge.audience-all {
+    color: #315b8d;
+    background: #edf4fc;
+    border-color: #dce8f6;
+}
+
+
+/* ============================================================
+   16. INFORMACIÓN DEL AUTOR
+   ============================================================ */
+
+.notice-card-author {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    margin-top: 17px;
+    padding-top: 14px;
+    border-top: 1px solid #edf1f5;
+}
+
+.notice-author-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #e8eff8;
+    color: var(--notice-primary);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.notice-card-author-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.notice-card-author-information strong {
+    overflow: hidden;
+    color: var(--notice-text);
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.notice-card-author-information small {
+    color: var(--notice-muted);
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.notice-card-expiration {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 11px;
+    color: var(--notice-muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.notice-card-expiration svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+.notice-card-expiration.expired {
+    color: var(--notice-red);
+}
+
+
+/* ============================================================
+   17. ACCIONES DE LAS TARJETAS
+   ============================================================ */
+
+.notice-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 13px 16px;
+    border-top: 1px solid var(--notice-border);
+    background: #f8fafc;
+}
+
+.notice-card-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.notice-action-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 33px;
+    min-height: 33px;
+    padding: 7px 9px;
+    border: 1px solid var(--notice-border);
+    border-radius: 6px;
+    background: #ffffff;
+    color: #475569;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 650;
+    line-height: 1.4;
+    cursor: pointer;
+    transition:
+        background var(--notice-transition),
+        color var(--notice-transition),
+        border-color var(--notice-transition);
+}
+
+.notice-action-button svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+.notice-action-button:hover:not(:disabled) {
+    color: var(--notice-primary);
+    border-color: #bdcde0;
+    background: #edf4fc;
+}
+
+.notice-action-button.action-view {
+    color: var(--notice-primary-light);
+}
+
+.notice-action-button.action-edit:hover:not(:disabled) {
+    color: var(--notice-blue);
+    background: var(--notice-blue-soft);
+    border-color: #bfdbfe;
+}
+
+.notice-action-button.action-publish:hover:not(:disabled),
+.notice-action-button.action-restore:hover:not(:disabled) {
+    color: var(--notice-green);
+    background: var(--notice-green-soft);
+    border-color: #bbf7d0;
+}
+
+.notice-action-button.action-archive:hover:not(:disabled) {
+    color: var(--notice-orange);
+    background: var(--notice-orange-soft);
+    border-color: #fed7aa;
+}
+
+.notice-action-button.action-delete:hover:not(:disabled) {
+    color: var(--notice-red);
+    background: var(--notice-red-soft);
+    border-color: #fecaca;
+}
+
+.notice-action-button.action-pin:hover:not(:disabled),
+.notice-action-button.action-unpin:hover:not(:disabled) {
+    color: var(--notice-purple);
+    background: var(--notice-purple-soft);
+    border-color: #ddd6fe;
+}
+
+
+/* ============================================================
+   18. ESTADOS DE CARGA Y RESULTADOS VACÍOS
+   ============================================================ */
+
+.notices-loading,
+.notices-empty-state,
+.notices-error-state {
+    display: flex;
+    grid-column: 1 / -1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 36px 24px;
+    text-align: center;
+}
+
+.notices-loading .session-spinner {
+    margin: 0 0 18px;
+}
+
+.notices-loading p {
+    margin: 0;
+    color: var(--notice-muted);
+    font-size: 13px;
+}
+
+.notices-empty-icon,
+.notices-error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin-bottom: 18px;
+    border-radius: 18px;
+    background: #edf4fc;
+    color: var(--notice-primary-light);
+    font-size: 28px;
+}
+
+.notices-empty-icon svg,
+.notices-error-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.notices-error-icon {
+    color: var(--notice-red);
+    background: var(--notice-red-soft);
+}
+
+.notices-empty-state h3,
+.notices-empty-state strong,
+.notices-error-state h3,
+.notices-error-state strong {
+    display: block;
+    margin: 0 0 8px;
+    color: var(--notice-primary);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.notices-empty-state p,
+.notices-error-state p {
+    max-width: 430px;
+    margin: 0 0 18px;
+    color: var(--notice-muted);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* ============================================================
+   19. PAGINACIÓN
+   ============================================================ */
+
+.notice-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 25px;
+    padding-top: 22px;
+    border-top: 1px solid var(--notice-border);
+}
+
+.notice-pagination > span {
+    color: var(--notice-muted);
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+
+.notice-pagination .button-secondary {
+    min-height: 36px;
+    padding: 8px 14px;
+    font-size: 11px;
+}
+
+
+/* ============================================================
+   20. TARJETA INFORMATIVA
+   ============================================================ */
+
+.notice-information-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 26px;
+    padding: 22px;
+    border: 1px solid #dce8f6;
+    border-radius: 11px;
+    background: #f0f6fd;
+}
+
+.notice-information-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #dfeafb;
+    color: var(--notice-primary-light);
+}
+
+.notice-information-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.notice-information-card h3 {
+    margin: 0 0 8px;
+    color: var(--notice-primary);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.notice-information-card p {
+    max-width: 1000px;
+    margin: 0;
+    color: #526780;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.notice-information-card p + p {
+    margin-top: 7px;
+}
+
+
+/* ============================================================
+   21. VENTANAS MODALES GENERALES
+   ============================================================ */
+
+.notices-page .module-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(560px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--notice-border);
+    border-radius: 15px;
+    background: var(--notice-surface);
+    color: var(--notice-text);
+    box-shadow: 0 25px 80px rgba(15, 23, 42, 0.24);
+}
+
+.notices-page .module-dialog:not([open]) {
+    display: none;
+}
+
+.notices-page .module-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.52);
+    backdrop-filter: blur(3px);
+}
+
+.notices-page .module-dialog-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 23px 26px;
+    border-bottom: 1px solid var(--notice-border);
+    background: var(--notice-surface);
+}
+
+.notices-page .module-dialog-header .eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--notice-primary-light);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+}
+
+.notices-page .module-dialog-header h2 {
+    margin: 0;
+    color: var(--notice-primary);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.4px;
+}
+
+.notices-page .dialog-close-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid var(--notice-border);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--notice-muted);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.notices-page .dialog-close-button:hover:not(:disabled) {
+    color: var(--notice-red);
+    background: var(--notice-red-soft);
+    border-color: #fecaca;
+}
+
+.notices-page .module-dialog-body {
+    padding: 25px 26px;
+}
+
+.notices-page .module-dialog-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px 26px;
+    border-top: 1px solid var(--notice-border);
+    background: #f8fafc;
+}
+
+
+/* ============================================================
+   22. EDITOR DE AVISOS
+   ============================================================ */
+
+.notices-page .notice-editor-dialog {
+    width: min(820px, calc(100% - 32px));
+}
+
+.notice-editor-dialog > form {
+    margin: 0;
+}
+
+.notice-editor-body {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.notice-form-section {
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--notice-border);
+}
+
+.notice-form-section:last-of-type {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.notice-form-section > h3 {
+    margin: 0 0 17px;
+    color: var(--notice-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.notice-form-description {
+    margin: -7px 0 16px;
+    color: var(--notice-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.notice-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+}
+
+.notice-form-grid .form-group {
+    margin-bottom: 0;
+}
+
+
+/* ============================================================
+   23. CAMPOS DEL FORMULARIO
+   ============================================================ */
+
+.notice-editor-dialog .form-group {
+    min-width: 0;
+    margin-bottom: 18px;
+}
+
+.notice-editor-dialog .form-group > label {
+    display: block;
+    margin-bottom: 8px;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.notice-editor-dialog input[type="text"],
+.notice-editor-dialog input[type="date"],
+.notice-editor-dialog textarea,
+.notice-editor-dialog select {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    background: var(--notice-surface);
+    color: var(--notice-text);
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.6;
+    outline: none;
+    transition:
+        border-color var(--notice-transition),
+        box-shadow var(--notice-transition);
+}
+
+.notice-editor-dialog input:focus,
+.notice-editor-dialog textarea:focus,
+.notice-editor-dialog select:focus {
+    border-color: var(--notice-primary-light);
+    box-shadow: 0 0 0 3px rgba(57, 116, 181, 0.11);
+}
+
+.notice-editor-dialog textarea {
+    min-height: 185px;
+    max-height: 600px;
+    resize: vertical;
+    overflow-wrap: anywhere;
+    line-height: 1.85;
+}
+
+.notice-editor-dialog input::placeholder,
+.notice-editor-dialog textarea::placeholder {
+    color: #94a3b8;
+}
+
+.notice-editor-dialog input:disabled,
+.notice-editor-dialog textarea:disabled,
+.notice-editor-dialog select:disabled {
+    background: #f1f5f9;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.notice-editor-dialog .form-group > small {
+    display: block;
+    margin-top: 7px;
+    color: var(--notice-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.notice-editor-dialog [aria-invalid="true"] {
+    border-color: #dc2626;
+}
+
+.notice-editor-dialog [aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.1);
+}
+
+
+/* ============================================================
+   24. CONTADORES DE CARACTERES
+   ============================================================ */
+
+.character-counter {
+    display: block;
+    margin-top: 6px;
+    color: var(--notice-muted);
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+.character-counter.warning {
+    color: var(--notice-orange);
+    font-weight: 650;
+}
+
+.character-counter.error {
+    color: var(--notice-red);
+    font-weight: 650;
+}
+
+
+/* ============================================================
+   25. DESTINATARIOS DEL AVISO
+   ============================================================ */
+
+.notice-audience-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 16px;
+    border: 1px solid var(--notice-border);
+    border-radius: 10px;
+}
+
+.notice-audience-fieldset legend {
+    padding: 0 7px;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.notice-audience-all {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 15px;
+    border: 1px solid #dce8f6;
+    border-radius: 8px;
+    background: #f0f6fd;
+    cursor: pointer;
+}
+
+.notice-audience-all > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.notice-audience-all strong {
+    color: var(--notice-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.notice-audience-all small {
+    color: var(--notice-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.notice-audience-all input[type="checkbox"],
+.notice-audience-option input[type="checkbox"],
+.notice-checkbox-option input[type="checkbox"] {
+    appearance: auto;
+    width: 17px;
+    height: 17px;
+    min-height: 0;
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    padding: 0;
+    accent-color: var(--notice-primary-light);
+    cursor: pointer;
+}
+
+.notice-audience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.notice-audience-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid var(--notice-border);
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 550;
+    cursor: pointer;
+    transition:
+        border-color var(--notice-transition),
+        background var(--notice-transition);
+}
+
+.notice-audience-option:hover {
+    border-color: #b7cbe4;
+}
+
+.notice-audience-option:has(input:checked) {
+    border-color: #b7cbe4;
+    background: #f0f6fd;
+    color: var(--notice-primary);
+}
+
+.notice-audience-option:has(input:disabled) {
+    border-color: #e8edf2;
+    background: #f8fafc;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+.notice-audience-option input:disabled {
+    cursor: not-allowed;
+}
+
+.notice-audience-option input[type="checkbox"] {
+    margin: 0;
+}
+
+#audience-message {
+    display: block;
+    margin-top: 10px;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+#audience-message:empty {
+    display: none;
+}
+
+
+/* ============================================================
+   26. CONFIGURACIÓN DE PUBLICACIÓN
+   ============================================================ */
+
+.notice-checkbox-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 5px;
+    padding: 15px;
+    border: 1px solid var(--notice-border);
+    border-radius: 9px;
+    background: #f8fafc;
+    cursor: pointer;
+}
+
+.notice-checkbox-option > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.notice-checkbox-option strong {
+    color: var(--notice-primary);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.notice-checkbox-option small {
+    color: var(--notice-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.notice-checkbox-option:has(input:checked) {
+    border-color: #c7d9ef;
+    background: #f0f6fd;
+}
+
+.notice-checkbox-option:has(input:disabled) {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.notice-publication-information {
+    margin-top: 15px;
+    padding: 13px 15px;
+    border: 1px solid #dce8f6;
+    border-radius: 8px;
+    background: #f0f6fd;
+    color: #456487;
+    font-size: 11px;
+    line-height: 1.75;
+}
+
+.notice-publication-information.info {
+    color: var(--notice-blue);
+    border-color: #bfdbfe;
+    background: var(--notice-blue-soft);
+}
+
+.notice-publication-information.success,
+.notice-publication-information.publicado {
+    color: var(--notice-green);
+    border-color: #bbf7d0;
+    background: var(--notice-green-soft);
+}
+
+.notice-publication-information.warning,
+.notice-publication-information.borrador {
+    color: var(--notice-orange);
+    border-color: #fed7aa;
+    background: var(--notice-orange-soft);
+}
+
+.notice-publication-information.error {
+    color: var(--notice-red);
+    border-color: #fecaca;
+    background: var(--notice-red-soft);
+}
+
+.notice-publication-information.archivado {
+    color: var(--notice-neutral);
+    border-color: var(--notice-border);
+    background: var(--notice-neutral-soft);
+}
+
+
+/* ============================================================
+   27. RESPONSABLE DE LA OPERACIÓN
+   ============================================================ */
+
+.notice-author-information {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px 18px;
+    border: 1px solid var(--notice-border);
+    border-left: 3px solid var(--notice-primary-light);
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.notice-author-information > span {
+    color: var(--notice-muted);
+    font-size: 10px;
+    font-weight: 650;
+}
+
+.notice-author-information > strong {
+    color: var(--notice-primary);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.notice-author-information > small {
+    color: var(--notice-muted);
+    font-size: 11px;
+}
+
+.notice-editor-footer {
+    justify-content: flex-end;
+}
+
+.notice-editor-footer > button:first-child {
+    margin-right: auto;
+}
+
+
+/* ============================================================
+   28. VISTA DETALLADA Y VISTA PREVIA
+   ============================================================ */
+
+.notices-page .notice-detail-dialog {
+    width: min(780px, calc(100% - 32px));
+}
+
+.notice-detail-body {
+    min-width: 0;
+}
+
+.notice-detail-badges {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 19px;
+}
+
+#detail-title {
+    margin: 0 0 20px;
+    color: var(--notice-primary);
+    font-size: clamp(23px, 3vw, 30px);
+    font-weight: 750;
+    letter-spacing: -0.6px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.notice-detail-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--notice-border);
+}
+
+.notice-detail-author .notice-author-avatar {
+    width: 43px;
+    height: 43px;
+    font-size: 14px;
+}
+
+.notice-detail-author > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.notice-detail-author strong {
+    color: var(--notice-text);
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.notice-detail-author small {
+    color: var(--notice-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.notice-detail-content {
+    min-height: 100px;
+    margin-bottom: 28px;
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.95;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.notice-detail-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0;
+    padding: 20px;
+    border: 1px solid var(--notice-border);
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.notice-detail-metadata > div {
+    min-width: 0;
+}
+
+.notice-detail-metadata dt {
+    margin-bottom: 7px;
+    color: var(--notice-muted);
+    font-size: 11px;
+    font-weight: 550;
+}
+
+.notice-detail-metadata dd {
+    margin: 0;
+    color: var(--notice-text);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   29. CONFIRMACIÓN DE OPERACIONES
+   ============================================================ */
+
+.notices-page .confirmation-dialog {
+    width: min(480px, calc(100% - 32px));
+}
+
+.notices-page .confirmation-dialog .module-dialog-body > p {
+    margin: 0 0 14px;
+    color: var(--notice-text);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+#notice-confirm-name {
+    display: block;
+    margin-bottom: 15px;
+    padding: 13px 15px;
+    border: 1px solid var(--notice-border);
+    border-radius: 8px;
+    background: #f8fafc;
+    color: var(--notice-primary);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.notices-page .confirmation-dialog .dialog-secondary-text {
+    color: var(--notice-muted);
+    font-size: 12px;
+}
+
+#notice-confirm-error:empty {
+    display: none;
+}
+
+#notice-confirm-error.error {
+    color: var(--notice-red);
+}
+
+
+/* ============================================================
+   30. MENSAJES DE FORMULARIO
+   ============================================================ */
+
+.notices-page .form-message {
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.notices-page .form-message:empty {
+    display: none;
+}
+
+.notices-page .form-message.error {
+    color: var(--notice-red);
+}
+
+.notices-page .form-message.success {
+    color: var(--notice-green);
+}
+
+.notices-page .form-message.warning {
+    color: var(--notice-orange);
+}
+
+.notices-page .form-message.info {
+    color: var(--notice-blue);
+}
+
+
+/* ============================================================
+   31. INFORMACIÓN DE CUENTA
+   ============================================================ */
+
+.notices-page .sidebar-profile-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.notices-page .sidebar-profile-information strong {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.notices-page .account-trigger-information {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+    text-align: left;
+}
+
+.notices-page .account-trigger-information strong {
+    max-width: 180px;
+    overflow: hidden;
+    color: var(--notice-primary);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.notices-page .account-trigger-information small {
+    color: var(--notice-muted);
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   32. ESTADOS DE PROCESAMIENTO
+   ============================================================ */
+
+.notices-page .is-loading {
+    position: relative;
+    pointer-events: none;
+    cursor: wait;
+}
+
+.notices-page .is-loading::after {
+    content: "";
+    display: inline-block;
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: notice-spin 700ms linear infinite;
+}
+
+@keyframes notice-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.notice-card.is-processing {
+    opacity: 0.65;
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   33. PIE DE PÁGINA
+   ============================================================ */
+
+.notices-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 18px 0 4px;
+    border-top: 1px solid var(--notice-border);
+    color: var(--notice-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   34. BARRAS DE DESPLAZAMIENTO
+   ============================================================ */
+
+.notice-editor-dialog,
+.notice-detail-dialog,
+.notice-editor-dialog textarea {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+}
+
+.notice-editor-dialog::-webkit-scrollbar,
+.notice-detail-dialog::-webkit-scrollbar,
+.notice-editor-dialog textarea::-webkit-scrollbar {
+    width: 7px;
+}
+
+.notice-editor-dialog::-webkit-scrollbar-thumb,
+.notice-detail-dialog::-webkit-scrollbar-thumb,
+.notice-editor-dialog textarea::-webkit-scrollbar-thumb {
+    border-radius: 8px;
+    background: #cbd5e1;
+}
+
+
+/* ============================================================
+   35. PANTALLAS GRANDES
+   ============================================================ */
+
+@media (min-width: 1800px) {
+
+    .notices-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .notice-stat-card {
+        padding: 24px;
+    }
+
+    .notice-stat-card > strong {
+        font-size: 36px;
+    }
+
+}
+
+
+/* ============================================================
+   36. COMPUTADORAS PORTÁTILES
+   ============================================================ */
+
+@media (max-width: 1500px) {
+
+    .notice-stats-grid {
+        gap: 12px;
+    }
+
+    .notice-stat-card {
+        padding: 15px;
+    }
+
+    .notice-stat-header {
+        gap: 7px;
+    }
+
+    .notice-stat-header > span {
+        font-size: 11px;
+    }
+
+    .notice-stat-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .notice-stat-icon svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .notice-filters {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .notice-search-group {
+        grid-column: 1 / -1;
+    }
+
+}
+
+@media (max-width: 1250px) {
+
+    .notices-content {
+        padding: 24px;
+    }
+
+    .notice-stats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .notices-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notice-stat-card {
+        min-height: 135px;
+        padding: 18px;
+    }
+
+    .notice-stat-header > span {
+        font-size: 12px;
+    }
+
+    .notices-directory {
+        padding: 20px;
+    }
+
+}
+
+
+/* ============================================================
+   37. TABLETAS
+   ============================================================ */
+
+@media (max-width: 1000px) {
+
+    .notice-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notice-search-group {
+        grid-column: 1 / -1;
+    }
+
+    .notice-directory-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .notice-directory-actions {
+        justify-content: space-between;
+        width: 100%;
+    }
+
+    .notice-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notice-card-footer {
+        align-items: flex-start;
+    }
+
+}
+
+@media (min-width: 721px) and (max-width: 850px) {
+
+    .notices-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+
+/* ============================================================
+   38. TELÉFONOS MÓVILES
+   ============================================================ */
+
+@media (max-width: 720px) {
+
+    .notices-content {
+        padding: 20px 15px;
+    }
+
+    .notices-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+        margin-bottom: 22px;
+    }
+
+    .notices-header h1 {
+        font-size: 27px;
+    }
+
+    .notices-header p {
+        font-size: 12px;
+    }
+
+    .notices-header > button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .notice-stats-grid {
+        gap: 10px;
+        margin-bottom: 22px;
+    }
+
+    .notice-stat-card {
+        min-height: 130px;
+        padding: 15px;
+    }
+
+    .notice-stat-card > strong {
+        font-size: 28px;
+    }
+
+    .notice-stat-header > span {
+        font-size: 11px;
+    }
+
+    .notice-stat-card > small {
+        font-size: 10px;
+    }
+
+    .notices-directory {
+        padding: 16px;
+    }
+
+    .notices-directory > .card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+        margin-bottom: 19px;
+    }
+
+    .notices-directory .card-heading h2 {
+        font-size: 19px;
+    }
+
+    .notices-directory .card-heading > button {
+        width: 100%;
+    }
+
+    .notice-filters {
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .notices-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .notice-card {
+        min-height: 0;
+    }
+
+    .notice-card-header {
+        padding: 16px 16px 0;
+    }
+
+    .notice-card-body {
+        padding: 15px 16px;
+    }
+
+    .notice-card-footer {
+        padding: 12px 14px;
+    }
+
+    .notice-action-button {
+        min-height: 38px;
+    }
+
+    .notice-information-card {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .notice-information-card p {
+        font-size: 11px;
+    }
+
+    .notices-page .account-trigger-information {
+        display: none;
+    }
+
+    .notices-page .module-dialog,
+    .notices-page .notice-editor-dialog,
+    .notices-page .notice-detail-dialog,
+    .notices-page .confirmation-dialog {
+        width: calc(100% - 20px);
+        max-height: calc(100vh - 24px);
+        max-height: calc(100dvh - 24px);
+        border-radius: 12px;
+    }
+
+    .notices-page .module-dialog-header {
+        padding: 18px;
+    }
+
+    .notices-page .module-dialog-header h2 {
+        font-size: 19px;
+    }
+
+    .notices-page .module-dialog-body {
+        padding: 20px 18px;
+    }
+
+    .notices-page .module-dialog-footer {
+        gap: 8px;
+        padding: 14px 18px;
+    }
+
+    .notice-editor-body {
+        gap: 20px;
+    }
+
+    .notice-form-section {
+        padding-bottom: 20px;
+    }
+
+    .notice-editor-dialog textarea {
+        min-height: 160px;
+    }
+
+    .notice-detail-metadata {
+        padding: 16px;
+    }
+
+    .notice-detail-content {
+        font-size: 13px;
+    }
+
+    .notice-editor-dialog input[type="text"],
+    .notice-editor-dialog input[type="date"],
+    .notice-editor-dialog textarea,
+    .notice-editor-dialog select,
+    .notice-filters input,
+    .notice-filters select,
+    .notice-sort-control select {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ============================================================
+   39. TELÉFONOS PEQUEÑOS
+   ============================================================ */
+
+@media (max-width: 420px) {
+
+    .notices-content {
+        padding: 17px 12px;
+    }
+
+    .notice-stat-card {
+        min-height: 125px;
+        padding: 12px;
+    }
+
+    .notice-stat-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .notice-stat-icon svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .notice-stat-header {
+        gap: 5px;
+        margin-bottom: 12px;
+    }
+
+    .notice-stat-header > span {
+        font-size: 10px;
+    }
+
+    .notice-stat-card > strong {
+        font-size: 25px;
+    }
+
+    .notice-filters {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notice-directory-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .notice-sort-control {
+        justify-content: space-between;
+    }
+
+    .notice-sort-control select {
+        flex: 1;
+        max-width: none;
+    }
+
+    .notice-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .notice-audience-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notice-audience-fieldset {
+        padding: 12px;
+    }
+
+    .notice-detail-metadata {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notice-editor-footer {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notice-editor-footer > button:first-child {
+        margin-right: 0;
+    }
+
+    .notice-editor-footer > button:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .notice-editor-footer > button {
+        width: 100%;
+    }
+
+    .notice-pagination {
+        gap: 9px;
+    }
+
+    .notice-pagination > span {
+        font-size: 10px;
+    }
+
+    .notice-pagination .button-secondary {
+        padding: 7px 10px;
+        font-size: 10px;
+    }
+
+    .notices-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+}
+
+@media (max-width: 320px) {
+
+    .notice-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .notice-stat-card {
+        min-height: 110px;
+    }
+
+}
+
+
+/* ============================================================
+   40. ACCESIBILIDAD
+   ============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .notices-page *,
+    .notices-page *::before,
+    .notices-page *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+
+}
+
+
+/* ============================================================
+   41. ESTILOS DE IMPRESIÓN
+   ============================================================ */
+
+@media print {
+
+    .notices-page {
+        background: #ffffff;
+    }
+
+    .notices-page .sidebar,
+    .notices-page .topbar,
+    .notices-page .notice-filters,
+    .notices-page .notice-directory-actions,
+    .notices-page .notice-pagination,
+    .notices-page .notice-card-footer,
+    .notices-page .notices-header > button,
+    .notices-page .notices-directory .card-heading > button,
+    .notices-page .toast,
+    .notices-page .notice-information-card {
+        display: none !important;
+    }
+
+    .notices-page .app-container,
+    .notices-page .main-content,
+    .notices-page .notices-content {
+        display: block;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .notice-stats-grid {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+
+    .notices-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .notice-stat-card,
+    .notice-card,
+    .notices-directory {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    .notice-card-title,
+    .notice-card-description,
+    .notice-card-content {
+        display: block;
+        overflow: visible;
+        -webkit-line-clamp: unset;
+        line-clamp: unset;
+    }
+
+}
+
+
+/* ============================================================
+   FIN DEL ARCHIVO avisos.css
+   ============================================================ */
