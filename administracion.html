@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="theme-color"
+        content="#142b4a"
+    >
+
+    <meta
+        name="description"
+        content="Portal de Administración de Escuela Digital."
+    >
+
+    <title>Portal de Administración | Escuela Digital</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <link rel="stylesheet" href="../css/coordinador.css">
+
+    <link rel="stylesheet" href="../css/panel-coordinador.css">
+
+    <link rel="stylesheet" href="../css/portal.css">
+
+    <link rel="stylesheet" href="../css/portal-ui.css">
+
+</head>
+
+<body
+    class="dashboard-page portal-page portal-administracion"
+    data-portal-role="Administración"
+>
+
+
+    <!-- =====================================================
+         VERIFICACIÓN DE SESIÓN
+         ===================================================== -->
+
+    <section
+        class="session-loading"
+        id="session-loading"
+        aria-live="polite"
+    >
+
+        <div class="session-loading-logo">
+            ED
+        </div>
+
+        <h2>Escuela Digital</h2>
+
+        <div
+            class="session-spinner"
+            aria-hidden="true"
+        ></div>
+
+        <p id="session-loading-message">
+            Verificando tu sesión institucional...
+        </p>
+
+        <a
+            href="../index.html"
+            id="session-return-link"
+            hidden
+        >
+            Regresar al inicio de sesión
+        </a>
+
+    </section>
+
+
+    <!-- =====================================================
+         APLICACIÓN PROTEGIDA
+         ===================================================== -->
+
+    <div
+        class="app-layout"
+        id="protected-app"
+        hidden
+    >
+
+
+        <!-- =================================================
+             MENÚ LATERAL
+             ================================================= -->
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <div class="brand">
+
+                <div class="brand-logo">ED</div>
+
+                <div class="brand-info">
+                    <h2>Escuela Digital</h2>
+                    <p>Portal universitario</p>
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL DEL USUARIO -->
+
+            <div class="sidebar-profile">
+
+                <div
+                    class="sidebar-profile-avatar"
+                    id="sidebar-user-avatar"
+                >
+                    ED
+                </div>
+
+                <div class="sidebar-profile-information">
+
+                    <strong id="sidebar-user-name">
+                        Administración
+                    </strong>
+
+                    <small>
+                        Administración escolar
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN PRINCIPAL (generada por portal.js) -->
+
+            <nav
+                class="sidebar-nav"
+                id="portal-nav"
+                aria-label="Navegación del portal"
+            ></nav>
+
+
+            <!-- ESTADO DEL SISTEMA -->
+
+            <div class="sidebar-bottom">
+
+                <div class="database-status">
+
+                    <span
+                        class="status-dot"
+                        id="db-dot"
+                    ></span>
+
+                    <div>
+                        <strong id="db-status">
+                            Conectando...
+                        </strong>
+                        <small>
+                            Almacenamiento local
+                        </small>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    class="sidebar-logout-button"
+                    id="sidebar-logout-button"
+                >
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M10 17l5-5-5-5"/>
+                        <path d="M15 12H3"/>
+                        <path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/>
+                    </svg>
+                    <span>Cerrar sesión</span>
+                </button>
+
+                <div class="sidebar-version">
+                    Escuela Digital · Administración
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =================================================
+             CONTENIDO PRINCIPAL
+             ================================================= -->
+
+        <main class="main-content">
+
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button
+                        type="button"
+                        class="menu-toggle"
+                        id="menu-toggle"
+                        aria-label="Abrir menú"
+                        aria-controls="sidebar"
+                        aria-expanded="false"
+                    >
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+                        <span>Portal</span>
+                        <span>/</span>
+                        <strong>Administración</strong>
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="environment-tag">
+                        ADMINISTRACIÓN
+                    </span>
+
+                    <div class="account-container">
+
+                        <button
+                            type="button"
+                            class="account-trigger"
+                            id="account-trigger"
+                            aria-expanded="false"
+                            aria-controls="account-menu"
+                        >
+
+                            <div
+                                class="user-avatar"
+                                id="current-user-avatar"
+                            >
+                                ED
+                            </div>
+
+                            <div class="account-trigger-information">
+                                <strong id="current-user-name">
+                                    Administración
+                                </strong>
+                                <small>
+                                    Administración escolar
+                                </small>
+                            </div>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2"
+                                stroke-linecap="round"
+                                aria-hidden="true"
+                            >
+                                <path d="m6 9 6 6 6-6"/>
+                            </svg>
+
+                        </button>
+
+                        <div
+                            class="account-menu"
+                            id="account-menu"
+                            hidden
+                        >
+
+                            <div class="account-menu-header">
+                                <strong id="account-menu-name">
+                                    Administración
+                                </strong>
+                                <small id="account-menu-email">
+                                    —
+                                </small>
+                            </div>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button
+                                type="button"
+                                id="my-profile-button"
+                            >
+                                Mi perfil
+                            </button>
+
+                            <button
+                                type="button"
+                                id="change-password-button"
+                            >
+                                Cambiar contraseña
+                            </button>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button
+                                type="button"
+                                class="account-logout"
+                                id="logout-button"
+                            >
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- =============================================
+                 CONTENIDO DEL PORTAL
+                 ============================================= -->
+
+            <section
+                class="page-content dashboard-content"
+                id="inicio"
+            >
+
+
+                <!-- ENCABEZADO -->
+
+                <div class="module-header dashboard-header">
+
+                    <div>
+
+                        <div class="eyebrow">
+                            ADMINISTRACIÓN ESCOLAR
+                        </div>
+
+                        <h1>Portal de Administración</h1>
+
+                        <p class="welcome-description">
+                            Consulta avisos, eventos y el directorio institucional.
+                        </p>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="button-secondary"
+                        id="refresh-dashboard-button"
+                    >
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.8"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                        >
+                            <path d="M20 11a8 8 0 1 0-2 6"/>
+                            <path d="M20 4v7h-7"/>
+                        </svg>
+                        Actualizar información
+                    </button>
+
+                </div>
+
+
+                <!-- MENSAJES DE ESTADO -->
+
+                <div
+                    class="dashboard-message"
+                    id="dashboard-message"
+                    role="alert"
+                    hidden
+                ></div>
+
+
+                <!-- =========================================
+                     BIENVENIDA
+                     ========================================= -->
+
+                <section class="dashboard-welcome">
+
+                    <div
+                        class="dashboard-welcome-decoration"
+                        aria-hidden="true"
+                    ></div>
+
+                    <div class="dashboard-welcome-content">
+
+                        <span class="dashboard-welcome-label">
+                            PORTAL DE ADMINISTRACIÓN
+                        </span>
+
+                        <h2 id="welcome-user">
+                            Bienvenido a Escuela Digital
+                        </h2>
+
+                        <p>
+                            Consulta la comunicación institucional, la agenda de actividades y el directorio de todas las cuentas registradas.
+                        </p>
+
+                        <div class="dashboard-welcome-actions">
+
+                            <a
+                                href="#avisos"
+                                class="dashboard-light-button"
+                            >
+                                Consultar avisos
+                                <span aria-hidden="true">→</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboard-date-card">
+
+                        <span id="dashboard-weekday">—</span>
+
+                        <strong id="dashboard-day">—</strong>
+
+                        <span id="dashboard-month-year">—</span>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     INDICADORES
+                     ========================================= -->
+
+                <section
+                    class="dashboard-section"
+                    aria-labelledby="indicators-title"
+                >
+
+                    <div class="dashboard-section-heading">
+
+                        <div>
+                            <div class="eyebrow">
+                                INFORMACIÓN GENERAL
+                            </div>
+                            <h2 id="indicators-title">
+                                Resumen de tu portal
+                            </h2>
+                        </div>
+
+                        <span class="dashboard-live-label">
+                            <span></span>
+                            Datos locales
+                        </span>
+
+                    </div>
+
+                    <div class="dashboard-kpi-grid portal-kpi-grid">
+
+                        <!-- AVISOS VIGENTES -->
+
+                        <article class="dashboard-kpi-card">
+                            <div class="dashboard-kpi-header">
+                                <span>Avisos vigentes</span>
+                                <div class="dashboard-kpi-icon icon-orange">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <path d="m3 11 18-6v14L3 13z"/>
+                                        <path d="M7 14l2 7h4l-2-6"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-notices"
+                            >—</strong>
+                            <small>
+                                Dirigidos a tu perfil
+                            </small>
+                        </article>
+
+
+                        <!-- AVISOS SIN LEER -->
+
+                        <article class="dashboard-kpi-card">
+                            <div class="dashboard-kpi-header">
+                                <span>Avisos sin leer</span>
+                                <div class="dashboard-kpi-icon icon-red">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                                        <path d="m3 7 9 6 9-6"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-unread"
+                            >—</strong>
+                            <small>
+                                Pendientes de consultar
+                            </small>
+                        </article>
+
+
+                        <!-- EVENTOS -->
+
+                        <article class="dashboard-kpi-card">
+                            <div class="dashboard-kpi-header">
+                                <span>Próximos eventos</span>
+                                <div class="dashboard-kpi-icon icon-teal">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                                        <path d="M8 3v4M16 3v4M3 10h18"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-events"
+                            >—</strong>
+                            <small>
+                                Actividades programadas
+                            </small>
+                        </article>
+
+
+                        <!-- INDICADOR DEL PERFIL -->
+
+                        <article class="dashboard-kpi-card">
+                            <div class="dashboard-kpi-header">
+                                <span id="kpi-extra-label">—</span>
+                                <div class="dashboard-kpi-icon icon-green">
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        aria-hidden="true"
+                                    >
+                                        <circle cx="9" cy="7" r="4"/>
+                                        <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                                        <path d="m16 12 2 2 4-4"/>
+                                    </svg>
+                                </div>
+                            </div>
+                            <strong
+                                class="dashboard-kpi-value"
+                                id="kpi-extra"
+                            >—</strong>
+                            <small id="kpi-extra-description">
+                                —
+                            </small>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- =========================================
+                     AVISOS Y EVENTOS
+                     ========================================= -->
+
+                <div class="dashboard-detail-grid portal-main-grid">
+
+
+                    <!-- AVISOS -->
+
+                    <section
+                        class="content-card dashboard-notices-card portal-notices-card"
+                        id="avisos"
+                    >
+
+                        <div class="card-heading">
+
+                            <div>
+                                <div class="eyebrow">
+                                    COMUNICACIÓN INSTITUCIONAL
+                                </div>
+                                <h2>Avisos para ti</h2>
+                            </div>
+
+                            <button
+                                type="button"
+                                class="button-secondary portal-small-button"
+                                id="mark-all-read-button"
+                            >
+                                Marcar todo como leído
+                            </button>
+
+                        </div>
+
+                        <p class="dashboard-card-description">
+                            Avisos publicados para toda la comunidad
+                            o para el perfil de Administración.
+                            Selecciona un aviso para leerlo completo.
+                        </p>
+
+                        <div class="user-filters portal-filters">
+
+                            <div class="search-container">
+                                <label for="notice-search">
+                                    Buscar aviso
+                                </label>
+                                <input
+                                    type="search"
+                                    id="notice-search"
+                                    placeholder="Título, contenido o autor..."
+                                    autocomplete="off"
+                                >
+                            </div>
+
+                            <div class="filter-container">
+                                <label for="notice-category-filter">
+                                    Categoría
+                                </label>
+                                <select id="notice-category-filter">
+                                    <option value="">
+                                        Todas las categorías
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="filter-container">
+                                <label for="notice-read-filter">
+                                    Lectura
+                                </label>
+                                <select id="notice-read-filter">
+                                    <option value="">Todos</option>
+                                    <option value="unread">Sin leer</option>
+                                    <option value="read">Leídos</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div
+                            class="dashboard-notices-list"
+                            id="portal-notices-list"
+                            aria-live="polite"
+                        >
+                            <div class="dashboard-empty-state">
+                                Consultando avisos institucionales...
+                            </div>
+                        </div>
+
+                        <div class="dashboard-card-footer portal-list-footer">
+
+                            <small id="portal-notices-results">—</small>
+
+                            <button
+                                type="button"
+                                class="dashboard-text-link portal-link-button"
+                                id="more-notices-button"
+                                hidden
+                            >
+                                Mostrar más avisos
+                            </button>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- COLUMNA LATERAL -->
+
+                    <div class="portal-side-column">
+
+
+                        <!-- PRÓXIMOS EVENTOS -->
+
+                        <section
+                            class="content-card dashboard-events-card"
+                            id="eventos"
+                        >
+
+                            <div class="card-heading">
+                                <div>
+                                    <div class="eyebrow">
+                                        AGENDA INSTITUCIONAL
+                                    </div>
+                                    <h2>Próximos eventos</h2>
+                                </div>
+                            </div>
+
+                            <div
+                                class="dashboard-events-list"
+                                id="upcoming-events-list"
+                                aria-live="polite"
+                            >
+                                <div class="dashboard-empty-state">
+                                    Consultando calendario...
+                                </div>
+                            </div>
+
+                        </section>
+
+
+                        <!-- MI INFORMACIÓN -->
+
+                        <section
+                            class="content-card portal-account-card"
+                            id="mi-cuenta"
+                        >
+
+                            <div class="card-heading">
+                                <div>
+                                    <div class="eyebrow">
+                                        CUENTA INSTITUCIONAL
+                                    </div>
+                                    <h2>Mi información</h2>
+                                </div>
+                            </div>
+
+                            <dl class="portal-account-details">
+
+                                <div>
+                                    <dt>Nombre</dt>
+                                    <dd id="info-name">—</dd>
+                                </div>
+
+                                <div>
+                                    <dt>Correo electrónico</dt>
+                                    <dd id="info-email">—</dd>
+                                </div>
+
+                                <div>
+                                    <dt id="info-code-label">
+                                        Identificador
+                                    </dt>
+                                    <dd id="info-code">—</dd>
+                                </div>
+
+                                <div>
+                                    <dt>Perfil</dt>
+                                    <dd id="info-role">—</dd>
+                                </div>
+
+                                <div>
+                                    <dt>Estado de la cuenta</dt>
+                                    <dd id="info-status">—</dd>
+                                </div>
+
+                                <div>
+                                    <dt>Fecha de registro</dt>
+                                    <dd id="info-created">—</dd>
+                                </div>
+
+                                <div>
+                                    <dt>Último cambio de contraseña</dt>
+                                    <dd id="info-password">—</dd>
+                                </div>
+
+                            </dl>
+
+                            <div class="portal-account-note">
+                                Si algún dato es incorrecto, solicita
+                                la corrección a Coordinación General.
+                            </div>
+
+                            <button
+                                type="button"
+                                class="button-secondary"
+                                id="info-change-password-button"
+                            >
+                                Cambiar contraseña
+                            </button>
+
+                        </section>
+
+                    </div>
+
+                </div>
+
+
+                <!-- =========================================
+                     DIRECTORIO (SOLO LECTURA)
+                     ========================================= -->
+
+                <section
+                    class="content-card portal-directory-card"
+                    id="directorio"
+                >
+
+                    <div class="card-heading">
+
+                        <div>
+                            <div class="eyebrow">
+                                DIRECTORIO INSTITUCIONAL
+                            </div>
+                            <h2 id="directory-section">Cuentas registradas</h2>
+                        </div>
+
+                        <span class="dashboard-card-label">
+                            Solo consulta
+                        </span>
+
+                    </div>
+
+                    <p class="dashboard-card-description">
+                        Consulta de todas las cuentas de Escuela Digital. Las altas, bajas y credenciales se gestionan desde Coordinación General.
+                    </p>
+
+                    <div class="user-filters portal-filters">
+
+                        <div class="search-container">
+                            <label for="directory-search">
+                                Buscar
+                            </label>
+                            <input
+                                type="search"
+                                id="directory-search"
+                                placeholder="Nombre, correo o identificador..."
+                                autocomplete="off"
+                            >
+                        </div>
+
+                        <div class="filter-container">
+                            <label for="directory-role-filter">
+                                Perfil
+                            </label>
+                            <select id="directory-role-filter">
+                                <option value="">Todos los perfiles</option>
+                                <option value="Coordinador">Coordinador</option>
+                                <option value="Vinculación">Vinculación</option>
+                                <option value="Administración">Administración</option>
+                                <option value="Docente">Docente</option>
+                                <option value="Alumno">Alumno</option>
+                            </select>
+                        </div>
+
+                        <div class="filter-container">
+                            <label for="directory-status-filter">
+                                Estado
+                            </label>
+                            <select id="directory-status-filter">
+                                <option value="">Todos</option>
+                                <option value="true">Activos</option>
+                                <option value="false">Inactivos</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <div class="table-container">
+
+                        <table class="users-table portal-directory-table">
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Usuario</th>
+                                    <th scope="col">Correo electrónico</th>
+                                    <th scope="col">Identificador</th>
+                                    <th scope="col">Perfil</th>
+                                    <th scope="col">Estado</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="directory-table-body">
+                                <tr>
+                                    <td
+                                        colspan="5"
+                                        class="table-loading"
+                                    >
+                                        Cargando directorio...
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="dashboard-card-footer portal-list-footer">
+
+                        <small id="directory-results">—</small>
+
+                        <button
+                            type="button"
+                            class="dashboard-text-link portal-link-button"
+                            id="more-directory-button"
+                            hidden
+                        >
+                            Mostrar más registros
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PIE DE PÁGINA -->
+
+                <footer class="page-footer dashboard-footer">
+
+                    <span>
+                        Escuela Digital · Administración escolar
+                    </span>
+
+                    <span>
+                        © <span id="current-year"></span>
+                        · Plataforma universitaria
+                    </span>
+
+                </footer>
+
+            </section>
+
+
+            <!-- =============================================
+                 MÓDULOS DEL PERFIL (#/seccion)
+                 ============================================= -->
+
+            <section
+                class="page-content dashboard-content portal-view"
+                id="portal-view"
+                aria-live="polite"
+                hidden
+            ></section>
+
+        </main>
+
+    </div>
+
+
+    <!-- =====================================================
+         DETALLE DE AVISO
+         ===================================================== -->
+
+    <dialog
+        class="module-dialog portal-notice-dialog"
+        id="notice-detail-dialog"
+        aria-labelledby="portal-detail-title"
+    >
+
+        <div class="module-dialog-header">
+
+            <div>
+                <div class="eyebrow">
+                    AVISO INSTITUCIONAL
+                </div>
+                <div class="portal-detail-badges">
+                    <span id="portal-detail-category"></span>
+                    <span id="portal-detail-priority"></span>
+                    <span
+                        class="portal-pinned-badge"
+                        id="portal-detail-pinned"
+                        hidden
+                    >
+                        Destacado
+                    </span>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                class="dialog-close-button"
+                data-close-dialog="notice-detail-dialog"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <h2
+                class="portal-detail-title"
+                id="portal-detail-title"
+            ></h2>
+
+            <div class="portal-detail-author">
+
+                <div
+                    class="recent-user-avatar"
+                    id="portal-detail-author-avatar"
+                >
+                    ED
+                </div>
+
+                <div>
+                    <strong id="portal-detail-author">—</strong>
+                    <small id="portal-detail-date">—</small>
+                </div>
+
+            </div>
+
+            <div
+                class="portal-detail-content"
+                id="portal-detail-content"
+            ></div>
+
+            <dl class="profile-details">
+
+                <div>
+                    <dt>Dirigido a</dt>
+                    <dd id="portal-detail-audience">—</dd>
+                </div>
+
+                <div>
+                    <dt>Vigente hasta</dt>
+                    <dd id="portal-detail-expiration">—</dd>
+                </div>
+
+                <div>
+                    <dt>Última actualización</dt>
+                    <dd id="portal-detail-updated">—</dd>
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button
+                type="button"
+                class="button-primary"
+                data-close-dialog="notice-detail-dialog"
+            >
+                Entendido
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         VENTANA DE PERFIL PERSONAL
+         ===================================================== -->
+
+    <dialog
+        class="module-dialog"
+        id="profile-dialog"
+        aria-labelledby="profile-dialog-title"
+    >
+
+        <div class="module-dialog-header">
+
+            <div>
+                <div class="eyebrow">
+                    CUENTA INSTITUCIONAL
+                </div>
+                <h2 id="profile-dialog-title">
+                    Mi perfil
+                </h2>
+            </div>
+
+            <button
+                type="button"
+                class="dialog-close-button"
+                data-close-dialog="profile-dialog"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <div class="profile-identity">
+
+                <div
+                    class="profile-large-avatar"
+                    id="profile-avatar"
+                >
+                    ED
+                </div>
+
+                <div>
+                    <h3 id="profile-name">—</h3>
+                    <p id="profile-role">—</p>
+                </div>
+
+            </div>
+
+            <dl class="profile-details">
+
+                <div>
+                    <dt>Correo electrónico</dt>
+                    <dd id="profile-email">—</dd>
+                </div>
+
+                <div>
+                    <dt id="profile-code-label">Identificador</dt>
+                    <dd id="profile-code">—</dd>
+                </div>
+
+                <div>
+                    <dt>Estado de la cuenta</dt>
+                    <dd id="profile-status">—</dd>
+                </div>
+
+                <div>
+                    <dt>Fecha de registro</dt>
+                    <dd id="profile-created">—</dd>
+                </div>
+
+                <div>
+                    <dt>Último cambio de contraseña</dt>
+                    <dd id="profile-password-date">—</dd>
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button
+                type="button"
+                class="button-secondary"
+                data-close-dialog="profile-dialog"
+            >
+                Cerrar
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         VENTANA DE CAMBIO DE CONTRASEÑA
+         ===================================================== -->
+
+    <dialog
+        class="module-dialog"
+        id="change-password-dialog"
+        aria-labelledby="change-password-title"
+    >
+
+        <div class="module-dialog-header">
+
+            <div>
+                <div class="eyebrow">
+                    SEGURIDAD DE LA CUENTA
+                </div>
+                <h2 id="change-password-title">
+                    Cambiar contraseña
+                </h2>
+            </div>
+
+            <button
+                type="button"
+                class="dialog-close-button"
+                data-close-dialog="change-password-dialog"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <form
+            id="change-password-form"
+            method="post"
+        >
+
+            <div class="module-dialog-body">
+
+                <div class="credentials-information">
+                    Al cambiar tu contraseña, deberás
+                    iniciar sesión nuevamente.
+                </div>
+
+                <div class="form-group">
+
+                    <label for="current-password">
+                        Contraseña actual
+                    </label>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="current-password"
+                            autocomplete="current-password"
+                            maxlength="128"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-visibility"
+                            data-password-target="current-password"
+                            aria-pressed="false"
+                        >
+                            Mostrar
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="new-password">
+                        Nueva contraseña
+                    </label>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="new-password"
+                            autocomplete="new-password"
+                            minlength="12"
+                            maxlength="128"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-visibility"
+                            data-password-target="new-password"
+                            aria-pressed="false"
+                        >
+                            Mostrar
+                        </button>
+                    </div>
+
+                    <small>
+                        Utiliza al menos 12 caracteres.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm-new-password">
+                        Confirmar nueva contraseña
+                    </label>
+
+                    <div class="password-field">
+                        <input
+                            type="password"
+                            id="confirm-new-password"
+                            autocomplete="new-password"
+                            minlength="12"
+                            maxlength="128"
+                            required
+                        >
+                        <button
+                            type="button"
+                            class="password-visibility"
+                            data-password-target="confirm-new-password"
+                            aria-pressed="false"
+                        >
+                            Mostrar
+                        </button>
+                    </div>
+
+                </div>
+
+                <p
+                    class="form-message"
+                    id="change-password-message"
+                    role="alert"
+                ></p>
+
+            </div>
+
+            <div class="module-dialog-footer">
+
+                <button
+                    type="button"
+                    class="button-secondary"
+                    data-close-dialog="change-password-dialog"
+                >
+                    Cancelar
+                </button>
+
+                <button
+                    type="submit"
+                    class="button-primary"
+                    id="save-change-password-button"
+                >
+                    Guardar contraseña
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         CONFIRMACIÓN DE CIERRE DE SESIÓN
+         ===================================================== -->
+
+    <dialog
+        class="module-dialog confirmation-dialog"
+        id="logout-dialog"
+        aria-labelledby="logout-dialog-title"
+    >
+
+        <div class="module-dialog-header">
+
+            <div>
+                <div class="eyebrow">
+                    CUENTA INSTITUCIONAL
+                </div>
+                <h2 id="logout-dialog-title">
+                    Cerrar sesión
+                </h2>
+            </div>
+
+            <button
+                type="button"
+                class="dialog-close-button"
+                data-close-dialog="logout-dialog"
+                aria-label="Cerrar"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <p>
+                ¿Deseas cerrar tu sesión en Escuela Digital?
+            </p>
+
+            <p class="dialog-secondary-text">
+                Los registros guardados permanecerán
+                disponibles en la base de datos local.
+            </p>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button
+                type="button"
+                class="button-secondary"
+                data-close-dialog="logout-dialog"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="button"
+                class="button-danger"
+                id="confirm-logout-button"
+            >
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- =====================================================
+         NOTIFICACIONES
+         ===================================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT DESACTIVADO
+         ===================================================== -->
+
+    <noscript>
+        <div class="noscript-warning">
+            Escuela Digital necesita JavaScript
+            para funcionar correctamente.
+        </div>
+    </noscript>
+
+
+    <!-- =====================================================
+         DEPENDENCIAS JAVASCRIPT
+         ===================================================== -->
+
+    <script src="../js/database.js"></script>
+
+    <script src="../js/auth.js"></script>
+
+    <script src="../js/academico-db.js"></script>
+
+    <script src="../js/portal-ui.js"></script>
+
+    <script src="../js/secciones-comunes.js"></script>
+
+    <script src="../js/administracion.js"></script>
+
+    <script src="../js/portal.js"></script>
+
+</body>
+
+</html>

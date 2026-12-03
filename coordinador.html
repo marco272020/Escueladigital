@@ -1,0 +1,1801 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#142b4a">
+
+    <title>Coordinador | Escuela Digital</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+
+    <link rel="stylesheet" href="../css/coordinador.css">
+
+</head>
+
+<body>
+
+    <!-- ==================================================
+         1. VERIFICACIÓN INICIAL DE SESIÓN
+    =================================================== -->
+
+    <section id="session-loading"
+             class="session-loading"
+             role="status">
+
+        <div class="session-loading-logo">ED</div>
+
+        <div class="session-spinner"
+             aria-hidden="true"></div>
+
+        <h2>Escuela Digital</h2>
+
+        <p id="session-loading-message">
+
+            Verificando sesión institucional...
+
+        </p>
+
+        <a href="../index.html"
+           id="session-return-link"
+           hidden>
+
+            Regresar al inicio de sesión
+
+        </a>
+
+    </section>
+
+
+    <!-- ==================================================
+         2. CONTENEDOR PRINCIPAL
+    =================================================== -->
+
+    <div class="app-container"
+         id="protected-app"
+         hidden>
+
+
+        <!-- ==============================================
+             3. MENÚ LATERAL
+        =============================================== -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">ED</div>
+
+                <div class="brand-info">
+
+                    <h2>Escuela Digital</h2>
+
+                    <p>Portal universitario</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PERFIL DEL OPERADOR -->
+
+            <div class="sidebar-profile">
+
+                <div class="sidebar-profile-avatar"
+                     id="sidebar-user-avatar">
+
+                    CO
+
+                </div>
+
+                <div class="sidebar-profile-information">
+
+                    <strong id="sidebar-user-name">
+
+                        Coordinador
+
+                    </strong>
+
+                    <small>Coordinación General</small>
+
+                </div>
+
+            </div>
+
+
+            <!-- NAVEGACIÓN -->
+
+            <div class="sidebar-section-title">
+
+                ADMINISTRACIÓN GENERAL
+
+            </div>
+
+            <nav class="sidebar-nav"
+                aria-label="Navegación principal">
+
+                <!-- USUARIOS -->
+
+                <a href="coordinador.html"
+                class="nav-link active"
+                aria-current="page">
+
+                    <span class="nav-icon">♙</span>
+
+                    <span>Usuarios</span>
+
+                </a>
+
+
+                <!-- ADMINISTRADORES -->
+
+                <a href="administradores.html"
+                class="nav-link">
+
+                    <span class="nav-icon">◈</span>
+
+                    <span>Administradores</span>
+
+                </a>
+
+
+                <!-- PANEL GENERAL -->
+
+                <a href="panel-coordinador.html"
+                class="nav-link">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round">
+
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+
+                    </svg>
+
+                    <span>Panel general</span>
+
+                </a>
+
+
+                <!-- AVISOS INSTITUCIONALES -->
+
+                <a href="avisos.html"
+                class="nav-link">
+
+                    <span class="nav-icon">▤</span>
+
+                    <span>Avisos institucionales</span>
+
+                </a>
+
+
+                <!-- CALENDARIO INSTITUCIONAL -->
+
+                <a href="calendario.html"
+                class="nav-link">
+
+                    <span class="nav-icon">▦</span>
+
+                    <span>Calendario institucional</span>
+
+                </a>
+
+
+                <div class="sidebar-section-title">
+
+                    CONTROL Y SUPERVISIÓN
+
+                </div>
+
+
+                <!-- REPORTES -->
+
+                <a href="reportes.html"
+                class="nav-link">
+
+                    <span class="nav-icon">▥</span>
+
+                    <span>Reportes</span>
+
+                </a>
+
+
+                <!-- AUDITORÍA -->
+
+                <a href="auditoria.html"
+                class="nav-link">
+
+                    <span class="nav-icon">◷</span>
+
+                    <span>Auditoría</span>
+
+                </a>
+
+
+                <!-- VISTA SUPERVISORA -->
+
+                <a href="supervision.html"
+                class="nav-link">
+
+                    <span class="nav-icon">◉</span>
+
+                    <span>Vista supervisora</span>
+
+                </a>
+
+
+                <!-- CONFIGURACIÓN -->
+
+                <a href="configuracion.html"
+                class="nav-link">
+
+                    <span class="nav-icon">⚙</span>
+
+                    <span>Configuración</span>
+
+                </a>
+
+            </nav>
+
+
+
+            <!-- PARTE INFERIOR -->
+
+            <div class="sidebar-bottom">
+
+                <div class="database-status">
+
+                    <span class="status-dot"
+                          id="db-dot"></span>
+
+                    <div>
+
+                        <strong id="db-status">
+
+                            Conectando base local
+
+                        </strong>
+
+                        <small>
+
+                            Almacenamiento del navegador
+
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <button type="button"
+                        class="sidebar-logout-button"
+                        id="sidebar-logout-button">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.7"
+                         stroke-linecap="round"
+                         stroke-linejoin="round"
+                         aria-hidden="true">
+
+                        <path d="M10 17l5-5-5-5"/>
+
+                        <path d="M15 12H3"/>
+
+                        <path d="M13 3h6a2 2 0 012 2v14a2 2 0 01-2 2h-6"/>
+
+                    </svg>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+                <div class="sidebar-version">
+
+                    Escuela Digital · Coordinación
+
+                </div>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ==============================================
+             4. CONTENIDO PRINCIPAL
+        =============================================== -->
+
+        <main class="main-content">
+
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menu-toggle"
+                            aria-label="Abrir menú"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+
+                        ☰
+
+                    </button>
+
+                    <div class="breadcrumb">
+
+                        <span>Portal</span>
+
+                        <span>/</span>
+
+                        <span>Coordinación</span>
+
+                        <span>/</span>
+
+                        <strong>Usuarios</strong>
+
+                    </div>
+
+                </div>
+
+
+                <div class="topbar-right">
+
+                    <span class="environment-tag">
+
+                        ADMINISTRACIÓN
+
+                    </span>
+
+
+                    <!-- MENÚ DE CUENTA -->
+
+                    <div class="account-container">
+
+                        <button type="button"
+                                class="account-trigger"
+                                id="account-trigger"
+                                aria-label="Abrir menú de cuenta"
+                                aria-controls="account-menu"
+                                aria-expanded="false">
+
+                            <span class="user-avatar"
+                                  id="current-user-avatar">
+
+                                CO
+
+                            </span>
+
+                            <span class="account-trigger-information">
+
+                                <strong id="current-user-name">
+
+                                    Coordinador
+
+                                </strong>
+
+                                <small id="current-user-role">
+
+                                    Coordinador
+
+                                </small>
+
+                            </span>
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.7"
+                                 aria-hidden="true">
+
+                                <path d="M6 9l6 6 6-6"/>
+
+                            </svg>
+
+                        </button>
+
+
+                        <!-- MENÚ DESPLEGABLE -->
+
+                        <div class="account-menu"
+                             id="account-menu"
+                             hidden>
+
+                            <div class="account-menu-header">
+
+                                <strong id="account-menu-name">
+
+                                    Coordinador
+
+                                </strong>
+
+                                <small id="account-menu-email">
+
+                                    Correo institucional
+
+                                </small>
+
+                            </div>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button type="button"
+                                    id="my-profile-button">
+
+                                Mi perfil
+
+                            </button>
+
+                            <button type="button"
+                                    id="change-password-button">
+
+                                Cambiar contraseña
+
+                            </button>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button type="button"
+                                    class="account-logout"
+                                    id="logout-button">
+
+                                Cerrar sesión
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ==========================================
+                 5. ADMINISTRACIÓN DE USUARIOS
+            =========================================== -->
+
+            <section class="page-content">
+
+                <div class="module-header">
+
+                    <div>
+
+                        <div class="eyebrow">
+
+                            COORDINACIÓN GENERAL
+
+                        </div>
+
+                        <h1>Administración de usuarios</h1>
+
+                        <p class="welcome-description">
+
+                            Gestiona las cuentas, perfiles, credenciales
+                            y estados de los integrantes de la institución.
+
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="button-primary"
+                            id="new-user-button">
+
+                        + Registrar usuario
+
+                    </button>
+
+                </div>
+
+
+                <!-- ======================================
+                     6. INDICADORES
+                ======================================= -->
+
+                <div class="stats-grid user-stats">
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span>Total de usuarios</span>
+
+                            <span class="stat-icon">♙</span>
+
+                        </div>
+
+                        <strong id="total-users">0</strong>
+
+                        <small>
+
+                            Cuentas registradas en la institución
+
+                        </small>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span>Usuarios activos</span>
+
+                            <span class="stat-icon">✓</span>
+
+                        </div>
+
+                        <strong id="active-users">0</strong>
+
+                        <small>
+
+                            Cuentas administrativamente habilitadas
+
+                        </small>
+
+                    </article>
+
+                    <article class="stat-card">
+
+                        <div class="stat-header">
+
+                            <span>Usuarios inactivos</span>
+
+                            <span class="stat-icon">⊘</span>
+
+                        </div>
+
+                        <strong id="inactive-users">0</strong>
+
+                        <small>
+
+                            Cuentas con acceso restringido
+
+                        </small>
+
+                    </article>
+
+                </div>
+
+
+                <!-- ======================================
+                     7. RESUMEN DE PERFILES
+                ======================================= -->
+
+                <section class="role-summary-grid"
+                         aria-label="Distribución de usuarios">
+
+                    <article class="role-summary-card">
+
+                        <span class="role-summary-label">
+
+                            Coordinadores
+
+                        </span>
+
+                        <strong id="count-coordinador">0</strong>
+
+                    </article>
+
+                    <article class="role-summary-card">
+
+                        <span class="role-summary-label">
+
+                            Vinculación
+
+                        </span>
+
+                        <strong id="count-vinculacion">0</strong>
+
+                    </article>
+
+                    <article class="role-summary-card">
+
+                        <span class="role-summary-label">
+
+                            Administración
+
+                        </span>
+
+                        <strong id="count-administracion">0</strong>
+
+                    </article>
+
+                    <article class="role-summary-card">
+
+                        <span class="role-summary-label">
+
+                            Docentes
+
+                        </span>
+
+                        <strong id="count-docente">0</strong>
+
+                    </article>
+
+                    <article class="role-summary-card">
+
+                        <span class="role-summary-label">
+
+                            Alumnos
+
+                        </span>
+
+                        <strong id="count-alumno">0</strong>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ======================================
+                     8. FORMULARIO DE USUARIOS
+                ======================================= -->
+
+                <section class="content-card user-form-card"
+                         id="user-form-card"
+                         hidden>
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <div class="eyebrow">
+
+                                GESTIÓN DE CUENTAS
+
+                            </div>
+
+                            <h2 id="form-title">
+
+                                Registrar nuevo usuario
+
+                            </h2>
+
+                        </div>
+
+                        <button type="button"
+                                class="close-form-button"
+                                id="close-form-button"
+                                aria-label="Cerrar formulario">
+
+                            ×
+
+                        </button>
+
+                    </div>
+
+
+                    <form id="user-form">
+
+                        <input type="hidden" id="user-id">
+
+
+                        <div class="form-section-heading">
+
+                            <h3>Información personal</h3>
+
+                            <p>
+
+                                Datos de identificación institucional.
+
+                            </p>
+
+                        </div>
+
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="user-name">
+
+                                    Nombre completo *
+
+                                </label>
+
+                                <input type="text"
+                                       id="user-name"
+                                       maxlength="120"
+                                       minlength="3"
+                                       autocomplete="off"
+                                       placeholder="Nombre y apellidos"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="user-email">
+
+                                    Correo electrónico *
+
+                                </label>
+
+                                <input type="email"
+                                       id="user-email"
+                                       maxlength="254"
+                                       autocomplete="off"
+                                       placeholder="usuario@universidad.edu.mx"
+                                       required>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="user-code">
+
+                                    Matrícula o número de empleado
+
+                                </label>
+
+                                <input type="text"
+                                       id="user-code"
+                                       maxlength="40"
+                                       autocomplete="off"
+                                       placeholder="Identificador institucional">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- INFORMACIÓN DE LA CUENTA -->
+
+                        <div class="form-section-heading">
+
+                            <h3>Configuración de la cuenta</h3>
+
+                            <p>
+
+                                Define el perfil y el estado del usuario.
+
+                            </p>
+
+                        </div>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="user-role">
+
+                                    Perfil institucional *
+
+                                </label>
+
+                                <select id="user-role" required>
+
+                                    <option value="">
+
+                                        Selecciona un perfil
+
+                                    </option>
+
+                                    <option value="Coordinador">
+
+                                        Coordinador
+
+                                    </option>
+
+                                    <option value="Vinculación">
+
+                                        Vinculación
+
+                                    </option>
+
+                                    <option value="Administración">
+
+                                        Administración
+
+                                    </option>
+
+                                    <option value="Docente">
+
+                                        Docente
+
+                                    </option>
+
+                                    <option value="Alumno">
+
+                                        Alumno
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="user-status">
+
+                                    Estado de la cuenta
+
+                                </label>
+
+                                <select id="user-status">
+
+                                    <option value="true">
+
+                                        Activo
+
+                                    </option>
+
+                                    <option value="false">
+
+                                        Inactivo
+
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CREDENCIALES DEL NUEVO USUARIO -->
+
+                        <section class="credentials-section"
+                                 id="new-user-credentials"
+                                 hidden>
+
+                            <div class="form-section-heading">
+
+                                <h3>Credenciales de acceso</h3>
+
+                                <p>
+
+                                    Establece la contraseña inicial
+                                    del nuevo usuario.
+
+                                </p>
+
+                            </div>
+
+                            <div class="credentials-information">
+
+                                La contraseña debe contener al menos
+                                12 caracteres. Utiliza una contraseña
+                                exclusiva para esta cuenta.
+
+                            </div>
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="user-password">
+
+                                        Contraseña inicial *
+
+                                    </label>
+
+                                    <div class="password-field">
+
+                                        <input type="password"
+                                               id="user-password"
+                                               minlength="12"
+                                               maxlength="128"
+                                               autocomplete="new-password"
+                                               placeholder="Mínimo 12 caracteres"
+                                               disabled>
+
+                                        <button type="button"
+                                                class="password-visibility"
+                                                data-password-target="user-password"
+                                                aria-label="Mostrar contraseña"
+                                                aria-pressed="false">
+
+                                            Mostrar
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="user-confirm-password">
+
+                                        Confirmar contraseña *
+
+                                    </label>
+
+                                    <div class="password-field">
+
+                                        <input type="password"
+                                               id="user-confirm-password"
+                                               minlength="12"
+                                               maxlength="128"
+                                               autocomplete="new-password"
+                                               placeholder="Repite la contraseña"
+                                               disabled>
+
+                                        <button type="button"
+                                                class="password-visibility"
+                                                data-password-target="user-confirm-password"
+                                                aria-label="Mostrar contraseña"
+                                                aria-pressed="false">
+
+                                            Mostrar
+
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <div class="password-tools">
+
+                                <button type="button"
+                                        class="button-secondary"
+                                        id="generate-password-button">
+
+                                    Generar contraseña aleatoria
+
+                                </button>
+
+                                <small id="new-password-match"
+                                       aria-live="polite"></small>
+
+                            </div>
+
+                        </section>
+
+
+                        <!-- INFORMACIÓN DE EDICIÓN -->
+
+                        <div class="credentials-information"
+                             id="edit-credentials-information"
+                             hidden>
+
+                            Para modificar la contraseña de una cuenta
+                            existente, utiliza la acción Credenciales
+                            en el directorio institucional.
+
+                        </div>
+
+
+                        <!-- ACCIONES DEL FORMULARIO -->
+
+                        <p class="form-message"
+                           id="form-message"
+                           role="alert"></p>
+
+                        <div class="form-actions">
+
+                            <button type="button"
+                                    class="button-secondary"
+                                    id="cancel-user-button">
+
+                                Cancelar
+
+                            </button>
+
+                            <button type="submit"
+                                    class="button-primary"
+                                    id="save-user-button">
+
+                                Guardar usuario
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ======================================
+                     9. DIRECTORIO INSTITUCIONAL
+                ======================================= -->
+
+                <section class="content-card">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <div class="eyebrow">
+
+                                DIRECTORIO INSTITUCIONAL
+
+                            </div>
+
+                            <h2>Usuarios registrados</h2>
+
+                        </div>
+
+                        <button type="button"
+                                class="button-secondary"
+                                id="refresh-users-button">
+
+                            Actualizar
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- FILTROS -->
+
+                    <div class="user-filters">
+
+                        <div class="search-container">
+
+                            <label for="user-search">
+
+                                Buscar usuario
+
+                            </label>
+
+                            <input type="search"
+                                   id="user-search"
+                                   placeholder="Nombre, correo o matrícula...">
+
+                        </div>
+
+                        <div class="filter-container">
+
+                            <label for="role-filter">
+
+                                Perfil
+
+                            </label>
+
+                            <select id="role-filter">
+
+                                <option value="">
+
+                                    Todos los perfiles
+
+                                </option>
+
+                                <option value="Coordinador">
+
+                                    Coordinador
+
+                                </option>
+
+                                <option value="Vinculación">
+
+                                    Vinculación
+
+                                </option>
+
+                                <option value="Administración">
+
+                                    Administración
+
+                                </option>
+
+                                <option value="Docente">
+
+                                    Docente
+
+                                </option>
+
+                                <option value="Alumno">
+
+                                    Alumno
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="filter-container">
+
+                            <label for="status-filter">
+
+                                Estado
+
+                            </label>
+
+                            <select id="status-filter">
+
+                                <option value="">Todos</option>
+
+                                <option value="true">Activos</option>
+
+                                <option value="false">Inactivos</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="filter-container">
+
+                            <label for="credentials-filter">
+
+                                Credenciales
+
+                            </label>
+
+                            <select id="credentials-filter">
+
+                                <option value="">Todas</option>
+
+                                <option value="configured">
+
+                                    Configuradas
+
+                                </option>
+
+                                <option value="pending">
+
+                                    Pendientes
+
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TABLA -->
+
+                    <div class="table-container">
+
+                        <table class="users-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th scope="col">Usuario</th>
+
+                                    <th scope="col">Correo electrónico</th>
+
+                                    <th scope="col">Identificador</th>
+
+                                    <th scope="col">Perfil</th>
+
+                                    <th scope="col">Estado</th>
+
+                                    <th scope="col">Credenciales</th>
+
+                                    <th scope="col">Acciones</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="users-table-body">
+
+                                <tr>
+
+                                    <td colspan="7"
+                                        class="table-loading">
+
+                                        Cargando usuarios...
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                    <div class="table-footer">
+
+                        <span id="users-results">
+
+                            0 usuarios encontrados
+
+                        </span>
+
+                        <span class="table-storage-label">
+
+                            Base de datos local
+
+                        </span>
+
+                    </div>
+
+                </section>
+
+                <footer class="page-footer">
+
+                    Escuela Digital · Coordinación General
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ==================================================
+         10. VENTANA DE PERFIL PERSONAL
+    =================================================== -->
+
+    <dialog class="module-dialog"
+            id="profile-dialog"
+            aria-labelledby="profile-dialog-title">
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <div class="eyebrow">CUENTA INSTITUCIONAL</div>
+
+                <h2 id="profile-dialog-title">
+
+                    Mi perfil
+
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="profile-dialog"
+                    aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <div class="profile-identity">
+
+                <div class="profile-large-avatar"
+                     id="profile-avatar">
+
+                    CO
+
+                </div>
+
+                <div>
+
+                    <h3 id="profile-name">Coordinador</h3>
+
+                    <p id="profile-role">Coordinador General</p>
+
+                </div>
+
+            </div>
+
+            <dl class="profile-details">
+
+                <div>
+
+                    <dt>Correo electrónico</dt>
+
+                    <dd id="profile-email">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Número de empleado</dt>
+
+                    <dd id="profile-code">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Estado de la cuenta</dt>
+
+                    <dd id="profile-status">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Fecha de registro</dt>
+
+                    <dd id="profile-created">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Último cambio de contraseña</dt>
+
+                    <dd id="profile-password-date">—</dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button type="button"
+                    class="button-secondary"
+                    data-close-dialog="profile-dialog">
+
+                Cerrar
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ==================================================
+         11. ASIGNAR O RESTABLECER CONTRASEÑA
+    =================================================== -->
+
+    <dialog class="module-dialog"
+            id="reset-password-dialog"
+            aria-labelledby="reset-password-title">
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <div class="eyebrow">ADMINISTRACIÓN DE ACCESO</div>
+
+                <h2 id="reset-password-title">
+
+                    Administrar credenciales
+
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="reset-password-dialog"
+                    aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <form id="reset-password-form">
+
+            <div class="module-dialog-body">
+
+                <input type="hidden"
+                       id="reset-user-id">
+
+                <div class="credential-user-summary">
+
+                    <strong id="reset-user-name">
+
+                        Usuario seleccionado
+
+                    </strong>
+
+                    <small id="reset-user-email">
+
+                        Correo electrónico
+
+                    </small>
+
+                </div>
+
+                <div class="credentials-information">
+
+                    Al establecer una nueva contraseña,
+                    las credenciales anteriores dejarán de ser válidas.
+                    Las sesiones existentes se invalidarán cuando
+                    vuelvan a comprobarse.
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="reset-password">
+
+                        Nueva contraseña
+
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="reset-password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="reset-password"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="reset-confirm-password">
+
+                        Confirmar contraseña
+
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="reset-confirm-password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="reset-confirm-password"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="button-secondary"
+                        id="generate-reset-password-button">
+
+                    Generar contraseña aleatoria
+
+                </button>
+
+                <p class="form-message"
+                   id="reset-password-message"
+                   role="alert"></p>
+
+            </div>
+
+            <div class="module-dialog-footer">
+
+                <button type="button"
+                        class="button-secondary"
+                        data-close-dialog="reset-password-dialog">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="button-primary"
+                        id="save-reset-password-button">
+
+                    Guardar contraseña
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ==================================================
+         12. CAMBIAR CONTRASEÑA PERSONAL
+    =================================================== -->
+
+    <dialog class="module-dialog"
+            id="change-password-dialog"
+            aria-labelledby="change-password-title">
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <div class="eyebrow">SEGURIDAD DE LA CUENTA</div>
+
+                <h2 id="change-password-title">
+
+                    Cambiar mi contraseña
+
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="change-password-dialog"
+                    aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <form id="change-password-form">
+
+            <div class="module-dialog-body">
+
+                <div class="credentials-information">
+
+                    Después de cambiar tu contraseña deberás
+                    iniciar sesión nuevamente.
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="current-password">
+
+                        Contraseña actual
+
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="current-password"
+                               maxlength="128"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="current-password"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="new-password">
+
+                        Nueva contraseña
+
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="new-password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="new-password"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm-new-password">
+
+                        Confirmar nueva contraseña
+
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="confirm-new-password"
+                               minlength="12"
+                               maxlength="128"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="confirm-new-password"
+                                aria-label="Mostrar contraseña"
+                                aria-pressed="false">
+
+                            Mostrar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="form-message"
+                   id="change-password-message"
+                   role="alert"></p>
+
+            </div>
+
+            <div class="module-dialog-footer">
+
+                <button type="button"
+                        class="button-secondary"
+                        data-close-dialog="change-password-dialog">
+
+                    Cancelar
+
+                </button>
+
+                <button type="submit"
+                        class="button-primary"
+                        id="save-change-password-button">
+
+                    Actualizar contraseña
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ==================================================
+         13. CONFIRMACIÓN DE CIERRE DE SESIÓN
+    =================================================== -->
+
+    <dialog class="module-dialog confirmation-dialog"
+            id="logout-dialog"
+            aria-labelledby="logout-dialog-title">
+
+        <div class="module-dialog-header">
+
+            <h2 id="logout-dialog-title">
+
+                Cerrar sesión
+
+            </h2>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="logout-dialog"
+                    aria-label="Cerrar">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <p>
+
+                ¿Deseas cerrar tu sesión en Escuela Digital?
+
+            </p>
+
+            <p class="dialog-secondary-text">
+
+                Los cambios que ya guardaste permanecerán
+                en la base de datos local. Los cambios sin
+                guardar se perderán.
+
+            </p>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button type="button"
+                    class="button-secondary"
+                    data-close-dialog="logout-dialog">
+
+                Cancelar
+
+            </button>
+
+            <button type="button"
+                    class="button-danger"
+                    id="confirm-logout-button">
+
+                Cerrar sesión
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ==================================================
+         14. NOTIFICACIONES
+    =================================================== -->
+
+    <div class="toast"
+         id="toast"
+         role="status"
+         aria-live="polite">
+
+    </div>
+
+    <noscript>
+
+        <p>
+
+            Escuela Digital necesita JavaScript habilitado
+            para verificar la sesión y administrar usuarios.
+
+        </p>
+
+        <a href="../index.html">
+
+            Regresar al inicio
+
+        </a>
+
+    </noscript>
+
+
+    <!-- ==================================================
+         15. ARCHIVOS JAVASCRIPT
+    =================================================== -->
+
+    <script src="../js/database.js"></script>
+
+    <script src="../js/auth.js"></script>
+
+    <script src="../js/coordinador.js"></script>
+
+</body>
+
+</html>

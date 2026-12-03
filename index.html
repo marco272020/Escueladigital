@@ -1,0 +1,1088 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="theme-color"
+        content="#142b4a">
+
+    <meta
+        name="description"
+        content="Escuela Digital. Plataforma integral de servicios universitarios.">
+
+    <title>Acceso institucional | Escuela Digital</title>
+
+    <link rel="stylesheet" href="css/styles.css">
+
+    <link rel="stylesheet" href="css/login.css">
+
+</head>
+
+<body class="login-page">
+
+    <main class="login-layout">
+
+        <!-- ==============================================
+             1. PANEL DE IDENTIDAD INSTITUCIONAL
+        =============================================== -->
+
+        <aside class="institution-panel">
+
+            <div class="institution-decoration"
+                 aria-hidden="true">
+
+                <div class="decoration-circle circle-one"></div>
+
+                <div class="decoration-circle circle-two"></div>
+
+                <div class="decoration-circle circle-three"></div>
+
+            </div>
+
+
+            <!-- IDENTIDAD -->
+
+            <header class="institution-brand">
+
+                <div class="institution-logo">
+
+                    ED
+
+                </div>
+
+                <div class="institution-brand-text">
+
+                    <strong>Escuela Digital</strong>
+
+                    <span>Plataforma universitaria</span>
+
+                </div>
+
+            </header>
+
+
+            <!-- PRESENTACIÓN -->
+
+            <section class="institution-content">
+
+                <span class="institution-label">
+
+                    COMUNIDAD UNIVERSITARIA
+
+                </span>
+
+                <h1>
+
+                    Tu universidad,
+
+                    <span>en un solo lugar.</span>
+
+                </h1>
+
+                <p class="institution-description">
+
+                    Una plataforma integral que conecta a
+                    estudiantes, docentes y personal administrativo
+                    para facilitar la gestión académica e institucional.
+
+                </p>
+
+
+                <!-- SERVICIOS -->
+
+                <div class="institution-features">
+
+                    <article class="institution-feature">
+
+                        <div class="feature-icon"
+                             aria-hidden="true">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <path d="M2 10l10-5 10 5-10 5z"/>
+
+                                <path d="M6 12v6c4 3 8 3 12 0v-6"/>
+
+                                <path d="M22 10v7"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Gestión académica</strong>
+
+                            <p>
+                                Horarios, actividades y calificaciones.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="institution-feature">
+
+                        <div class="feature-icon"
+                             aria-hidden="true">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <rect
+                                    x="3"
+                                    y="5"
+                                    width="18"
+                                    height="16"
+                                    rx="2"/>
+
+                                <path d="M16 3v4M8 3v4M3 10h18"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Organización institucional</strong>
+
+                            <p>
+                                Eventos, convocatorias y avisos.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="institution-feature">
+
+                        <div class="feature-icon"
+                             aria-hidden="true">
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.6"
+                                stroke-linecap="round"
+                                stroke-linejoin="round">
+
+                                <circle cx="9" cy="8" r="3"/>
+
+                                <path d="M3 21v-3a6 6 0 0112 0v3"/>
+
+                                <path d="M17 5a3 3 0 010 6"/>
+
+                                <path d="M17 15a5 5 0 014 5"/>
+
+                            </svg>
+
+                        </div>
+
+                        <div>
+
+                            <strong>Comunidad conectada</strong>
+
+                            <p>
+                                Servicios para cada perfil universitario.
+                            </p>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- PIE INSTITUCIONAL -->
+
+            <footer class="institution-footer">
+
+                <span>Escuela Digital</span>
+
+                <span>Gestión universitaria integral</span>
+
+            </footer>
+
+        </aside>
+
+
+
+        <!-- ==============================================
+             2. PANEL DE ACCESO
+        =============================================== -->
+
+        <section class="authentication-panel">
+
+            <div class="authentication-container">
+
+
+                <!-- MARCA PARA DISPOSITIVOS MÓVILES -->
+
+                <div class="mobile-brand">
+
+                    <div class="mobile-brand-logo">
+
+                        ED
+
+                    </div>
+
+                    <div>
+
+                        <strong>Escuela Digital</strong>
+
+                        <small>Portal universitario</small>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ESTADO DE LA BASE DE DATOS -->
+
+                <div class="connection-status"
+                     role="status"
+                     aria-live="polite">
+
+                    <span
+                        class="status-dot"
+                        id="db-dot">
+
+                    </span>
+
+                    <span id="db-status">
+
+                        Conectando con la base de datos...
+
+                    </span>
+
+                </div>
+
+
+
+                <!-- ======================================
+                     3. PANTALLA DE CARGA
+                ======================================= -->
+
+                <section
+                    class="loading-panel"
+                    id="loading-panel">
+
+                    <div class="loading-spinner"
+                         aria-hidden="true">
+
+                    </div>
+
+                    <h2>Preparando Escuela Digital</h2>
+
+                    <p id="loading-message"
+                       role="status">
+
+                        Verificando la configuración de la plataforma.
+
+                    </p>
+
+                    <button
+                        type="button"
+                        class="login-secondary-button"
+                        id="retry-button"
+                        hidden>
+
+                        Reintentar conexión
+
+                    </button>
+
+                </section>
+
+
+
+                <!-- ======================================
+                     4. INICIO DE SESIÓN
+                ======================================= -->
+
+                <section
+                    class="authentication-card"
+                    id="login-panel"
+                    hidden>
+
+
+                    <div class="authentication-heading">
+
+                        <span class="authentication-eyebrow">
+
+                            PORTAL INSTITUCIONAL
+
+                        </span>
+
+                        <h2>Bienvenido de nuevo</h2>
+
+                        <p>
+
+                            Ingresa con tus credenciales
+                            para acceder a Escuela Digital.
+
+                        </p>
+
+                    </div>
+
+
+                    <form id="login-form">
+
+
+                        <!-- CORREO ELECTRÓNICO -->
+
+                        <div class="login-form-group">
+
+                            <label for="login-email">
+
+                                Correo electrónico
+
+                            </label>
+
+                            <div class="login-input-wrapper">
+
+                                <svg
+                                    class="input-icon"
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7">
+
+                                    <rect
+                                        x="3"
+                                        y="5"
+                                        width="18"
+                                        height="14"
+                                        rx="2"/>
+
+                                    <path d="M3 7l9 6 9-6"/>
+
+                                </svg>
+
+                                <input
+                                    type="email"
+                                    id="login-email"
+                                    name="email"
+                                    placeholder="usuario@universidad.edu.mx"
+                                    autocomplete="username"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    maxlength="254"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONTRASEÑA -->
+
+                        <div class="login-form-group">
+
+                            <label for="login-password">
+
+                                Contraseña
+
+                            </label>
+
+                            <div class="login-input-wrapper">
+
+                                <svg
+                                    class="input-icon"
+                                    aria-hidden="true"
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7">
+
+                                    <rect
+                                        x="5"
+                                        y="10"
+                                        width="14"
+                                        height="11"
+                                        rx="2"/>
+
+                                    <path d="M8 10V7a4 4 0 018 0v3"/>
+
+                                </svg>
+
+                                <input
+                                    type="password"
+                                    id="login-password"
+                                    name="password"
+                                    placeholder="Introduce tu contraseña"
+                                    autocomplete="current-password"
+                                    maxlength="128"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-password-target="login-password"
+                                    aria-label="Mostrar contraseña"
+                                    aria-pressed="false">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        aria-hidden="true">
+
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+
+                                        <circle cx="12" cy="12" r="3"/>
+
+                                    </svg>
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- AYUDA -->
+
+                        <div class="login-options">
+
+                            <button
+                                type="button"
+                                class="text-button"
+                                id="forgot-password-button">
+
+                                ¿Olvidaste tu contraseña?
+
+                            </button>
+
+                        </div>
+
+
+                        <!-- MENSAJES -->
+
+                        <div
+                            class="authentication-message"
+                            id="login-message"
+                            role="alert"
+                            hidden>
+
+                        </div>
+
+
+                        <!-- BOTÓN DE ACCESO -->
+
+                        <button
+                            type="submit"
+                            class="login-primary-button"
+                            id="login-button">
+
+                            <span>Iniciar sesión</span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+
+                                <path d="M5 12h14M13 6l6 6-6 6"/>
+
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- INFORMACIÓN DE ACCESO -->
+
+                    <div class="authentication-help">
+
+                        <strong>¿No tienes una cuenta?</strong>
+
+                        <p>
+
+                            Solicita tus credenciales al responsable
+                            de la administración institucional.
+
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+
+                <!-- ======================================
+                     5. CONFIGURACIÓN INICIAL
+                ======================================= -->
+
+                <section
+                    class="authentication-card setup-card"
+                    id="setup-panel"
+                    hidden>
+
+
+                    <div class="authentication-heading">
+
+                        <span class="authentication-eyebrow">
+
+                            CONFIGURACIÓN INSTITUCIONAL
+
+                        </span>
+
+                        <h2>Comienza con Escuela Digital</h2>
+
+                        <p>
+
+                            Configura las credenciales del
+                            coordinador principal de la plataforma.
+
+                        </p>
+
+                    </div>
+
+
+                    <div class="setup-information">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.7"
+                            aria-hidden="true">
+
+                            <circle cx="12" cy="12" r="9"/>
+
+                            <path d="M12 11v6M12 7v1"/>
+
+                        </svg>
+
+                        <p>
+
+                            Si ya registraste un coordinador activo,
+                            utiliza su mismo correo electrónico para
+                            conservar su cuenta y asignarle una contraseña.
+
+                        </p>
+
+                    </div>
+
+
+                    <form id="setup-form">
+
+
+                        <!-- NOMBRE COMPLETO -->
+
+                        <div class="login-form-group">
+
+                            <label for="setup-name">
+
+                                Nombre completo
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="login-input-wrapper plain-input">
+
+                                <input
+                                    type="text"
+                                    id="setup-name"
+                                    name="name"
+                                    placeholder="Nombre y apellidos"
+                                    autocomplete="name"
+                                    minlength="3"
+                                    maxlength="120"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CORREO -->
+
+                        <div class="login-form-group">
+
+                            <label for="setup-email">
+
+                                Correo electrónico
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="login-input-wrapper plain-input">
+
+                                <input
+                                    type="email"
+                                    id="setup-email"
+                                    name="email"
+                                    placeholder="coordinador@universidad.edu.mx"
+                                    autocomplete="username"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    maxlength="254"
+                                    required>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- NÚMERO DE EMPLEADO -->
+
+                        <div class="login-form-group">
+
+                            <label for="setup-code">
+
+                                Número de empleado
+
+                                <span class="optional-label">
+
+                                    Opcional
+
+                                </span>
+
+                            </label>
+
+                            <div class="login-input-wrapper plain-input">
+
+                                <input
+                                    type="text"
+                                    id="setup-code"
+                                    name="code"
+                                    placeholder="Ej. COORD001"
+                                    maxlength="40">
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- PERFIL ASIGNADO -->
+
+                        <div class="assigned-role">
+
+                            <div class="assigned-role-icon">
+
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="1.7"
+                                    aria-hidden="true">
+
+                                    <path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/>
+
+                                    <path d="M8 12l3 3 5-6"/>
+
+                                </svg>
+
+                            </div>
+
+                            <div>
+
+                                <small>Perfil asignado</small>
+
+                                <strong>Coordinador general</strong>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONTRASEÑA -->
+
+                        <div class="login-form-group">
+
+                            <label for="setup-password">
+
+                                Crear contraseña
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="login-input-wrapper plain-input">
+
+                                <input
+                                    type="password"
+                                    id="setup-password"
+                                    name="password"
+                                    placeholder="Mínimo 12 caracteres"
+                                    autocomplete="new-password"
+                                    minlength="12"
+                                    maxlength="128"
+                                    aria-describedby="password-requirements"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-password-target="setup-password"
+                                    aria-label="Mostrar contraseña"
+                                    aria-pressed="false">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        aria-hidden="true">
+
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+
+                                        <circle cx="12" cy="12" r="3"/>
+
+                                    </svg>
+
+                                </button>
+
+                            </div>
+
+
+                            <!-- INDICADOR DE CONTRASEÑA -->
+
+                            <div class="password-strength">
+
+                                <div class="strength-track">
+
+                                    <div
+                                        class="strength-fill"
+                                        id="password-strength-fill">
+
+                                    </div>
+
+                                </div>
+
+                                <span id="password-strength-label"
+                                      aria-live="polite">
+
+                                    Sin contraseña
+
+                                </span>
+
+                            </div>
+
+
+                            <div
+                                class="password-requirements"
+                                id="password-requirements">
+
+                                <p id="requirement-length">
+
+                                    Al menos 12 caracteres.
+
+                                </p>
+
+                                <p id="requirement-mixed">
+
+                                    Se recomienda combinar letras,
+                                    números y símbolos.
+
+                                </p>
+
+                                <p>
+
+                                    Evita utilizar contraseñas
+                                    de otras cuentas personales.
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- CONFIRMAR CONTRASEÑA -->
+
+                        <div class="login-form-group">
+
+                            <label for="setup-confirm-password">
+
+                                Confirmar contraseña
+
+                                <span class="required-mark">*</span>
+
+                            </label>
+
+                            <div class="login-input-wrapper plain-input">
+
+                                <input
+                                    type="password"
+                                    id="setup-confirm-password"
+                                    name="confirm-password"
+                                    placeholder="Repite tu contraseña"
+                                    autocomplete="new-password"
+                                    minlength="12"
+                                    maxlength="128"
+                                    required>
+
+                                <button
+                                    type="button"
+                                    class="password-toggle"
+                                    data-password-target="setup-confirm-password"
+                                    aria-label="Mostrar contraseña"
+                                    aria-pressed="false">
+
+                                    <svg
+                                        viewBox="0 0 24 24"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.7"
+                                        aria-hidden="true">
+
+                                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+
+                                        <circle cx="12" cy="12" r="3"/>
+
+                                    </svg>
+
+                                </button>
+
+                            </div>
+
+                            <small
+                                class="password-match"
+                                id="password-match"
+                                aria-live="polite">
+
+                            </small>
+
+                        </div>
+
+
+                        <!-- MENSAJES -->
+
+                        <div
+                            class="authentication-message"
+                            id="setup-message"
+                            role="alert"
+                            hidden>
+
+                        </div>
+
+
+                        <!-- CONFIRMAR CONFIGURACIÓN -->
+
+                        <button
+                            type="submit"
+                            class="login-primary-button"
+                            id="setup-button">
+
+                            <span>Configurar plataforma</span>
+
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="1.8"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                aria-hidden="true">
+
+                                <path d="M5 12h14M13 6l6 6-6 6"/>
+
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+                </section>
+
+
+
+                <!-- ======================================
+                     6. RECUPERACIÓN DE CONTRASEÑA
+                ======================================= -->
+
+                <dialog
+                    class="help-dialog"
+                    id="password-help-dialog"
+                    aria-labelledby="password-help-title">
+
+                    <div class="help-dialog-content">
+
+                        <div class="help-dialog-heading">
+
+                            <h2 id="password-help-title">
+
+                                Recuperar acceso
+
+                            </h2>
+
+                            <button
+                                type="button"
+                                class="dialog-close-button"
+                                id="close-help-button"
+                                aria-label="Cerrar">
+
+                                ×
+
+                            </button>
+
+                        </div>
+
+                        <p>
+
+                            Por el momento, la recuperación de
+                            contraseñas se realiza mediante el
+                            coordinador de Escuela Digital.
+
+                        </p>
+
+                        <p>
+
+                            Solicita al responsable de tu institución
+                            que verifique tu cuenta y te asigne
+                            una nueva contraseña.
+
+                        </p>
+
+                        <p>
+
+                            Si eres el único coordinador y olvidaste
+                            tu contraseña, esta versión todavía no
+                            dispone de un mecanismo de recuperación.
+
+                        </p>
+
+                        <button
+                            type="button"
+                            class="login-primary-button"
+                            id="accept-help-button">
+
+                            Entendido
+
+                        </button>
+
+                    </div>
+
+                </dialog>
+
+
+
+                <!-- ======================================
+                     7. PIE DE PÁGINA
+                ======================================= -->
+
+                <footer class="authentication-footer">
+
+                    <div class="local-environment">
+
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="1.6"
+                            aria-hidden="true">
+
+                            <ellipse cx="12" cy="5" rx="8" ry="3"/>
+
+                            <path d="M4 5v7c0 4 16 4 16 0V5"/>
+
+                            <path d="M4 12v7c0 4 16 4 16 0v-7"/>
+
+                        </svg>
+
+                        <span>Entorno de almacenamiento local</span>
+
+                    </div>
+
+                    <p>
+
+                        Escuela Digital &copy;
+
+                        <span id="current-year">2026</span>
+
+                    </p>
+
+                    <small>
+
+                        Plataforma de gestión universitaria.
+
+                    </small>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- ==============================================
+         8. NOTIFICACIONES GENERALES
+    =============================================== -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite">
+
+    </div>
+
+
+    <!-- AVISO SI JAVASCRIPT ESTÁ DESACTIVADO -->
+
+    <noscript>
+
+        <div class="noscript-warning">
+
+            Escuela Digital necesita JavaScript habilitado
+            para acceder a la base de datos y gestionar
+            el inicio de sesión.
+
+        </div>
+
+    </noscript>
+
+
+
+    <!-- ==============================================
+         9. ARCHIVOS JAVASCRIPT
+
+         Es importante respetar este orden de carga.
+    =============================================== -->
+
+    <script src="js/database.js"></script>
+
+    <script src="js/auth.js"></script>
+
+    <script src="js/app.js"></script>
+
+</body>
+
+</html>

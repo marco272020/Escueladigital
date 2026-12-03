@@ -1,0 +1,1861 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#142b4a">
+
+    <title>Avisos institucionales | Escuela Digital</title>
+
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/coordinador.css">
+    <link rel="stylesheet" href="../css/avisos.css">
+
+</head>
+
+<body class="notices-page">
+
+    <!-- ===================================================
+         VERIFICACIÓN DE SESIÓN
+         =================================================== -->
+
+    <section class="session-loading"
+             id="session-loading"
+             aria-live="polite">
+
+        <div class="session-loading-logo">ED</div>
+
+        <h2>Escuela Digital</h2>
+
+        <div class="session-spinner"></div>
+
+        <p id="session-loading-message">
+            Verificando sesión institucional...
+        </p>
+
+        <a href="../index.html"
+           id="session-return-link"
+           class="button-primary"
+           hidden>
+            Regresar al inicio de sesión
+        </a>
+
+    </section>
+
+
+    <!-- ===================================================
+         APLICACIÓN PROTEGIDA
+         =================================================== -->
+
+    <div class="app-container"
+         id="protected-app"
+         hidden>
+
+        <!-- MENÚ LATERAL -->
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="brand">
+
+                <div class="brand-logo">ED</div>
+
+                <div class="brand-info">
+                    <h2>Escuela Digital</h2>
+                    <p>Portal universitario</p>
+                </div>
+
+            </div>
+
+            <div class="sidebar-profile">
+
+                <div class="sidebar-profile-avatar"
+                     id="sidebar-user-avatar">
+                    CO
+                </div>
+
+                <div class="sidebar-profile-information">
+
+                    <strong id="sidebar-user-name">
+                        Coordinador
+                    </strong>
+
+                    <small>Coordinación general</small>
+
+                </div>
+
+            </div>
+
+            <nav class="sidebar-nav"
+                 aria-label="Navegación principal">
+
+                <div class="sidebar-section-title">
+                    GENERAL
+                </div>
+
+                <a href="panel-coordinador.html"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+
+                    </svg>
+
+                    <span>Panel general</span>
+
+                </a>
+
+                <a href="coordinador.html"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M2 21v-3a7 7 0 0 1 14 0v3"/>
+                        <path d="M17 4a4 4 0 0 1 0 8"/>
+                        <path d="M19 15a6 6 0 0 1 3 5"/>
+
+                    </svg>
+
+                    <span>Usuarios</span>
+
+                </a>
+
+                <a
+                    href="administradores.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 3l8 3v6c0 5-4 8-8 10-4-2-8-5-8-10V6z"/>
+                        <path d="M9 12l2 2 4-4"/>
+                    </svg>
+
+                    <span>Administradores</span>
+
+                </a>
+
+                <div class="sidebar-section-title">
+                    COMUNICACIÓN
+                </div>
+
+                <a href="avisos.html"
+                   class="nav-link active"
+                   aria-current="page">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8"
+                         stroke-linejoin="round">
+
+                        <path d="M3 9v6h5l11 5V4L8 9H3z"/>
+                        <path d="M8 15l2 6h4l-3-5"/>
+                        <path d="M22 9v6"/>
+
+                    </svg>
+
+                    <span>Avisos institucionales</span>
+
+                </a>
+
+                <a href="calendario.html"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <rect x="3" y="5" width="18" height="16" rx="2"/>
+                        <path d="M7 2v6M17 2v6M3 10h18"/>
+
+                    </svg>
+
+                    <span>Calendario institucional</span>
+
+                </a>
+
+                <div class="sidebar-section-title">
+                    SUPERVISIÓN
+                </div>
+
+                <a href="reportes.html"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M3 3v18h18"/>
+                        <path d="M7 16v-5M12 16V6M17 16V9"/>
+
+                    </svg>
+
+                    <span>Reportes institucionales</span>
+
+                </a>
+
+                <a href="auditoria.html"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11z"/>
+                        <path d="m8 12 3 3 5-6"/>
+
+                    </svg>
+
+                    <span>Auditoría</span>
+
+                </a>
+
+                <a
+                    href="supervision.html"
+                    class="nav-link"
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                    <span>Vista supervisora</span>
+
+                </a>
+
+                <div class="sidebar-section-title">
+                    SISTEMA
+                </div>
+
+                <a href="configuracion.html"
+                   class="nav-link">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <circle cx="12" cy="12" r="3"/>
+                        <circle cx="12" cy="12" r="8"/>
+                        <path d="M12 1v3M12 20v3M1 12h3M20 12h3"/>
+
+                    </svg>
+
+                    <span>Configuración</span>
+
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="database-status">
+
+                    <span class="status-dot" id="db-dot"></span>
+
+                    <div>
+
+                        <strong id="db-status">
+                            Conectando...
+                        </strong>
+
+                        <small>Almacenamiento local</small>
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="sidebar-logout-button"
+                        id="sidebar-logout-button">
+
+                    <svg viewBox="0 0 24 24"
+                         fill="none"
+                         stroke="currentColor"
+                         stroke-width="1.8">
+
+                        <path d="M10 17l5-5-5-5M15 12H3"/>
+                        <path d="M12 3h9v18h-9"/>
+
+                    </svg>
+
+                    <span>Cerrar sesión</span>
+
+                </button>
+
+                <small class="sidebar-version">
+                    Escuela Digital · Versión local
+                </small>
+
+            </div>
+
+        </aside>
+
+
+        <!-- ===================================================
+             CONTENIDO PRINCIPAL
+             =================================================== -->
+
+        <main class="main-content">
+
+            <!-- BARRA SUPERIOR -->
+
+            <header class="topbar">
+
+                <div class="topbar-left">
+
+                    <button type="button"
+                            class="menu-toggle"
+                            id="menu-toggle"
+                            aria-label="Abrir menú"
+                            aria-controls="sidebar"
+                            aria-expanded="false">
+                        ☰
+                    </button>
+
+                    <div class="breadcrumb">
+
+                        <span>Portal</span>
+                        <span>/</span>
+                        <span>Coordinación</span>
+                        <span>/</span>
+                        <strong>Avisos institucionales</strong>
+
+                    </div>
+
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="environment-tag">
+                        COORDINACIÓN
+                    </span>
+
+                    <div class="account-container">
+
+                        <button type="button"
+                                class="account-trigger"
+                                id="account-trigger"
+                                aria-expanded="false"
+                                aria-controls="account-menu">
+
+                            <div class="user-avatar"
+                                 id="current-user-avatar">
+                                CO
+                            </div>
+
+                            <div class="account-trigger-information">
+
+                                <strong id="current-user-name">
+                                    Coordinador
+                                </strong>
+
+                                <small>Coordinación general</small>
+
+                            </div>
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2">
+
+                                <path d="m6 9 6 6 6-6"/>
+
+                            </svg>
+
+                        </button>
+
+                        <div class="account-menu"
+                             id="account-menu"
+                             hidden>
+
+                            <div class="account-menu-header">
+
+                                <strong id="account-menu-name">
+                                    Coordinador
+                                </strong>
+
+                                <small id="account-menu-email"></small>
+
+                            </div>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button type="button"
+                                    id="my-profile-button">
+                                Mi perfil
+                            </button>
+
+                            <button type="button"
+                                    id="change-password-button">
+                                Cambiar contraseña
+                            </button>
+
+                            <div class="account-menu-divider"></div>
+
+                            <button type="button"
+                                    class="account-logout"
+                                    id="logout-button">
+                                Cerrar sesión
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- ===================================================
+                 MÓDULO DE AVISOS
+                 =================================================== -->
+
+            <section class="page-content notices-content">
+
+                <div class="module-header notices-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            COMUNICACIÓN INSTITUCIONAL
+                        </span>
+
+                        <h1>Avisos institucionales</h1>
+
+                        <p>
+                            Gestiona los comunicados, anuncios y noticias
+                            dirigidos a la comunidad universitaria.
+                        </p>
+
+                    </div>
+
+                    <button type="button"
+                            class="button-primary"
+                            id="new-notice-button">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2">
+
+                            <path d="M12 5v14M5 12h14"/>
+
+                        </svg>
+
+                        Nuevo aviso
+
+                    </button>
+
+                </div>
+
+                <div class="notices-message"
+                     id="notices-message"
+                     role="alert"
+                     hidden>
+                </div>
+
+
+                <!-- ===================================================
+                     ESTADÍSTICAS
+                     =================================================== -->
+
+                <section class="notice-stats-grid"
+                         aria-label="Estadísticas de avisos">
+
+                    <article class="notice-stat-card">
+
+                        <div class="notice-stat-header">
+
+                            <span>Total de avisos</span>
+
+                            <div class="notice-stat-icon icon-blue">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8">
+
+                                    <rect x="4" y="3" width="16" height="18" rx="2"/>
+                                    <path d="M8 8h8M8 12h8M8 16h5"/>
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="total-notices">—</strong>
+
+                        <small>Comunicados registrados</small>
+
+                    </article>
+
+                    <article class="notice-stat-card">
+
+                        <div class="notice-stat-header">
+
+                            <span>Publicados</span>
+
+                            <div class="notice-stat-icon icon-green">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8">
+
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="m8 12 3 3 5-6"/>
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="published-notices">—</strong>
+
+                        <small>Avisos vigentes y visibles</small>
+
+                    </article>
+
+                    <article class="notice-stat-card">
+
+                        <div class="notice-stat-header">
+
+                            <span>Borradores</span>
+
+                            <div class="notice-stat-icon icon-orange">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8">
+
+                                    <path d="m4 16 12-12 4 4L8 20H4z"/>
+                                    <path d="m13 7 4 4"/>
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="draft-notices">—</strong>
+
+                        <small>Pendientes de publicación</small>
+
+                    </article>
+
+                    <article class="notice-stat-card">
+
+                        <div class="notice-stat-header">
+
+                            <span>Archivados</span>
+
+                            <div class="notice-stat-icon icon-neutral">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8">
+
+                                    <rect x="3" y="3" width="18" height="5" rx="1"/>
+                                    <path d="M5 8v13h14V8M9 12h6"/>
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="archived-notices">—</strong>
+
+                        <small>Comunicados retirados</small>
+
+                    </article>
+
+                    <article class="notice-stat-card">
+
+                        <div class="notice-stat-header">
+
+                            <span>Vencidos</span>
+
+                            <div class="notice-stat-icon icon-red">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8">
+
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+
+                                </svg>
+
+                            </div>
+
+                        </div>
+
+                        <strong id="expired-notices">—</strong>
+
+                        <small>Fuera del periodo de vigencia</small>
+
+                    </article>
+
+                </section>
+
+
+                <!-- ===================================================
+                     DIRECTORIO DE AVISOS
+                     =================================================== -->
+
+                <section class="content-card notices-directory">
+
+                    <div class="card-heading">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                ADMINISTRACIÓN DE COMUNICADOS
+                            </span>
+
+                            <h2>Directorio de avisos</h2>
+
+                            <p>
+                                Consulta y administra los comunicados
+                                registrados en la plataforma.
+                            </p>
+
+                        </div>
+
+                        <button type="button"
+                                class="button-secondary"
+                                id="refresh-notices-button">
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <path d="M20 7v5h-5"/>
+                                <path d="M20 12a8 8 0 1 0-2 6"/>
+
+                            </svg>
+
+                            Actualizar
+
+                        </button>
+
+                    </div>
+
+
+                    <!-- FILTROS -->
+
+                    <div class="notice-filters">
+
+                        <div class="form-group notice-search-group">
+
+                            <label for="notice-search">
+                                Buscar aviso
+                            </label>
+
+                            <div class="notice-search-field">
+
+                                <svg viewBox="0 0 24 24"
+                                     fill="none"
+                                     stroke="currentColor"
+                                     stroke-width="1.8">
+
+                                    <circle cx="10" cy="10" r="6"/>
+                                    <path d="m15 15 6 6"/>
+
+                                </svg>
+
+                                <input type="search"
+                                       id="notice-search"
+                                       placeholder="Título o contenido..."
+                                       maxlength="200">
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="category-filter">
+                                Categoría
+                            </label>
+
+                            <select id="category-filter">
+
+                                <option value="">Todas</option>
+                                <option value="General">General</option>
+                                <option value="Académico">Académico</option>
+                                <option value="Administrativo">Administrativo</option>
+                                <option value="Becas">Becas</option>
+                                <option value="Convocatorias">Convocatorias</option>
+                                <option value="Servicio social">Servicio social</option>
+                                <option value="Prácticas profesionales">Prácticas profesionales</option>
+                                <option value="Titulación">Titulación</option>
+                                <option value="Tutorías">Tutorías</option>
+                                <option value="Eventos">Eventos</option>
+                                <option value="Mantenimiento">Mantenimiento</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="status-filter">
+                                Estado
+                            </label>
+
+                            <select id="status-filter">
+
+                                <option value="">Todos</option>
+                                <option value="publicado">Publicado</option>
+                                <option value="borrador">Borrador</option>
+                                <option value="archivado">Archivado</option>
+                                <option value="vencido">Vencido</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="priority-filter">
+                                Prioridad
+                            </label>
+
+                            <select id="priority-filter">
+
+                                <option value="">Todas</option>
+                                <option value="normal">Normal</option>
+                                <option value="importante">Importante</option>
+                                <option value="urgente">Urgente</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="audience-filter">
+                                Destinatarios
+                            </label>
+
+                            <select id="audience-filter">
+
+                                <option value="">Todos</option>
+                                <option value="Todos">Toda la comunidad</option>
+                                <option value="Coordinador">Coordinadores</option>
+                                <option value="Vinculación">Vinculación</option>
+                                <option value="Administración">Administración</option>
+                                <option value="Docente">Docentes</option>
+                                <option value="Alumno">Alumnos</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTROLES DE VISUALIZACIÓN -->
+
+                    <div class="notice-directory-toolbar">
+
+                        <p id="notices-results"
+                           aria-live="polite">
+                            Consultando avisos...
+                        </p>
+
+                        <div class="notice-directory-actions">
+
+                            <button type="button"
+                                    class="button-secondary"
+                                    id="clear-filters-button">
+                                Limpiar filtros
+                            </button>
+
+                            <div class="notice-sort-control">
+
+                                <label for="notice-sort">
+                                    Ordenar:
+                                </label>
+
+                                <select id="notice-sort">
+
+                                    <option value="recent">
+                                        Más recientes
+                                    </option>
+
+                                    <option value="oldest">
+                                        Más antiguos
+                                    </option>
+
+                                    <option value="priority">
+                                        Mayor prioridad
+                                    </option>
+
+                                    <option value="title">
+                                        Título A-Z
+                                    </option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- CONTENEDOR DINÁMICO DE AVISOS -->
+
+                    <div class="notices-grid"
+                         id="notices-grid"
+                         aria-live="polite"
+                         aria-busy="true">
+
+                        <div class="notices-loading">
+
+                            <div class="session-spinner"></div>
+
+                            <p>Consultando avisos institucionales...</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- PAGINACIÓN -->
+
+                    <div class="notice-pagination"
+                         id="notice-pagination"
+                         hidden>
+
+                        <button type="button"
+                                class="button-secondary"
+                                id="previous-page-button">
+                            Anterior
+                        </button>
+
+                        <span id="pagination-information">
+                            Página 1
+                        </span>
+
+                        <button type="button"
+                                class="button-secondary"
+                                id="next-page-button">
+                            Siguiente
+                        </button>
+
+                    </div>
+
+                </section>
+
+
+                <!-- INFORMACIÓN SOBRE PUBLICACIONES -->
+
+                <section class="notice-information-card">
+
+                    <div class="notice-information-icon">
+
+                        <svg viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v6M12 7v1"/>
+
+                        </svg>
+
+                    </div>
+
+                    <div>
+
+                        <h3>Sobre los avisos institucionales</h3>
+
+                        <p>
+                            Los borradores no se consideran publicados.
+                            Los avisos vencidos dejan de estar vigentes
+                            automáticamente. Puedes archivar comunicados
+                            para conservar su historial.
+                        </p>
+
+                        <p>
+                            Los avisos se almacenan localmente en este
+                            navegador. La publicación no implica el envío
+                            de correos electrónicos ni notificaciones
+                            a otros dispositivos.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <footer class="page-footer notices-footer">
+
+                    <span>
+                        © <span id="current-year"></span>
+                        Escuela Digital
+                    </span>
+
+                    <span>Coordinación general</span>
+
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ===================================================
+         FORMULARIO DE CREACIÓN Y EDICIÓN
+         =================================================== -->
+
+    <dialog class="module-dialog notice-editor-dialog"
+            id="notice-editor-dialog"
+            aria-labelledby="notice-editor-title">
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    COMUNICACIÓN INSTITUCIONAL
+                </span>
+
+                <h2 id="notice-editor-title">
+                    Nuevo aviso
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="notice-editor-dialog"
+                    aria-label="Cerrar formulario">
+                ×
+            </button>
+
+        </div>
+
+        <form id="notice-form" method="post">
+
+            <input type="hidden" id="notice-id">
+
+            <div class="module-dialog-body notice-editor-body">
+
+                <div class="notice-form-section">
+
+                    <h3>Información del comunicado</h3>
+
+                    <div class="form-group">
+
+                        <label for="notice-title">
+                            Título del aviso *
+                        </label>
+
+                        <input type="text"
+                               id="notice-title"
+                               placeholder="Escribe un título descriptivo"
+                               minlength="5"
+                               maxlength="150"
+                               required>
+
+                        <small class="character-counter"
+                               id="title-counter">
+                            0 / 150 caracteres
+                        </small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="notice-content">
+                            Contenido del aviso *
+                        </label>
+
+                        <textarea id="notice-content"
+                                  rows="9"
+                                  minlength="10"
+                                  maxlength="10000"
+                                  placeholder="Escribe el comunicado institucional..."
+                                  required></textarea>
+
+                        <small class="character-counter"
+                               id="content-counter">
+                            0 / 10000 caracteres
+                        </small>
+
+                    </div>
+
+                    <div class="notice-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="notice-category">
+                                Categoría *
+                            </label>
+
+                            <select id="notice-category" required>
+
+                                <option value="General">General</option>
+                                <option value="Académico">Académico</option>
+                                <option value="Administrativo">Administrativo</option>
+                                <option value="Becas">Becas</option>
+                                <option value="Convocatorias">Convocatorias</option>
+                                <option value="Servicio social">Servicio social</option>
+                                <option value="Prácticas profesionales">Prácticas profesionales</option>
+                                <option value="Titulación">Titulación</option>
+                                <option value="Tutorías">Tutorías</option>
+                                <option value="Eventos">Eventos</option>
+                                <option value="Mantenimiento">Mantenimiento</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="notice-priority">
+                                Prioridad *
+                            </label>
+
+                            <select id="notice-priority" required>
+
+                                <option value="normal">Normal</option>
+                                <option value="importante">Importante</option>
+                                <option value="urgente">Urgente</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- DESTINATARIOS -->
+
+                <div class="notice-form-section">
+
+                    <h3>Destinatarios del aviso</h3>
+
+                    <p class="notice-form-description">
+                        Selecciona los perfiles que podrán consultar
+                        este comunicado cuando sus portales estén habilitados.
+                    </p>
+
+                    <fieldset class="notice-audience-fieldset">
+
+                        <legend>Perfiles autorizados *</legend>
+
+                        <label class="notice-audience-all">
+
+                            <input type="checkbox"
+                                   id="audience-all"
+                                   value="Todos"
+                                   checked>
+
+                            <div>
+
+                                <strong>Toda la comunidad</strong>
+
+                                <small>
+                                    Incluye todos los perfiles institucionales.
+                                </small>
+
+                            </div>
+
+                        </label>
+
+                        <div class="notice-audience-grid">
+
+                            <label class="notice-audience-option">
+
+                                <input type="checkbox"
+                                       class="audience-role"
+                                       value="Coordinador"
+                                       disabled>
+
+                                <span>Coordinadores</span>
+
+                            </label>
+
+                            <label class="notice-audience-option">
+
+                                <input type="checkbox"
+                                       class="audience-role"
+                                       value="Vinculación"
+                                       disabled>
+
+                                <span>Vinculación</span>
+
+                            </label>
+
+                            <label class="notice-audience-option">
+
+                                <input type="checkbox"
+                                       class="audience-role"
+                                       value="Administración"
+                                       disabled>
+
+                                <span>Administración</span>
+
+                            </label>
+
+                            <label class="notice-audience-option">
+
+                                <input type="checkbox"
+                                       class="audience-role"
+                                       value="Docente"
+                                       disabled>
+
+                                <span>Docentes</span>
+
+                            </label>
+
+                            <label class="notice-audience-option">
+
+                                <input type="checkbox"
+                                       class="audience-role"
+                                       value="Alumno"
+                                       disabled>
+
+                                <span>Alumnos</span>
+
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+                    <small id="audience-message"
+                           class="form-message"
+                           aria-live="polite">
+                    </small>
+
+                </div>
+
+
+                <!-- CONFIGURACIÓN DE PUBLICACIÓN -->
+
+                <div class="notice-form-section">
+
+                    <h3>Configuración de publicación</h3>
+
+                    <div class="notice-form-grid">
+
+                        <div class="form-group">
+
+                            <label for="notice-status">
+                                Estado *
+                            </label>
+
+                            <select id="notice-status" required>
+
+                                <option value="borrador">
+                                    Guardar como borrador
+                                </option>
+
+                                <option value="publicado">
+                                    Publicar aviso
+                                </option>
+
+                                <option value="archivado">
+                                    Archivar aviso
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="notice-expiration">
+                                Fecha de vencimiento
+                            </label>
+
+                            <input type="date"
+                                   id="notice-expiration">
+
+                            <small>
+                                Opcional. El aviso será válido hasta
+                                finalizar la fecha seleccionada.
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <label class="notice-checkbox-option">
+
+                        <input type="checkbox"
+                               id="notice-pinned">
+
+                        <div>
+
+                            <strong>Fijar aviso destacado</strong>
+
+                            <small>
+                                Mostrar este comunicado antes que los
+                                demás avisos vigentes.
+                            </small>
+
+                        </div>
+
+                    </label>
+
+                    <div class="notice-publication-information"
+                         id="publication-information">
+
+                        El aviso permanecerá como borrador
+                        hasta que decidas publicarlo.
+
+                    </div>
+
+                </div>
+
+
+                <!-- AUTORÍA -->
+
+                <div class="notice-author-information">
+
+                    <span>Responsable de la operación</span>
+
+                    <strong id="notice-author-name">—</strong>
+
+                    <small id="notice-author-role">—</small>
+
+                </div>
+
+                <p class="form-message"
+                   id="notice-form-message"
+                   role="alert"
+                   aria-live="polite">
+                </p>
+
+            </div>
+
+
+            <!-- ACCIONES DEL FORMULARIO -->
+
+            <div class="module-dialog-footer notice-editor-footer">
+
+                <button type="button"
+                        class="button-secondary"
+                        data-close-dialog="notice-editor-dialog">
+                    Cancelar
+                </button>
+
+                <button type="button"
+                        class="button-secondary"
+                        id="preview-notice-button">
+                    Vista previa
+                </button>
+
+                <button type="submit"
+                        class="button-primary"
+                        id="save-notice-button">
+                    Guardar aviso
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ===================================================
+         VISTA DETALLADA Y VISTA PREVIA
+         =================================================== -->
+
+    <dialog class="module-dialog notice-detail-dialog"
+            id="notice-detail-dialog"
+            aria-labelledby="notice-detail-title">
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <span class="eyebrow"
+                      id="notice-detail-mode">
+                    COMUNICADO INSTITUCIONAL
+                </span>
+
+                <h2 id="notice-detail-title">
+                    Detalles del aviso
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="notice-detail-dialog"
+                    aria-label="Cerrar detalles">
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body notice-detail-body">
+
+            <div class="notice-detail-badges">
+
+                <span id="detail-category"
+                      class="notice-category-badge">
+                </span>
+
+                <span id="detail-priority"
+                      class="notice-priority-badge">
+                </span>
+
+                <span id="detail-status"
+                      class="notice-status-badge">
+                </span>
+
+                <span id="detail-pinned"
+                      class="notice-pinned-badge"
+                      hidden>
+                    Destacado
+                </span>
+
+            </div>
+
+            <h2 id="detail-title"></h2>
+
+            <div class="notice-detail-author">
+
+                <div class="notice-author-avatar"
+                     id="detail-author-avatar">
+                    ED
+                </div>
+
+                <div>
+
+                    <strong id="detail-author"></strong>
+
+                    <small id="detail-date"></small>
+
+                </div>
+
+            </div>
+
+            <div class="notice-detail-content"
+                 id="detail-content">
+            </div>
+
+            <dl class="notice-detail-metadata">
+
+                <div>
+
+                    <dt>Destinatarios</dt>
+
+                    <dd id="detail-audience">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Fecha de publicación</dt>
+
+                    <dd id="detail-publication">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Fecha de vencimiento</dt>
+
+                    <dd id="detail-expiration">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Última modificación</dt>
+
+                    <dd id="detail-updated">—</dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button type="button"
+                    class="button-secondary"
+                    data-close-dialog="notice-detail-dialog">
+                Cerrar
+            </button>
+
+            <button type="button"
+                    class="button-primary"
+                    id="edit-detail-notice-button"
+                    hidden>
+                Editar aviso
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ===================================================
+         CONFIRMACIÓN DE OPERACIONES
+         =================================================== -->
+
+    <dialog class="module-dialog confirmation-dialog"
+            id="notice-confirm-dialog"
+            aria-labelledby="notice-confirm-title">
+
+        <div class="module-dialog-header">
+
+            <h2 id="notice-confirm-title">
+                Confirmar operación
+            </h2>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="notice-confirm-dialog"
+                    aria-label="Cerrar">
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <p id="notice-confirm-message"></p>
+
+            <strong id="notice-confirm-name"></strong>
+
+            <p class="dialog-secondary-text"
+               id="notice-confirm-description">
+            </p>
+
+            <p class="form-message"
+               id="notice-confirm-error"
+               role="alert">
+            </p>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button type="button"
+                    class="button-secondary"
+                    data-close-dialog="notice-confirm-dialog">
+                Cancelar
+            </button>
+
+            <button type="button"
+                    class="button-primary"
+                    id="confirm-notice-action-button">
+                Confirmar
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ===================================================
+         PERFIL PERSONAL
+         =================================================== -->
+
+    <dialog class="module-dialog"
+            id="profile-dialog"
+            aria-labelledby="profile-dialog-title">
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    CUENTA INSTITUCIONAL
+                </span>
+
+                <h2 id="profile-dialog-title">
+                    Mi perfil
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="profile-dialog"
+                    aria-label="Cerrar perfil">
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <div class="profile-identity">
+
+                <div class="profile-large-avatar"
+                     id="profile-avatar">
+                    CO
+                </div>
+
+                <div>
+
+                    <h3 id="profile-name">—</h3>
+
+                    <p id="profile-role">—</p>
+
+                </div>
+
+            </div>
+
+            <dl class="profile-details">
+
+                <div>
+
+                    <dt>Correo electrónico</dt>
+
+                    <dd id="profile-email">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Identificador institucional</dt>
+
+                    <dd id="profile-code">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Estado de la cuenta</dt>
+
+                    <dd id="profile-status">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Fecha de registro</dt>
+
+                    <dd id="profile-created">—</dd>
+
+                </div>
+
+                <div>
+
+                    <dt>Último cambio de contraseña</dt>
+
+                    <dd id="profile-password-date">—</dd>
+
+                </div>
+
+            </dl>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button type="button"
+                    class="button-secondary"
+                    data-close-dialog="profile-dialog">
+                Cerrar
+            </button>
+
+            <a href="coordinador.html"
+               class="button-primary">
+                Administrar usuarios
+            </a>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ===================================================
+         CAMBIO DE CONTRASEÑA
+         =================================================== -->
+
+    <dialog class="module-dialog"
+            id="change-password-dialog"
+            aria-labelledby="change-password-title">
+
+        <div class="module-dialog-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    SEGURIDAD DE LA CUENTA
+                </span>
+
+                <h2 id="change-password-title">
+                    Cambiar contraseña
+                </h2>
+
+            </div>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="change-password-dialog"
+                    aria-label="Cerrar">
+                ×
+            </button>
+
+        </div>
+
+        <form id="change-password-form" method="post">
+
+            <div class="module-dialog-body">
+
+                <div class="credentials-information">
+
+                    Por seguridad, deberás iniciar sesión nuevamente
+                    después de modificar tu contraseña.
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="current-password">
+                        Contraseña actual
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="current-password"
+                               autocomplete="current-password"
+                               maxlength="128"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="current-password"
+                                aria-pressed="false">
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="new-password">
+                        Nueva contraseña
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="new-password"
+                               autocomplete="new-password"
+                               minlength="12"
+                               maxlength="128"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="new-password"
+                                aria-pressed="false">
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm-new-password">
+                        Confirmar nueva contraseña
+                    </label>
+
+                    <div class="password-field">
+
+                        <input type="password"
+                               id="confirm-new-password"
+                               autocomplete="new-password"
+                               minlength="12"
+                               maxlength="128"
+                               required>
+
+                        <button type="button"
+                                class="password-visibility"
+                                data-password-target="confirm-new-password"
+                                aria-pressed="false">
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p class="form-message"
+                   id="change-password-message"
+                   role="alert">
+                </p>
+
+            </div>
+
+            <div class="module-dialog-footer">
+
+                <button type="button"
+                        class="button-secondary"
+                        data-close-dialog="change-password-dialog">
+                    Cancelar
+                </button>
+
+                <button type="submit"
+                        class="button-primary"
+                        id="save-change-password-button">
+                    Guardar contraseña
+                </button>
+
+            </div>
+
+        </form>
+
+    </dialog>
+
+
+    <!-- ===================================================
+         CIERRE DE SESIÓN
+         =================================================== -->
+
+    <dialog class="module-dialog confirmation-dialog"
+            id="logout-dialog"
+            aria-labelledby="logout-dialog-title">
+
+        <div class="module-dialog-header">
+
+            <h2 id="logout-dialog-title">
+                Cerrar sesión
+            </h2>
+
+            <button type="button"
+                    class="dialog-close-button"
+                    data-close-dialog="logout-dialog"
+                    aria-label="Cerrar">
+                ×
+            </button>
+
+        </div>
+
+        <div class="module-dialog-body">
+
+            <p>
+                ¿Estás seguro de que deseas cerrar tu sesión
+                en Escuela Digital?
+            </p>
+
+            <p class="dialog-secondary-text">
+                Los cambios guardados se conservarán.
+                Los cambios sin guardar podrían perderse.
+            </p>
+
+        </div>
+
+        <div class="module-dialog-footer">
+
+            <button type="button"
+                    class="button-secondary"
+                    data-close-dialog="logout-dialog">
+                Cancelar
+            </button>
+
+            <button type="button"
+                    class="button-danger"
+                    id="confirm-logout-button">
+                Cerrar sesión
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ===================================================
+         NOTIFICACIONES DEL SISTEMA
+         =================================================== -->
+
+    <div class="toast"
+         id="toast"
+         role="status"
+         aria-live="polite">
+    </div>
+
+    <noscript>
+
+        <div class="noscript-warning">
+
+            Escuela Digital requiere JavaScript para funcionar.
+
+        </div>
+
+    </noscript>
+
+
+    <!-- ===================================================
+         DEPENDENCIAS JAVASCRIPT
+         =================================================== -->
+
+    <script src="../js/database.js"></script>
+    <script src="../js/auth.js"></script>
+    <script src="../js/avisos.js"></script>
+
+</body>
+
+</html>
